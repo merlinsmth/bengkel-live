@@ -83,7 +83,8 @@ Open design fields:
 - How RONNN welcomes and interacts with the temporary mechanic: **TBD**
 - Allowed dialogue and behavior boundaries: **TBD**
 - How remaining active time is communicated: **TBD**
-- Farewell, exit, and replacement choreography: **TBD**
+- Farewell, exit, and replacement choreography: when an active period expires, the mechanic should finish or safely pause the current interaction, turn toward the audience/camera, give a clear friendly farewell wave, then turn and walk out toward the **left side of the screen**. The character should continue along a designated safe exit route until fully off-screen; do not simply disappear while still visible. If multiple mechanics expire together, stagger their farewell/exit starts so they do not crowd or overlap one another. Exact animation timing remains **TBD**.
+- Exit-path safety: the route must be planned around the vehicle, work equipment, desks, walls, and other solid scene objects. Prefer a dedicated walkable exit corridor along the scene perimeter, with collision-aware pathfinding or validated waypoints. Characters must not walk through or clip into solid objects. If the route is temporarily blocked, the mechanic should wait at a safe spot and re-route when possible rather than forcing a straight-line walk, teleporting through an obstacle, or crossing the vehicle/service area. Exact navigation implementation remains **TBD**.
 - Behavior when all three positions are occupied: **TBD — policy remains pending**
 
 ## 5. Interaction and Show Beats
@@ -117,7 +118,7 @@ For each beat, define: trigger, speaking character, optional supporting characte
 
 - Every character, including RONNN, should have a distinct role badge displayed below the character's name/username.
 - RONNN's example role badge: **MEKANIK & HOST**.
-- Temporary donor-backed mechanics use the example role badge: **MAGANG**.
+- Temporary donor-backed mechanics all use the role badge: **MAGANG**. Gift contribution should be represented through username-label ornaments/effects rather than changing the role title, keeping the role system consistent and immediately understandable.
 - The badge should make each character's role immediately understandable without relying on dialogue.
 - Username/name labels sit above the character's head; role badges sit below the name label. Keep both readable at the intended mobile viewing scale.
 - Temporary mechanic username ornaments may visually reflect gift contribution, but the exact tier system and mapping are still **TBD**.
@@ -136,6 +137,7 @@ For each character, plan reusable categories:
 - Disappointment.
 - Work actions around the vehicle.
 - Greeting / farewell.
+- Expiry farewell: face the audience, wave, turn, and walk left along a collision-safe exit route.
 
 RONNN's idle behavior must not rely on one monotonous looping animation. Plan a varied pool of short idle actions (for example: shifting posture, looking toward the LIVE screen, checking the wrench, reacting to chat, stretching, small celebratory motions, or glancing toward the service area), with natural pauses and context-sensitive selection. These are examples for design exploration, not finalized animation requirements. Specific animation names, rigs, assets, timing, selection logic, and technical implementation are **TBD**.
 
@@ -149,6 +151,8 @@ A future review should verify:
 - Temporary donor-backed mechanics enter from the right, display a readable TikTok username above the head, and show a role badge below the name.
 - Username ornament effects remain legible and do not obscure gameplay or the character.
 - Temporary donor-backed mechanics fit the show without breaking scene readability; empty positions are valid when no eligible donor is available.
+- Expiring mechanics visibly say goodbye with a farewell wave, then leave toward screen-left using a safe route that avoids the vehicle and all solid props; simultaneous departures are staggered to prevent character overlap.
+- Exit navigation never allows a character to pass through solid objects or cut across an occupied vehicle/service footprint; blocked routes trigger waiting and re-routing.
 - RONNN's idle animation variety feels lively and avoids obvious monotonous repetition.
 - Character behavior does not bypass technical event/lifecycle ownership or pending production policies.
 
