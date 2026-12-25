@@ -95,7 +95,7 @@ Pemetaan nama:
 
 Keduanya bukan nilai `source` tambahan yang sah.
 
-` tiktok_connector` hanya boleh digunakan setelah verifikasi dan persetujuan terpisah. Selama core prototype, sumber utama adalah `simulation`.
+`tiktok_connector` hanya boleh digunakan setelah verifikasi dan persetujuan terpisah. Selama core prototype, sumber utama adalah `simulation`.
 
 ### 3.3 Envelope Validation
 
