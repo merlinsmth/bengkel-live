@@ -1,0 +1,163 @@
+# BENGKEL LIVE — UI/UX & VIEWER EXPERIENCE DESIGN
+
+**Document ID:** BL-UX-001  
+**Status:** WORKING DRAFT — NOT APPROVED  
+**Scope:** Viewer-facing experience, screen information hierarchy, UI behavior, and visual-design planning  
+**Implementation status:** NOT AUTHORIZED — Phase 1 remains HOLD
+
+## 1. Purpose
+
+Define the viewer-facing experience and UI planning baseline for BENGKEL LIVE before final visual production or implementation. The document identifies what viewers need to understand, what the screen must communicate, and how UI elements should coexist with the 3D garage scene.
+
+This is a planning document. It does not approve final UI artwork, production assets, runtime limits, monetization rules, or implementation.
+
+## 2. Design Principles
+
+1. The vehicle and its current action remain the primary visual focus.
+2. A viewer should understand how to participate without needing a long explanation.
+3. Important information must remain readable on a phone-sized LIVE screen.
+4. UI must not cover vehicle details, character faces, repair actions, or owner identity.
+5. Small contributors must remain visible and appreciated; recognition is not reserved only for high-value gifts.
+6. Gift reward, supporter acknowledgement, and temporary mechanic eligibility are distinct concepts and must not be visually conflated.
+7. Use progressive disclosure: show essential information first and secondary detail only when useful.
+8. Motion and notifications should be restrained, coordinated, and non-disruptive.
+9. All layouts must account for platform LIVE overlays, device aspect ratios, and safe areas; exact platform constraints require verification.
+10. UI must remain understandable when avatars, network data, AI dialogue, or optional visual effects are unavailable.
+
+## 3. Viewer Experience Flow
+
+The experience should be designed around these viewer states:
+
+1. **Join / first impression:** viewer immediately recognizes a colorful virtual garage, RONNN as host, the service area, and the way to participate.
+2. **Understand participation:** a concise on-screen guide explains the current gift-to-reward concept without promising unapproved thresholds.
+3. **Send gift / interact:** viewer receives proportionate acknowledgement; the interface distinguishes acknowledgement from a vehicle reward.
+4. **Vehicle waiting:** owner identity and queue/waiting status are communicated clearly when applicable.
+5. **Vehicle arrival:** the vehicle and its owner are visually introduced without obscuring the scene.
+6. **Inspection / service:** viewers can tell what the mechanics are doing and whose vehicle is being handled.
+7. **Premium showcase:** higher-tier presentation may receive stronger visual emphasis while preserving baseline recognition for every vehicle.
+8. **Completion / departure:** viewers can understand that the service visit is complete and the scene is ready for the next vehicle.
+9. **Quiet period / recovery:** the screen remains lively and informative without excessive repeated prompts when no event is arriving or a service is unavailable.
+
+Exact copy, durations, queue policy, gift thresholds, and runtime behavior remain TBD.
+
+## 4. Screen Information Architecture
+
+The following are candidate information groups, not final positions or dimensions:
+
+### 4.1 Main 3D Stage
+- RONNN and host desk.
+- Central service area and current vehicle.
+- Temporary donor-backed mechanic positions (up to three, and visibly empty when unoccupied).
+- Vehicle entrance and departure paths.
+- Character and vehicle nameplates.
+
+### 4.2 LIVE Activity
+- Recent comments or selected chat highlights.
+- Gift acknowledgements.
+- Recent Supporters rotation.
+- Important event/status messages.
+
+### 4.3 Participation Guide
+- Short explanation of small-gift accumulation and milestone progress.
+- Clear distinction between small-gift progress and direct high-value vehicle rewards.
+- Current progress and next milestone only when the applicable rules have been finalized.
+- Temporary mechanic participation explanation only after eligibility and slot policies are approved.
+
+### 4.4 Vehicle Information
+- Owner username and profile image.
+- Vehicle class/model presentation.
+- Service state or short status label when useful.
+- Queue/waiting indication when applicable.
+
+Avoid displaying every possible detail simultaneously. The final layout should prioritize the current vehicle, owner identity, host, and essential participation guidance.
+
+## 5. Mobile Readability and Layout Constraints
+
+- Design for portrait mobile viewing as the primary presentation assumption, subject to confirmation against the actual LIVE setup.
+- Keep important text short, high-contrast, and readable at reduced stream size.
+- Establish safe zones for platform-provided LIVE controls, comments, gift UI, and device/system overlays.
+- Avoid placing owner nameplates, usernames, or role badges where they overlap character heads, vehicle silhouettes, or one another.
+- Use bounded text lengths and fallback presentation for long usernames; exact limits and truncation rules remain TBD.
+- Profile images need a neutral fallback when unavailable or invalid.
+- Provide visual hierarchy through size, placement, contrast, and restrained motion—not by making every notification equally prominent.
+- Test the layout at multiple aspect ratios and reduced preview sizes before finalizing.
+
+## 6. Notification and Attention Rules
+
+- Gift acknowledgement should be brief and should not automatically imply a vehicle reward.
+- Recent Supporters should rotate fairly and include small-gift contributors.
+- Multiple rapid events should be grouped, queued, or summarized rather than flooding the screen.
+- A premium vehicle may receive a stronger entrance/showcase treatment, but the effect must not hide other essential LIVE information.
+- Only one or a small number of elements should demand strong attention at the same time.
+- Notification priority, grouping windows, display durations, and rate limits remain TBD and require separate approval where they affect runtime policy.
+
+## 7. Visual System to Define
+
+The visual-design phase should establish:
+- Color palette and semantic colors for neutral information, success, warning, and unavailable states.
+- Typography scale and minimum readable sizes.
+- Panel, card, badge, icon, and notification styles.
+- Vehicle owner nameplate variants by approved tier.
+- Same-tier vehicle model/body/color variation rules.
+- Role badges: RONNN uses MEKANIK & HOST; temporary donor mechanics use MAGANG.
+- Gift and supporter visual language.
+- Motion principles for entrances, highlights, transitions, and dismissals.
+- Avatar fallback and missing-data states.
+- Accessibility/readability rules for contrast, color dependence, and motion intensity.
+
+Exact palette, fonts, icon set, dimensions, and final artwork are TBD.
+
+## 8. Required Screen States and Edge Cases
+
+Design a visible state for each relevant case:
+- No vehicle currently in service.
+- Vehicle arriving, waiting, being inspected, being serviced, and leaving.
+- Multiple vehicles waiting, subject to a future approved queue policy.
+- Gift acknowledged but no vehicle reward triggered.
+- Small-gift progress advancing toward a milestone.
+- Direct high-value vehicle reward.
+- Recent Supporters rotating during a busy LIVE session.
+- No eligible temporary mechanic; positions remain empty.
+- Temporary mechanic joining, active, nearing expiry, and leaving.
+- Avatar unavailable; username too long; invalid or filtered display text.
+- Event or connection interruption.
+- AI/TTS unavailable while the visual simulation continues.
+- UI notification suppressed, grouped, or delayed because of higher-priority activity.
+
+These are design states, not approvals of the underlying operational policies.
+
+## 9. Cross-Document Issues to Reconcile
+
+- `PROJECT_ANCHOR.md` currently summarizes service animation as approximately 3 seconds normal and 6 seconds maximum. The newer character/gift design introduces tier-dependent vehicle visit duration and a possible premium showcase. The project must distinguish **service animation duration**, **showcase duration**, and **total vehicle visit duration** before those values are treated as consistent.
+- The garage scene specification currently describes three mechanics around the vehicle as a scene composition baseline. The current concept is up to three temporary donor-backed occupants, and positions may be empty. Scene documentation should make that conditional occupancy explicit.
+- The approved composition uses a side-view camera and a central vehicle stage. UI overlays must preserve that visual priority and avoid obscuring the vehicle or characters.
+- Gift thresholds, queue capacity/overflow, mechanic eligibility, production event policies, platform UI safe areas, and final display rules remain pending or require verification. This document must not silently settle them.
+
+## 10. Deliverables and Recommended Sequence
+
+1. **Experience map:** map viewer states and the information needed in each state.
+2. **Low-fidelity wireframes:** rough portrait-screen layouts for idle, vehicle arrival/service, gift acknowledgement, premium showcase, and busy/quiet states.
+3. **UI inventory:** list every panel, label, badge, notification, and fallback state with its purpose and priority.
+4. **Visual direction sheet:** colors, typography, component styles, nameplates, icons, and motion principles.
+5. **Review against the 3D composition:** verify that UI does not collide with RONNN, mechanics, vehicles, or camera framing.
+6. **Prototype validation plan:** after implementation is explicitly authorized, test readability and performance on the primary Android validation device and other representative screen sizes.
+
+The first three deliverables are suitable for documentation and concept planning while Phase 1 remains HOLD. Final asset production, implementation, and runtime integration require their own authorization.
+
+## 11. Open Questions
+
+- Is the final LIVE presentation portrait-only, or must landscape/alternate layouts also be supported?
+- Which platform-provided overlays occupy fixed or variable safe areas in the actual broadcast setup?
+- How many recent comments and supporters should be visible at once?
+- Should the participation guide remain persistent, collapse after onboarding, or rotate with other information?
+- How should waiting vehicles and queue position be represented once queue policy is approved?
+- Which vehicle details should appear on the owner plate versus a separate status label?
+- How much visual emphasis can premium showcases use without interrupting chat and supporter visibility?
+- What reduced-motion and low-performance presentation options are needed?
+- What exact copy explains small-gift milestones and direct high-value rewards after the economy rules are finalized?
+
+## 12. Approval and Implementation Gate
+
+This document is a working draft and requires review before being treated as an approved UI/UX specification.
+
+**Phase 1 implementation remains HOLD.** This document does not authorize coding, final asset production, animation implementation, TikTok LIVE integration, AI/TTS production integration, or paid services.
