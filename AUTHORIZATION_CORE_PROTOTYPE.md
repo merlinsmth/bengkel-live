@@ -44,7 +44,9 @@ This authorization does not approve:
 
 ## Phase gate
 
-Approval of this document authorizes the scope only. **Phase 1 implementation remains on hold until the Project Owner gives a separate, explicit instruction to start Phase 1.**
+This authorization covers **Phase 1 — Core Prototype & Local Simulator** only. Documentation and project-foundation work is the pre-implementation stage, not a numbered implementation phase.
+
+Approval of this document authorizes the scope only. **Phase 1 Core Prototype implementation remains on hold until the Project Owner gives a separate, explicit instruction to start Phase 1.**
 
 Until that instruction is given, work may be limited to planning, documentation, review, and preparation within the approved scope.
 
