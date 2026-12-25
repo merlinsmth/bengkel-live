@@ -123,6 +123,22 @@ For each beat, define: trigger, speaking character, optional supporting characte
 - Username/name labels sit above the character's head; role badges sit below the name label. Keep both readable at the intended mobile viewing scale.
 - Temporary mechanic username ornaments may visually reflect gift contribution, but the exact tier system and mapping are still **TBD**.
 
+### 7.2 Gift-to-Vehicle Reward Rules — Owner Proposal
+
+Project Owner direction:
+- Small gifts (for example, a 1-coin Rose) do not each spawn a vehicle immediately. The audience must see a clear on-screen guide explaining the conversion rule, such as **5 Roses = 1 basic vehicle** (5 coins).
+- Repeated small gifts use milestone-based accumulation. Under the current example, the first 20 accumulated coins from small gifts can produce one basic vehicle for each 5 coins (four basic vehicles total). After that initial segment, no additional vehicle is spawned until later milestones are reached, with 50 and 100 accumulated coins given as examples.
+- A single high-value gift that independently meets a vehicle tier should trigger an immediate vehicle reward based on that gift's value; it should not have to wait for the small-gift accumulation milestones.
+- Every spawned vehicle receives the sender's username, profile image, and the appropriate vehicle/nameplate presentation described in §7.1.
+
+Important design constraints and unresolved rules:
+- The examples above are owner-provided direction, not a finalized economy table. Exact small-gift thresholds, milestone progression after 20 coins, high-value gift tiers, and vehicle/nameplate mappings remain **TBD**.
+- The system must prevent the same gift value/event from being rewarded twice through both the direct high-value path and the small-gift accumulation path.
+- The design must define how accumulation is scoped to a sender, how it resets or persists, how simultaneous gifts are ordered, and how gifts arriving while that sender already has a vehicle in service are handled. These rules remain **TBD**.
+- The audience-facing guide must explain progress and the next reward milestone clearly, without promising an unapproved threshold.
+- Repeated small gifts must not flood the garage or bypass the vehicle queue/capacity policy. Runtime capacity and overflow behavior remain pending.
+- This section does not authorize production gift integrations or establish production coin-value policy.
+
 ### 7.1 Vehicle Owner Identity and Gift-Tier Presentation
 
 Project Owner direction:
@@ -175,7 +191,7 @@ A future review should verify:
 
 ## 10. Open Decisions
 
-RONNN's playful, friendly, energetic personality direction and the temporary donor-backed mechanic occupancy model are Project Owner design inputs captured in this working draft. Detailed behavior, donor eligibility, replacement queue/order, exact timer semantics, production capacity, slot-full policy, and gift-to-username-ornament mapping, gift coin thresholds for vehicle/nameplate tiers, and the vehicle-model catalogue/mapping are not yet finalized or approved.
+RONNN's playful, friendly, energetic personality direction and the temporary donor-backed mechanic occupancy model are Project Owner design inputs captured in this working draft. Detailed behavior, donor eligibility, replacement queue/order, exact timer semantics, production capacity, slot-full policy, and gift-to-username-ornament mapping, gift coin thresholds for vehicle/nameplate tiers, the vehicle-model catalogue/mapping, and the complete small-gift accumulation/high-value direct-reward schedule are not yet finalized or approved.
 
 Record future decisions in the appropriate project decision process. Do not silently convert proposals in this document into approved requirements.
 
