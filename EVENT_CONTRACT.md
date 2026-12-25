@@ -805,3 +805,130 @@ Any PROPOSED policy must remain unimplemented until
 the Project Owner approves it.
 
 BL-033 through BL-036 remain the governing approved decisions.
+---
+
+# CANONICAL EVENT CONTRACT CLARIFICATION
+
+**Status:** REQUIRED FOR CORE PROTOTYPE
+
+This section resolves conflicting definitions in earlier sections.
+If an earlier example or rule conflicts with this clarification,
+this section is authoritative.
+
+## 1. Canonical Event Envelope
+
+All events must use the following envelope:
+
+{
+  "schema_version": "1.0",
+  "event_id": "evt_001",
+  "event_type": "vehicle_service_started",
+  "timestamp": 1760000000000,
+  "source": "simulation",
+  "payload": {}
+}
+
+All fields are required.
+
+### Allowed Source Values
+
+The only canonical source values are:
+
+- simulation
+- tiktok_connector
+- game_system
+- ai_backend
+
+Source naming clarification:
+
+- local_simulator must use simulation.
+- backend must use ai_backend.
+
+Do not introduce additional source values without
+Project Owner approval.
+
+The timestamp must be a valid Unix timestamp in milliseconds.
+A zero timestamp must not be used in production examples.
+
+## 2. Canonical Vehicle Failure Transition
+
+The vehicle state machine is:
+
+waiting -> entering -> servicing -> leaving -> completed
+
+The failed state may be reached from any active state:
+
+- entering -> failed
+- servicing -> failed
+- leaving -> failed
+
+The complete failure path is:
+
+active_state -> failed -> cleanup
+
+After cleanup, the vehicle queue may process the next available
+vehicle.
+
+Rules:
+
+- Failure must not leave the vehicle queue blocked.
+- Cleanup must release vehicle-related resources.
+- Cleanup must invalidate the active service session.
+- Completed and failed vehicles must not return to active states.
+- Late AI/TTS responses must be discarded after cleanup.
+
+## 3. Mandatory Correlation Fields
+
+The following fields are mandatory for AI/TTS lifecycle events:
+
+- correlation_id
+- vehicle_instance_id
+- service_session_id
+- expires_at
+
+This requirement applies to:
+
+- vehicle_service_started
+- ai_dialogue_requested
+- ai_dialogue_ready
+- tts_requested
+- tts_ready
+
+Example request payload:
+
+{
+  "correlation_id": "corr_001",
+  "vehicle_instance_id": "vehicle_001",
+  "service_session_id": "session_001",
+  "expires_at": 1760000005000
+}
+
+The same identifiers must be preserved from request to response.
+
+The expires_at field represents the request validity deadline
+and uses Unix milliseconds.
+
+A receiver must discard a response if:
+
+1. Its correlation_id does not match the outstanding request.
+2. Its vehicle_instance_id does not match the active vehicle.
+3. Its service_session_id is no longer active.
+4. Its expires_at deadline has passed.
+
+## 4. Prototype Correlation Scope
+
+The initial prototype must implement the identifiers and
+session validation structure using local test data or stubs.
+
+This does not authorize production AI/TTS integration.
+
+The vehicle simulation must continue independently
+of any AI/TTS response.
+
+## 5. Previous Definitions
+
+Earlier conflicting envelope examples, source naming,
+and failure-transition descriptions are SUPERSEDED
+by this clarification.
+
+Existing approved decisions remain unchanged.
