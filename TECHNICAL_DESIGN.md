@@ -558,3 +558,107 @@ Previously approved decisions remain unchanged.
 
 Any change to an existing approved decision requires
 explicit Project Owner approval.
+---
+
+# TECHNICAL DESIGN STATUS RECONCILIATION
+
+**Status:** APPROVED DIRECTION — IMPLEMENTATION DETAILS PENDING
+
+This section reconciles earlier technical statements with the
+Project Owner's approved decisions BL-033 through BL-036.
+
+## 1. Development Workflow
+
+**Decision:** BL-033 — APPROVED
+
+- Android remains the primary development device and workflow.
+- External tools and CI may be used when necessary for asset
+  production and validation.
+- This exception does not change the Android-first development
+  approach.
+
+Any earlier statement that strictly prohibits all external tooling
+is SUPERSEDED by BL-033.
+
+## 2. Rendering Strategy
+
+**Decision:** BL-034 — APPROVED
+
+- Godot Compatibility Renderer is the baseline for initial
+  Android testing.
+- Godot Mobile Renderer remains a comparison candidate.
+- Final renderer selection is PENDING real-device testing.
+
+Any earlier statement identifying Mobile Renderer as the
+final or mandatory primary renderer is SUPERSEDED.
+
+## 3. Event Simulation Before LIVE Integration
+
+**Decision:** BL-035 — APPROVED
+
+- Local event simulation must be implemented and tested first.
+- Core vehicle and event behavior must work without TikTok LIVE.
+- TikTok LIVE connector implementation is not yet authorized.
+- Connector feasibility, availability, method, and operational
+  risks must be verified before integration is proposed.
+
+## 4. AI and TTS Architecture
+
+**Decision:** BL-036 — APPROVED
+
+The approved architectural direction requires:
+
+- AI and TTS requests to use a backend proxy.
+- API credentials must never be embedded in the Android APK.
+- API credentials must never be committed to the repository.
+- Dialogue processing must use a queue.
+- TTS audio should use a cache.
+- Fallback dialogue must remain available.
+- Game simulation must remain separate from AI processing.
+
+Specific AI providers, TTS providers, backend services,
+cost limits, latency budgets, and deployment details remain PENDING.
+
+## 5. Core Prototype Scope
+
+**Status:** LIMITED PROTOTYPE AUTHORIZED
+
+The initial prototype may cover:
+
+1. Android test scene.
+2. Compatibility Renderer baseline test.
+3. Mobile Renderer comparison test.
+4. Local event simulator.
+5. Basic event queue.
+6. Vehicle state machine:
+   - waiting
+   - entering
+   - servicing
+   - leaving
+   - completed
+   - failed
+
+Target service animation duration remains approximately
+3 seconds, with a maximum target of 6 seconds.
+
+This duration applies to the visual service sequence.
+AI response and TTS generation must not block the vehicle simulation.
+
+## 6. Implementation Restrictions
+
+The following are NOT authorized for implementation yet:
+
+- Full TikTok LIVE integration.
+- Production AI/TTS backend integration.
+- Final renderer selection.
+- Full viewer mechanic activation system.
+- Unapproved external service or provider selection.
+
+## 7. Governance
+
+This reconciliation does not revoke or silently modify
+any previously approved decision.
+
+All technical implementation must follow the current
+approved Decision Log and receive Project Owner approval
+when a new decision is required.
