@@ -135,6 +135,7 @@ Target pengembangan:
 ## Dokumen Perencanaan Karakter
 
 - [Character Behavior & Interaction Design](CHARACTER_BEHAVIOR_INTERACTION_DESIGN.md) — WORKING DRAFT, NOT APPROVED; mengatur kepribadian, dialog, reaksi, gestur, dan interaksi karakter.
+- [UI/UX & Viewer Experience Design](UI_UX_VIEWER_EXPERIENCE_DESIGN.md) — WORKING DRAFT, NOT APPROVED; memetakan pengalaman penonton, hierarki informasi, layout mobile, notifikasi, dan tahapan wireframe.
 
 ## Spesifikasi Work Package Core Prototype
 
