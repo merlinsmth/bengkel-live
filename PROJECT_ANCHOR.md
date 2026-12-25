@@ -50,19 +50,22 @@ Membangun bengkel virtual 3D interaktif yang menghadirkan hiburan melalui karakt
 ## 5. Aturan Kendaraan
 
 - Mendukung sedan, SUV, sport car, pickup, mobil tua, mobil modifikasi, mobil mewah, dan mobil absurd.
+- Kendaraan dalam tier gift yang sama dapat memiliki variasi body, siluet, trim, dan warna; variasi visual tidak boleh mengubah kesetaraan reward dalam tier tersebut.
 - Tidak menggunakan monster truck.
 - Tidak menggunakan roda berukuran ekstrem.
 - Skala kendaraan harus konsisten.
 - Siluet pengemudi tetap terlihat di kabin.
 - Kendaraan ditampilkan dari samping saat berada di area servis.
 
-## 6. Aturan Servis
+## 6. Aturan Servis dan Kunjungan Kendaraan
 
-- Durasi normal kendaraan di bengkel: sekitar 3 detik.
-- Durasi maksimal: sekitar 6 detik.
 - Animasi servis harus cepat, sederhana, dan menghibur.
-- Tidak menggunakan dongkrak hidrolik.
-- Tidak menggunakan peralatan bengkel rumit.
+- Konsep gift terbaru mengarahkan total kunjungan kendaraan mengikuti tier gift; kendaraan tier lebih tinggi dapat memperoleh waktu showcase/kunjungan lebih panjang.
+- Angka 3 detik normal dan 6 detik maksimal dari konsep awal tidak diperlakukan sebagai batas final total kunjungan.
+- **Durasi animasi servis**, **durasi showcase**, dan **total waktu kendaraan berada di bengkel** adalah tiga parameter berbeda yang harus ditentukan terpisah.
+- Contoh kunjungan sekitar 20 detik untuk gift tier sangat tinggi masih ilustrasi owner proposal, bukan nilai yang disetujui.
+- Nilai durasi, pemicu transisi, dan kebijakan antrean tetap TBD/PENDING.
+- Tidak menggunakan dongkrak hidrolik atau peralatan bengkel rumit.
 
 ## 7. Sistem Interaksi
 
@@ -166,6 +169,8 @@ Ketentuan:
 - Hasil audit tidak mengubah status persetujuan spesifikasi, keputusan BL-033 sampai BL-045, atau keputusan PENDING.
 - **Phase 1 implementation tetap HOLD** sampai Project Owner memberikan instruksi eksplisit terpisah.
 
+
+Dokumen UI/UX & Viewer Experience Design telah dibuat sebagai WORKING DRAFT untuk memetakan alur penonton, prioritas informasi, kebutuhan wireframe, dan batas keterbacaan mobile. Dokumen ini bukan desain final dan tidak mengubah status HOLD.
 
 Status berikut mencerminkan rekonsiliasi dokumentasi terakhir:
 
