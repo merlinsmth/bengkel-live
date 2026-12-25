@@ -132,6 +132,20 @@ Target pengembangan:
 6. Gunakan GitHub sebagai sumber utama proyek.
 7. Setiap perubahan harus dapat ditelusuri dan diperiksa.
 
+## Spesifikasi Work Package Core Prototype
+
+- [P1-05A — FIFO](P1-05A_FIFO_SPEC.md)
+- [P1-05B — Duplicate Protection](P1-05B_DUPLICATE_PROTECTION_SPEC.md)
+- [P1-06 — Vehicle State Machine](P1-06_VEHICLE_STATE_MACHINE_SPEC.md)
+- [P1-07 — Lifecycle & Failure Cleanup](P1-07_LIFECYCLE_FAILURE_CLEANUP_SPEC.md)
+- [P1-08 — Correlation & Stale Response](P1-08_CORRELATION_STALE_RESPONSE_SPEC.md)
+- [P1-09 — Event Simulator Integration](P1-09_EVENT_SIMULATOR_INTEGRATION_SPEC.md)
+- [P1-10 — Android Validation & Renderer Comparison](P1-10_ANDROID_VALIDATION_RENDERER_COMPARISON_SPEC.md)
+- [P1-11 — Regression & Acceptance Tests](P1-11_REGRESSION_ACCEPTANCE_TEST_SPEC.md)
+- [P1-12 — Phase 1 Readiness & Handoff](P1-12_PHASE1_READINESS_AND_HANDOFF_CHECKLIST.md)
+
+P1-05A sampai P1-08 telah disetujui untuk dokumentasi saja. P1-09 sampai P1-12 masih berstatus REVIEW DRAFT dan akan diperiksa dalam audit paket penuh.
+
 ## Status Proyek
 
 **Pre-Implementation — Project Foundation**
@@ -140,7 +154,7 @@ Target pengembangan:
 - [x] Dokumentasi utama direkonsiliasi dengan BL-033 sampai BL-045.
 - [x] Scope Core Prototype didokumentasikan dalam AUTHORIZATION_CORE_PROTOTYPE.md.
 - [x] Persetujuan terbatas Godot 4, GDScript, dan GLB dicatat.
-- [ ] Audit teknis independen oleh Gemini.
+- [ ] Audit teknis independen oleh Gemini setelah paket dokumentasi P1-09 sampai P1-12 selesai disusun.
 - [ ] Instruksi eksplisit Project Owner untuk memulai Phase 1 — Core Prototype & Local Simulator.
 
 **Phase 1 — Core Prototype & Local Simulator (SCOPE APPROVED; IMPLEMENTATION ON HOLD)**
