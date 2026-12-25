@@ -503,9 +503,11 @@ Kapasitas antrean dan kebijakan overflow produksi tetap PENDING. Kapasitas semen
 
 ### 9.1 Overflow Policy
 
-**Status: PROPOSED — PENDING APPROVAL**
+**Status: PROPOSED — PENDING PROJECT OWNER APPROVAL**
 
-Usulan perilaku:
+**Batas penerapan:** Seluruh usulan pada bagian ini semata-mata untuk pembahasan kemungkinan kebijakan sistem produksi masa depan. Tidak satu pun merupakan kebijakan Core Prototype, telah disetujui, atau boleh diimplementasikan pada Phase 1. Seluruh usulan tetap berstatus PENDING sampai memperoleh persetujuan eksplisit Project Owner.
+
+Usulan perilaku untuk pembahasan sistem produksi masa depan:
 1. Critical interruption dan vehicle cleanup tidak boleh bergantung pada ketersediaan slot antrean biasa.
 2. Vehicle state harus tetap konsisten.
 3. Event kosmetik duplikat dapat digabungkan bila aman.
@@ -514,7 +516,7 @@ Usulan perilaku:
 6. Event yang ditolak/dibuang harus dihitung atau dicatat tanpa membocorkan data sensitif.
 7. Queue overflow tidak boleh membuat simulasi crash.
 
-Kapasitas dan ambang overflow produksi tetap PENDING dan tidak ditentukan oleh fixture TEST-ONLY. Fixture hanya menguji test harness dan tidak menyetujui kapasitas atau kebijakan overflow produksi.
+Tidak ada butir di atas yang menjadi aturan operasional Core Prototype atau izin implementasi Phase 1. Kapasitas dan ambang overflow produksi tetap PENDING dan tidak ditentukan oleh fixture TEST-ONLY. Fixture hanya menguji test harness dan tidak menyetujui kapasitas atau kebijakan overflow produksi.
 
 ---
 
