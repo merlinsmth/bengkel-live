@@ -340,7 +340,7 @@ Sistem gift lengkap belum termasuk scope Core Prototype.
 
 ---
 
-## 6. Sistem Antrean dan Prioritas Event
+## 6. Sistem Antrean Event
 
 Semua event harus diproses secara teratur.
 
