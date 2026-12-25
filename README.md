@@ -107,7 +107,7 @@ Target pengembangan:
 - Format pertukaran aset Core Prototype: GLB (disetujui terbatas; BL-039). Pipeline aset produksi belum dipilih.
 - Version control: GitHub.
 - Integrasi TikTok LIVE dan AI/TTS produksi belum diizinkan; prototype menggunakan simulasi lokal dan stub.
-- Scope Core Prototype disetujui melalui BL-040, tetapi Phase 1 implementation tetap HOLD sampai instruksi eksplisit terpisah dari Project Owner.
+- Scope Core Prototype disetujui melalui BL-040, tetapi Phase 1 Core Prototype implementation tetap HOLD sampai instruksi eksplisit terpisah dari Project Owner.
 
 ## Struktur Tim
 
@@ -130,16 +130,19 @@ Target pengembangan:
 
 ## Status Proyek
 
-**Phase 1 — Project Foundation**
+**Pre-Implementation — Project Foundation**
 
 - [x] Repository GitHub dibuat dan terhubung.
 - [x] Dokumentasi utama direkonsiliasi dengan BL-033 sampai BL-040.
 - [x] Scope Core Prototype didokumentasikan dalam AUTHORIZATION_CORE_PROTOTYPE.md.
 - [x] Persetujuan terbatas Godot 4, GDScript, dan GLB dicatat.
 - [ ] Audit teknis independen oleh Gemini.
-- [ ] Instruksi eksplisit Project Owner untuk memulai Phase 1 implementation.
+- [ ] Instruksi eksplisit Project Owner untuk memulai Phase 1 — Core Prototype & Local Simulator.
+
+**Phase 1 — Core Prototype & Local Simulator (SCOPE APPROVED; IMPLEMENTATION ON HOLD)**
+
 - [ ] Menyiapkan struktur folder sesuai kebutuhan setelah Phase 1 dimulai.
-- [ ] Memulai implementasi setelah gerbang Phase 1 dibuka.
+- [ ] Memulai implementasi hanya setelah gerbang Phase 1 dibuka secara eksplisit.
 
 ---
 
@@ -154,4 +157,4 @@ Target pengembangan:
 - [Event Contract](EVENT_CONTRACT.md)
 - [Core Prototype Authorization](AUTHORIZATION_CORE_PROTOTYPE.md)
 
-**Catatan penting:** Persetujuan scope Core Prototype bukan perintah untuk mulai coding. Phase 1 implementation masih menunggu instruksi eksplisit terpisah dari Project Owner.
+**Catatan penting:** Persetujuan scope Core Prototype bukan perintah untuk mulai coding. Phase 1 — Core Prototype & Local Simulator masih menunggu instruksi eksplisit terpisah dari Project Owner.
