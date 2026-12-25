@@ -101,12 +101,13 @@ Fitur yang direncanakan:
 Target pengembangan:
 
 - Platform pengembangan utama: Android.
-- Engine: Godot 4 (menunggu persetujuan).
-- Bahasa pemrograman: GDScript (menunggu persetujuan).
-- Renderer: Mobile Renderer (menunggu persetujuan).
-- Format aset 3D: GLB.
+- Engine Core Prototype: Godot 4 (disetujui terbatas; BL-037).
+- Bahasa Core Prototype: GDScript (disetujui terbatas; BL-038).
+- Renderer baseline pengujian: Compatibility Renderer; Mobile Renderer sebagai pembanding. Renderer final belum dipilih.
+- Format pertukaran aset Core Prototype: GLB (disetujui terbatas; BL-039). Pipeline aset produksi belum dipilih.
 - Version control: GitHub.
-- Integrasi AI dan TikTok LIVE menggunakan sistem terpisah yang akan dievaluasi.
+- Integrasi TikTok LIVE dan AI/TTS produksi belum diizinkan; prototype menggunakan simulasi lokal dan stub.
+- Scope Core Prototype disetujui melalui BL-040, tetapi Phase 1 implementation tetap HOLD sampai instruksi eksplisit terpisah dari Project Owner.
 
 ## Struktur Tim
 
@@ -131,14 +132,26 @@ Target pengembangan:
 
 **Phase 1 — Project Foundation**
 
-- [x] Membuat akun GitHub.
-- [x] Membuat repository private.
-- [ ] Menyelesaikan dokumentasi utama.
-- [ ] Audit teknologi oleh Gemini.
-- [ ] Persetujuan teknologi oleh Project Owner.
-- [ ] Menyiapkan struktur folder proyek.
-- [ ] Memulai implementasi awal.
+- [x] Repository GitHub dibuat dan terhubung.
+- [x] Dokumentasi utama direkonsiliasi dengan BL-033 sampai BL-040.
+- [x] Scope Core Prototype didokumentasikan dalam AUTHORIZATION_CORE_PROTOTYPE.md.
+- [x] Persetujuan terbatas Godot 4, GDScript, dan GLB dicatat.
+- [ ] Audit teknis independen oleh Gemini.
+- [ ] Instruksi eksplisit Project Owner untuk memulai Phase 1 implementation.
+- [ ] Menyiapkan struktur folder sesuai kebutuhan setelah Phase 1 dimulai.
+- [ ] Memulai implementasi setelah gerbang Phase 1 dibuka.
 
 ---
 
 **BENGKEL LIVE — MASUK RUSAK, KELUAR NGAKAK!**
+
+
+## Dokumen Otoritatif
+
+- [Project Anchor](PROJECT_ANCHOR.md)
+- [Decision Log](DECISION_LOG.md)
+- [Technical Design](TECHNICAL_DESIGN.md)
+- [Event Contract](EVENT_CONTRACT.md)
+- [Core Prototype Authorization](AUTHORIZATION_CORE_PROTOTYPE.md)
+
+**Catatan penting:** Persetujuan scope Core Prototype bukan perintah untuk mulai coding. Phase 1 implementation masih menunggu instruksi eksplisit terpisah dari Project Owner.
