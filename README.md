@@ -1,3 +1,4 @@
+
 # BENGKEL LIVE
 
 **MASUK RUSAK, KELUAR NGAKAK!**
@@ -58,7 +59,7 @@ Jenis kendaraan yang direncanakan:
 - Mobil mewah.
 - Mobil kecil absurd dan lucu.
 
-Batasan desain kendaraan:
+### Batasan Desain Kendaraan
 
 - Tidak menggunakan monster truck.
 - Tidak menggunakan roda berukuran ekstrem.
@@ -109,11 +110,12 @@ Target pengembangan:
 
 ## Struktur Tim
 
-Peran| Tanggung Jawab
-Project Owner| Keputusan dan persetujuan akhir
-ChatGPT| Chief Architect
-Claude| Lead Developer
-Gemini| Independent Technical Reviewer
+| Peran | Tanggung Jawab |
+|---|---|
+| Project Owner | Keputusan dan persetujuan akhir |
+| ChatGPT | Chief Architect |
+| Claude | Lead Developer |
+| Gemini | Independent Technical Reviewer |
 
 ## Prinsip Pengembangan
 
@@ -127,7 +129,7 @@ Gemini| Independent Technical Reviewer
 
 ## Status Proyek
 
-Phase 1 — Project Foundation
+**Phase 1 — Project Foundation**
 
 - [x] Membuat akun GitHub.
 - [x] Membuat repository private.
@@ -139,4 +141,4 @@ Phase 1 — Project Foundation
 
 ---
 
-BENGKEL LIVE — MASUK RUSAK, KELUAR NGAKAK!
+**BENGKEL LIVE — MASUK RUSAK, KELUAR NGAKAK!**
