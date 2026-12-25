@@ -25,13 +25,13 @@ It complements the approved visual direction and technical work-package specific
 The current project concept establishes:
 
 - RONNN is the main host, positioned at the host desk in the left foreground, interacting with viewers and reading comments.
-- Three workshop mechanics work around the vehicle in the central service area.
+- The garage has up to three temporary mechanic positions in the work area behind/around RONNN and the vehicle; these are not permanently occupied by fixed NPC crew.
 - Characters use a semi-chibi 3D visual direction.
 - The workshop is bright, colorful, and designed as an entertaining roadside garage.
 - Dialogue is in Indonesian.
 - Characters should not all speak simultaneously; dialogue queue and cooldown are part of the planned interaction approach.
 - Roasting focuses on vehicle condition rather than insulting the viewer.
-- A gift may temporarily turn its sender into an AI-controlled mechanic character named after the sender's username, for approximately three minutes; the concept currently states a maximum of three additional viewer mechanics active simultaneously. These are concept-level constraints and must be reconciled with approved technical/runtime policies before implementation.
+- Eligible donors can occupy one of up to three temporary mechanic positions as AI-controlled characters named after their usernames. Their active period is temporary (the current concept is approximately three minutes). When a mechanic's time expires, that character leaves; the position may be filled by the next eligible donor. If no eligible donor is available, the mechanic positions remain empty—there is no permanent background mechanic crew. Exact eligibility, queueing, timer behavior, replacement order, and runtime capacity policy remain to be specified and approved.
 
 These points are recorded as existing project context, not as a complete behavior specification.
 
@@ -43,58 +43,45 @@ Established role:
 - Main host and viewer-facing presenter.
 - Reads comments and guides the audience through the workshop show.
 
+Owner-provided direction:
+- RONNN is playful, likes joking, and is friendly and energetic (ramah dan heboh).
+
 Open design fields:
-- Core personality and temperament: **TBD**
 - Speaking rhythm and vocabulary: **TBD**
 - Signature phrases / catchphrases: **TBD**
 - Humor and roasting intensity: **TBD**
 - Reactions to ordinary, unusual, expensive, damaged, or impressive vehicles: **TBD**
-- Gestures, facial expressions, and idle behavior: **TBD**
 - How RONNN hands conversation to mechanics: **TBD**
 - How RONNN handles quiet periods, busy periods, and conflicting audience input: **TBD**
+- Specific idle animation set and variation rules: **TBD**
 
-### 4.2 Mechanic A — Profile TBD
+### 4.2 Temporary Mechanic Position 1 — Occupant Profile TBD
 
-- Personality contrast: **TBD**
-- Mechanical specialty or show role: **TBD**
-- Dialogue style and catchphrases: **TBD**
-- Roasting style and boundaries: **TBD**
-- Signature gestures and reactions: **TBD**
-- Relationship with RONNN and other mechanics: **TBD**
+### 4.3 Temporary Mechanic Position 2 — Occupant Profile TBD
 
-### 4.3 Mechanic B — Profile TBD
+### 4.4 Temporary Mechanic Position 3 — Occupant Profile TBD
 
-- Personality contrast: **TBD**
-- Mechanical specialty or show role: **TBD**
-- Dialogue style and catchphrases: **TBD**
-- Roasting style and boundaries: **TBD**
-- Signature gestures and reactions: **TBD**
-- Relationship with RONNN and other mechanics: **TBD**
-
-### 4.4 Mechanic C — Profile TBD
-
-- Personality contrast: **TBD**
-- Mechanical specialty or show role: **TBD**
-- Dialogue style and catchphrases: **TBD**
-- Roasting style and boundaries: **TBD**
-- Signature gestures and reactions: **TBD**
-- Relationship with RONNN and other mechanics: **TBD**
+Each position is occupied only while an eligible donor-backed mechanic is active. The three positions define the visual/interaction capacity of the concept, not three permanent named NPCs. The occupant's username supplies the character name; personality variations, specialties, dialogue style, gestures, and reactions remain **TBD**.
 
 ### 4.5 Viewer-Summoned Temporary Mechanic
 
-Concept already established:
-- Character is associated with the sender's username.
+Concept clarified by the Project Owner:
+- Character is associated with the eligible donor's username.
 - AI-controlled while active.
-- Concept duration is approximately three minutes.
-- Concept maximum is three additional active viewer mechanics.
+- Current concept duration is approximately three minutes; exact duration behavior remains to be finalized.
+- Up to three temporary donor-backed mechanic positions can be occupied.
+- When a mechanic's time expires, that character leaves and the next eligible donor may take the open position.
+- If there is no eligible donor, no mechanic occupies the positions; the scene must not show permanent substitute mechanics behind RONNN.
 
 Open design fields:
+- Eligibility requirements for a donor: **TBD**
+- Whether eligible donors wait in a replacement queue and how its order is determined: **TBD**
 - How the temporary mechanic is introduced: **TBD**
-- How it is welcomed by RONNN and the regular mechanics: **TBD**
+- How RONNN welcomes and interacts with the temporary mechanic: **TBD**
 - Allowed dialogue and behavior boundaries: **TBD**
-- How its active period is communicated: **TBD**
-- Farewell and removal choreography: **TBD**
-- Behavior when all conceptual slots are occupied: **TBD — production policy remains pending**
+- How remaining active time is communicated: **TBD**
+- Farewell, exit, and replacement choreography: **TBD**
+- Behavior when all three positions are occupied: **TBD — policy remains pending**
 
 ## 5. Interaction and Show Beats
 
@@ -108,7 +95,7 @@ The following are planning categories, not finalized scripts:
 6. Repair completion and reveal.
 7. Viewer comment or gift reaction.
 8. Temporary mechanic arrival, participation, and departure.
-9. Quiet-period behavior when no new vehicle or event arrives.
+9. Quiet-period behavior when no new vehicle or event arrives, including how RONNN stays lively without repeating a single idle loop and how empty mechanic positions are presented.
 10. Recovery behavior when a dialogue or animation cannot be delivered.
 
 For each beat, define: trigger, speaking character, optional supporting characters, dialogue intent, gesture/animation, duration target (if later approved), interruption rule, and fallback behavior.
@@ -138,7 +125,7 @@ For each character, plan reusable categories:
 - Work actions around the vehicle.
 - Greeting / farewell.
 
-Specific animation names, rigs, assets, timing, and technical implementation are **TBD**.
+RONNN's idle behavior must not rely on one monotonous looping animation. Plan a varied pool of short idle actions (for example: shifting posture, looking toward the LIVE screen, checking the wrench, reacting to chat, stretching, small celebratory motions, or glancing toward the service area), with natural pauses and context-sensitive selection. These are examples for design exploration, not finalized animation requirements. Specific animation names, rigs, assets, timing, selection logic, and technical implementation are **TBD**.
 
 ## 8. Character Consistency and Review Criteria
 
@@ -147,12 +134,13 @@ A future review should verify:
 - Dialogue voice and reactions remain consistent with the approved profile.
 - Character banter does not overwhelm the host or obscure the vehicle action.
 - Viewer-facing humor remains playful and vehicle-focused.
-- Temporary viewer mechanics fit the established cast without breaking scene readability.
+- Temporary donor-backed mechanics fit the show without breaking scene readability; empty positions are valid when no eligible donor is available.
+- RONNN's idle animation variety feels lively and avoids obvious monotonous repetition.
 - Character behavior does not bypass technical event/lifecycle ownership or pending production policies.
 
 ## 9. Open Decisions
 
-No new character personality, catchphrase, mechanic specialty, dialogue duration, AI/TTS provider, production capacity, or slot-full policy is approved by this draft.
+RONNN's playful, friendly, energetic personality direction and the temporary donor-backed mechanic occupancy model are Project Owner design inputs captured in this working draft. Detailed behavior, donor eligibility, replacement queue/order, exact timer semantics, production capacity, and slot-full policy are not yet finalized or approved.
 
 Record future decisions in the appropriate project decision process. Do not silently convert proposals in this document into approved requirements.
 
@@ -167,7 +155,8 @@ The document must be reviewed and explicitly approved through the project's gove
 ## 11. Owner Input Needed
 
 The Project Owner is invited to contribute ideas for:
-- RONNN's personality and hosting style.
+- RONNN's hosting style, catchphrases, and detailed comedic behavior.
+- RONNN's varied idle animation ideas and contextual triggers.
 - The three mechanics' contrasting personalities.
 - Catchphrases, roasting styles, and comedic boundaries.
 - Signature gestures, facial expressions, and recurring jokes.
