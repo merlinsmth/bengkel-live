@@ -146,12 +146,14 @@ Project Owner direction:
 - Display a visible owner nameplate above the vehicle, paired with the sender's profile picture/avatar.
 - The nameplate and profile picture should remain visually associated with the correct vehicle as it moves through the scene. They must not obscure the vehicle, mechanics, repair actions, or important LIVE interface elements.
 - The gift coin amount determines the presentation tier: both the nameplate style/type and the vehicle model are selected according to the contribution tier.
+- **Vehicles within the same gift tier should have multiple visual variants**, such as different body styles, silhouettes, trims, or paint colors. For example, two separate 100-coin rewards may produce different-looking vehicles while remaining in the same reward class.
+- Same-tier visual variation must not silently change the reward's underlying value: vehicles in the same tier should remain equivalent under the tier's approved reward rules (such as visit duration and other applicable treatment), even when their body or color differs.
 - The owner identity should remain visible throughout the vehicle's garage visit, not only during its entrance or completion moment.
 
 Design safeguards and open details:
 - The nameplate should present the sender's username clearly; the profile image should be placed within or beside the plate in a consistent layout.
 - Higher contribution tiers may receive more elaborate plate treatments and different vehicle models, but every tier must remain readable and visually compatible with the bright, colorful garage.
-- Exact coin thresholds, tier count/names, plate designs, vehicle catalogue/mapping, duplicate-gift aggregation rules, and any duration or stacking rules are **TBD**. Do not invent thresholds or imply that a proposed mapping is approved.
+- Exact coin thresholds, tier count/names, plate designs, the number and selection rules for same-tier vehicle variants, vehicle catalogue/mapping, duplicate-gift aggregation rules, and any duration or stacking rules are **TBD**. Do not invent thresholds or imply that a proposed mapping is approved.
 - The avatar source, availability/fallback when a profile image cannot be loaded, image moderation, and username safety/length handling require separate specification.
 - Vehicle model selection must not change vehicle gameplay/state-machine behavior or bypass event validation and lifecycle rules.
 - If multiple owner labels are visible at once, maintain clear separation and avoid overlap with mechanic nameplates and other UI.
@@ -200,6 +202,8 @@ Project Owner confirms that higher-tier vehicles should receive visibly greater 
 Proposed presentation:
 - Every vehicle, regardless of tier, receives a clear welcome, owner recognition, and a basic inspection/reaction. Lower-tier contributors must not be ignored or made to feel unwelcome.
 - Higher gift tiers may receive progressively richer presentation: more distinctive entrance/reveal, additional host commentary, more detailed mechanic inspection, stronger expressions of surprise or admiration, special gestures, and a more memorable showcase.
+- Character facial expressions and gestures should have multiple suitable variants rather than one fixed reaction per tier. The selected reaction may reflect the vehicle's body style, color, distinctive features, and gift tier, while remaining consistent with each character's personality and the show's tone.
+- Vehicles of the same gift tier may differ in body style or color, and character reactions may vary accordingly; these visual and performance variations must not make one same-tier reward objectively superior to another.
 - Premium and top-tier vehicles (for example, a supercar or hypercar) should feel like a special event in the garage. RONNN and available mechanics may pause their ordinary banter to acknowledge the vehicle, admire distinctive details, and deliver tier-appropriate reactions.
 - The vehicle's tier, owner nameplate/profile image, visit duration, and attention/showcase treatment should feel like one coherent reward.
 - The additional attention should be entertaining and proportionate, not a guarantee of an exact number of spoken lines or uninterrupted exclusive screen time.
