@@ -50,12 +50,12 @@ Arsitektur harus modular agar setiap sistem dapat dikembangkan dan diuji secara 
 |---|---|---|
 | Primary Development Device | Android | APPROVED |
 | External Tools / CI | Limited use for asset production and validation | APPROVED |
-| Game Engine | Godot 4 | PROPOSED |
-| Programming Language | GDScript | PROPOSED |
+| Game Engine | Godot 4 (Core Prototype only) | APPROVED — limited scope |
+| Programming Language | GDScript (Core Prototype only) | APPROVED — limited scope |
 | Renderer Baseline | Godot Compatibility Renderer | APPROVED |
 | Renderer Comparison | Godot Mobile Renderer | APPROVED |
 | Final Renderer | Pending real-device testing | PENDING |
-| 3D Asset Format | GLB | PROPOSED |
+| 3D Asset Exchange Format | GLB (Core Prototype only) | APPROVED — limited scope |
 | Version Control | GitHub | APPROVED in existing technical record |
 | AI Dialogue | Backend AI Service | PROPOSED |
 | Text-to-Speech | Indonesian TTS | PENDING |
@@ -89,11 +89,9 @@ Pemilihan final harus didasarkan pada hasil pengujian nyata, bukan asumsi.
 
 ### 2.3 Catatan Status Teknologi
 
-Godot 4, GDScript, dan GLB belum boleh dianggap sebagai keputusan final hanya karena tercantum dalam rancangan teknis.
+Godot 4 dan GDScript disetujui khusus Core Prototype berdasarkan BL-037 dan BL-038. GLB disetujui sebagai format pertukaran aset khusus Core Prototype berdasarkan BL-039.
 
-Status masing-masing tetap mengikuti DECISION_LOG.md.
-
-Status GitHub sebagai APPROVED tercatat pada dokumen teknis yang ada. ID keputusan formalnya di Decision Log masih menunggu konfirmasi Project Owner.
+Persetujuan terbatas tersebut tidak menetapkan engine, bahasa pemrograman, atau pipeline aset produksi/final. Status setiap keputusan mengikuti DECISION_LOG.md. GitHub tetap tercatat sebagai APPROVED.
 
 ---
 
@@ -604,7 +602,9 @@ Pengembangan dilakukan bertahap.
 
 ### Phase 2 — Core Prototype & Local Simulator
 
-Status: LIMITED PROTOTYPE AUTHORIZED AFTER DOCUMENT RECONCILIATION.
+Status: SCOPE APPROVED (BL-040); IMPLEMENTATION ON HOLD pending a separate explicit Project Owner instruction to start Phase 1.
+
+The approved scope is recorded in AUTHORIZATION_CORE_PROTOTYPE.md. Scope approval alone is not implementation authorization.
 
 Scope:
 
@@ -745,9 +745,11 @@ Tidak satu pun parameter di atas boleh dianggap final tanpa persetujuan Project 
 
 ## 15. Batas Kewenangan Implementasi
 
-### Core Prototype yang Diizinkan
+### Core Prototype Scope — Approved, Implementation Held
 
-Claude sebagai Lead Developer dapat mengerjakan scope berikut setelah dokumen dinyatakan konsisten:
+Scope berikut telah disetujui secara terbatas oleh BL-040 dan dijabarkan dalam AUTHORIZATION_CORE_PROTOTYPE.md. Persetujuan ini belum memberi izin untuk memulai coding. Phase 1 implementation tetap HOLD sampai ada instruksi eksplisit terpisah dari Project Owner.
+
+Jika instruksi mulai diberikan, Claude sebagai Lead Developer dapat mengerjakan scope berikut:
 
 - Android test scene.
 - Compatibility Renderer baseline test.
@@ -763,7 +765,7 @@ Claude sebagai Lead Developer dapat mengerjakan scope berikut setelah dokumen di
 ### Belum Diizinkan
 
 - Full TikTok LIVE integration.
-- Production AI/TTS backend integration.
+- Production AI/TTS backend integration atau penggunaan paid API.
 - Full viewer mechanic gift system.
 - Pemilihan provider AI/TTS.
 - Pemilihan backend hosting.
@@ -776,6 +778,8 @@ Setiap perluasan scope membutuhkan persetujuan Project Owner.
 ---
 
 ## 16. Governance
+
+Scope dan technology approvals BL-037 sampai BL-040 hanya berlaku dalam batas AUTHORIZATION_CORE_PROTOTYPE.md. Persetujuan tersebut tidak memulai Phase 1 implementation. Implementasi tetap HOLD sampai instruksi eksplisit terpisah dari Project Owner.
 
 1. Project Owner memegang keputusan akhir.
 2. ChatGPT bertindak sebagai Chief Architect.
