@@ -227,15 +227,15 @@ Daftar ini hanya memuat hal yang benar-benar belum diputuskan atau masih membutu
 
 1. Penetapan engine dan bahasa pemrograman untuk produksi di luar Core Prototype.
 2. Penetapan pipeline produksi dan optimasi aset 3D.
-4. Verifikasi metode, ketersediaan, kelayakan, dan risiko integrasi TikTok LIVE.
-5. Pemilihan penyedia AI.
-6. Pemilihan penyedia TTS Bahasa Indonesia.
-7. Pemilihan backend hosting dan detail deployment.
-8. Penetapan target FPS dan batas penggunaan memori berdasarkan pengujian perangkat nyata.
-9. Penetapan anggaran latensi dan biaya AI/TTS.
-10. Kebijakan final ketika tiga slot mekanik viewer sudah terisi.
-11. Kebijakan kapasitas antrean, deduplikasi event, dan penanganan overflow.
-12. Detail teknis implementasi dan pengujian produksi.
+3. Verifikasi metode, ketersediaan, kelayakan, dan risiko integrasi TikTok LIVE.
+4. Pemilihan penyedia AI.
+5. Pemilihan penyedia TTS Bahasa Indonesia.
+6. Pemilihan backend hosting dan detail deployment.
+7. Penetapan target FPS dan batas penggunaan memori berdasarkan pengujian perangkat nyata.
+8. Penetapan anggaran latensi dan biaya AI/TTS.
+9. Kebijakan final ketika tiga slot mekanik viewer sudah terisi.
+10. Kebijakan kapasitas antrean, deduplikasi event, dan penanganan overflow.
+11. Detail teknis implementasi dan pengujian produksi.
 
 ### Klarifikasi Status yang Sudah Diselesaikan
 
@@ -248,6 +248,8 @@ Daftar ini hanya memuat hal yang benar-benar belum diputuskan atau masih membutu
 
 Catatan:
 Persetujuan arah arsitektur tidak berarti seluruh provider, parameter numerik, layanan eksternal, atau detail implementasi telah disetujui.
+
+Nomor BL-041, BL-042, dan BL-043 belum menjadi entri keputusan formal dalam DECISION_LOG.md. Penyebutan nomor tersebut dalam catatan kerja atau dokumen teknis tidak dengan sendirinya membentuk keputusan resmi. Seluruh parameter dan kebijakan terkait tetap mengikuti status PROPOSED/PENDING pada dokumen terkait. Durasi servis sekitar 3 detik dan target maksimum sekitar 6 detik tetap APPROVED berdasarkan BL-014; penyebutan ulang angka tersebut tidak membuat keputusan baru atau mengubah BL-014.
 
 ---
 
