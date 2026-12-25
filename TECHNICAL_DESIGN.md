@@ -1,4 +1,3 @@
-
 # BENGKEL LIVE — TECHNICAL DESIGN
 
 Dokumen ini menjelaskan rancangan teknis awal BENGKEL LIVE.
@@ -404,3 +403,158 @@ Semua keputusan tersebut memerlukan evaluasi dan persetujuan Project Owner.
 ---
 
 **END OF TECHNICAL DESIGN**
+
+---
+
+# TECHNICAL ADDENDUM — APPROVED ARCHITECTURE DIRECTIONS
+
+## 1. Android-First Development Workflow
+
+Android remains the primary development environment.
+
+External tools and CI services are permitted only when
+necessary for:
+- 3D asset production
+- GLB validation
+- Build validation
+- Automated testing
+- Packaging and export support
+
+The use of external tooling does not change the
+Android-first development requirement.
+
+## 2. Renderer Evaluation
+
+Initial renderer testing must use Godot Compatibility
+Renderer as the baseline.
+
+Godot Mobile Renderer must also be tested as a comparison.
+
+The final renderer selection remains pending until
+performance tests have been completed on the target
+Android device.
+
+Testing must record:
+- Average FPS
+- Frame-time stability
+- Memory usage
+- Loading time
+- Visual quality
+- Device temperature and throttling behavior
+
+Do not assume either renderer is superior without
+measured results.
+
+## 3. LIVE Connector Isolation
+
+The core game must not depend on a working TikTok LIVE
+connection.
+
+A local event simulation system is mandatory.
+
+The game must support simulated:
+- Vehicle arrival
+- Gift events
+- Chat comments
+- Supporter events
+- Mechanic activation
+- Connection failure scenarios
+
+TikTok LIVE integration must remain behind an
+independent connector interface.
+
+No specific connector or API may be treated as
+available until verified.
+
+## 4. AI and TTS Separation
+
+AI and TTS processing must run independently from
+the core vehicle and garage simulation.
+
+The Android application must communicate with a
+backend proxy.
+
+API credentials must remain on the backend.
+
+The architecture must support:
+- Dialogue queue
+- Character speaking cooldown
+- Dialogue priority
+- Cached TTS audio
+- Fallback dialogue
+- AI request timeout
+- TTS request timeout
+
+AI or TTS failure must never block vehicle movement
+or prevent the garage simulation from continuing.
+
+## 5. Fast Path and Slow Path
+
+### Fast Path
+
+Responsible for:
+- Vehicle arrival
+- Vehicle service animation
+- Mechanic animation
+- Vehicle departure
+- Garage state transitions
+
+The Fast Path must not wait for an AI or TTS response.
+
+### Slow Path
+
+Responsible for:
+- AI dialogue generation
+- Chat processing
+- Moderation
+- TTS generation
+- Dialogue scheduling
+
+The Slow Path may operate asynchronously.
+
+If AI or TTS is unavailable, predefined fallback
+dialogue must be used where appropriate.
+
+## 6. Initial Performance Test
+
+The first Android prototype must test:
+- One vehicle
+- RONNN
+- Three main mechanics
+- Garage environment
+- Fixed side-view camera
+- Basic LIVE interface
+
+Compatibility Renderer is the baseline.
+Mobile Renderer is the comparison build.
+
+Performance targets must be established from
+actual device testing before production scaling.
+
+## 7. Pending Technical Specifications
+
+The following details are not yet final:
+
+- Exact event JSON schema
+- Event deduplication strategy
+- Queue overflow policy
+- AI provider
+- TTS provider
+- Backend hosting provider
+- Maximum AI and TTS latency
+- Final renderer
+- Final Android performance targets
+- Verified TikTok LIVE connector
+
+These details require separate technical specification
+and Project Owner approval.
+
+## 8. Governance
+
+This addendum records the approved directions
+BL-033 through BL-036.
+
+Previously approved decisions remain unchanged.
+
+Any change to an existing approved decision requires
+explicit Project Owner approval.
