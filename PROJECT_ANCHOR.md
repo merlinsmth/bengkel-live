@@ -8,6 +8,7 @@
 - Jenis proyek: Interactive 3D LIVE Entertainment
 - Platform utama produk: TikTok LIVE
 - Perangkat dan workflow pengembangan utama: Android-first
+- Perangkat Android utama untuk validasi fisik: vivo Y19s (RAM 8 GB / storage 256 GB, sesuai informasi yang dilaporkan).
 - External tools dan CI: Boleh digunakan secara terbatas untuk produksi aset dan validasi bila diperlukan, tanpa mengubah prinsip Android-first.
 - Project Owner: User
 
@@ -106,6 +107,10 @@ Ketentuan:
 - Keputusan final renderer menunggu hasil pengujian pada perangkat Android nyata.
 - Integrasi TikTok LIVE dan AI/TTS produksi memerlukan verifikasi serta persetujuan terpisah.
 - Core Prototype menggunakan local event simulation dan local stubs/simulation untuk AI/TTS/connector.
+- Event normal diproses melalui FIFO deterministik. Failure cleanup dan session invalidation memakai jalur lifecycle langsung; cleanup idempotent dan state kendaraan tetap konsisten.
+- Kapasitas antrean TEST-ONLY hanya berlaku pada fixture pengujian terkontrol, bukan konfigurasi/kebijakan produksi.
+- `tiktok_connector` adalah sumber RESERVED/FUTURE, bukan sumber aktif Core Prototype.
+- Geometri 3D primitif sementara diizinkan untuk scene awal/pengujian fungsi, bukan aset final.
 - Scope Core Prototype tercatat dalam AUTHORIZATION_CORE_PROTOTYPE.md dan BL-040.
 - Otorisasi scope tidak berarti implementasi sudah dimulai: Phase 1 Core Prototype implementation tetap HOLD sampai instruksi eksplisit terpisah dari Project Owner.
 - Detail teknis dan status lengkap mengikuti TECHNICAL_DESIGN.md, EVENT_CONTRACT.md, dan DECISION_LOG.md.
@@ -118,20 +123,20 @@ Ketentuan:
 - Menyetujui perubahan desain dan teknologi.
 - Memberikan persetujuan implementasi.
 
-### ChatGPT — Chief Architect
+### ChatGPT — Project Lead
 
 - Menyusun arsitektur.
 - Menjaga konsistensi dokumentasi.
 - Membuat spesifikasi fitur.
 - Memeriksa implementasi.
 
-### Claude — Lead Developer
+### Codex — Lead Coding Agent
 
-- Mengimplementasikan kode.
-- Memperbaiki bug.
+- Mengimplementasikan kode hanya setelah otorisasi implementasi terpisah.
+- Memperbaiki bug dalam scope yang disetujui.
 - Mengelola perubahan file sesuai instruksi.
 
-### Gemini — Independent Reviewer
+### Gemini — Technical Reviewer
 
 - Melakukan audit teknis.
 - Menemukan risiko dan kelemahan.
@@ -152,7 +157,7 @@ Status berikut mencerminkan rekonsiliasi dokumentasi terakhir:
 
 - README.md: Created.
 - PROJECT_ANCHOR.md: Reconciled project summary.
-- DECISION_LOG.md: Reconciled decision record, termasuk BL-033 sampai BL-040.
+- DECISION_LOG.md: Reconciled decision record, termasuk BL-033 sampai BL-045.
 - AUTHORIZATION_CORE_PROTOTYPE.md: Batas scope Core Prototype dan gerbang Phase 1 — Core Prototype.
 - TECHNICAL_DESIGN.md: Reconciled technical architecture; implementation details remain subject to their stated status.
 - EVENT_CONTRACT.md: Reconciled canonical event contract, version 0.2.
@@ -166,6 +171,7 @@ Catatan rekonsiliasi:
 - Pemrosesan AI/TTS produksi dirancang menggunakan backend proxy, dialogue queue, cache audio, fallback, dan pemisahan dari simulasi game sesuai BL-036; integrasi produksi belum diizinkan.
 - Godot 4, GDScript, dan GLB hanya disetujui untuk Core Prototype sesuai BL-037 sampai BL-039.
 - BL-040 menyetujui scope, bukan memulai implementasi. Phase 1 — Core Prototype memerlukan instruksi mulai yang eksplisit.
+- BL-041 sampai BL-045 mencatat struktur tim, FIFO/lifecycle, fixture TEST-ONLY, geometri sementara, dan perangkat validasi vivo Y19s.
 
 **PROJECT_ANCHOR.md merangkum identitas, visi, dan batasan proyek. DECISION_LOG.md merupakan acuan otoritatif untuk status keputusan. Jika terdapat perbedaan, keputusan APPROVED di DECISION_LOG.md yang berlaku.**
 
