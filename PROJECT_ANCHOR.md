@@ -107,7 +107,7 @@ Ketentuan:
 - Integrasi TikTok LIVE dan AI/TTS produksi memerlukan verifikasi serta persetujuan terpisah.
 - Core Prototype menggunakan local event simulation dan local stubs/simulation untuk AI/TTS/connector.
 - Scope Core Prototype tercatat dalam AUTHORIZATION_CORE_PROTOTYPE.md dan BL-040.
-- Otorisasi scope tidak berarti implementasi sudah dimulai: Phase 1 implementation tetap HOLD sampai instruksi eksplisit terpisah dari Project Owner.
+- Otorisasi scope tidak berarti implementasi sudah dimulai: Phase 1 Core Prototype implementation tetap HOLD sampai instruksi eksplisit terpisah dari Project Owner.
 - Detail teknis dan status lengkap mengikuti TECHNICAL_DESIGN.md, EVENT_CONTRACT.md, dan DECISION_LOG.md.
 
 ## 10. Struktur Tim dan Wewenang
@@ -153,7 +153,7 @@ Status berikut mencerminkan rekonsiliasi dokumentasi terakhir:
 - README.md: Created.
 - PROJECT_ANCHOR.md: Reconciled project summary.
 - DECISION_LOG.md: Reconciled decision record, termasuk BL-033 sampai BL-040.
-- AUTHORIZATION_CORE_PROTOTYPE.md: Batas scope Core Prototype dan gerbang Phase 1.
+- AUTHORIZATION_CORE_PROTOTYPE.md: Batas scope Core Prototype dan gerbang Phase 1 — Core Prototype.
 - TECHNICAL_DESIGN.md: Reconciled technical architecture; implementation details remain subject to their stated status.
 - EVENT_CONTRACT.md: Reconciled canonical event contract, version 0.2.
 
@@ -165,7 +165,7 @@ Catatan rekonsiliasi:
 - Sistem simulasi event lokal harus dibangun dan diuji sebelum konektor TikTok LIVE sesuai BL-035.
 - Pemrosesan AI/TTS produksi dirancang menggunakan backend proxy, dialogue queue, cache audio, fallback, dan pemisahan dari simulasi game sesuai BL-036; integrasi produksi belum diizinkan.
 - Godot 4, GDScript, dan GLB hanya disetujui untuk Core Prototype sesuai BL-037 sampai BL-039.
-- BL-040 menyetujui scope, bukan memulai implementasi. Phase 1 memerlukan instruksi mulai yang eksplisit.
+- BL-040 menyetujui scope, bukan memulai implementasi. Phase 1 — Core Prototype memerlukan instruksi mulai yang eksplisit.
 
 **PROJECT_ANCHOR.md merangkum identitas, visi, dan batasan proyek. DECISION_LOG.md merupakan acuan otoritatif untuk status keputusan. Jika terdapat perbedaan, keputusan APPROVED di DECISION_LOG.md yang berlaku.**
 
