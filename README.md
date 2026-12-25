@@ -106,7 +106,11 @@ Target pengembangan:
 - Renderer baseline pengujian: Compatibility Renderer; Mobile Renderer sebagai pembanding. Renderer final belum dipilih.
 - Format pertukaran aset Core Prototype: GLB (disetujui terbatas; BL-039). Pipeline aset produksi belum dipilih.
 - Version control: GitHub.
-- Integrasi TikTok LIVE dan AI/TTS produksi belum diizinkan; prototype menggunakan simulasi lokal dan stub.
+- Core Prototype memakai FIFO deterministik untuk event normal; cleanup dan session invalidation memiliki jalur lifecycle langsung.
+- `tiktok_connector` adalah sumber RESERVED/FUTURE, bukan sumber aktif Core Prototype.
+- Kapasitas antrean TEST-ONLY hanya untuk fixture pengujian terkontrol; kebijakan produksi tetap PENDING.
+- Scene awal boleh memakai geometri 3D primitif sementara, bukan aset final.
+- Perangkat validasi Android utama: vivo Y19s (RAM 8 GB / storage 256 GB, sesuai informasi yang dilaporkan).
 - Scope Core Prototype disetujui melalui BL-040, tetapi Phase 1 Core Prototype implementation tetap HOLD sampai instruksi eksplisit terpisah dari Project Owner.
 
 ## Struktur Tim
@@ -114,9 +118,9 @@ Target pengembangan:
 | Peran | Tanggung Jawab |
 |---|---|
 | Project Owner | Keputusan dan persetujuan akhir |
-| ChatGPT | Chief Architect |
-| Claude | Lead Developer |
-| Gemini | Independent Technical Reviewer |
+| ChatGPT | Project Lead |
+| Codex | Lead Coding Agent |
+| Gemini | Technical Reviewer |
 
 ## Prinsip Pengembangan
 
@@ -133,7 +137,7 @@ Target pengembangan:
 **Pre-Implementation — Project Foundation**
 
 - [x] Repository GitHub dibuat dan terhubung.
-- [x] Dokumentasi utama direkonsiliasi dengan BL-033 sampai BL-040.
+- [x] Dokumentasi utama direkonsiliasi dengan BL-033 sampai BL-045.
 - [x] Scope Core Prototype didokumentasikan dalam AUTHORIZATION_CORE_PROTOTYPE.md.
 - [x] Persetujuan terbatas Godot 4, GDScript, dan GLB dicatat.
 - [ ] Audit teknis independen oleh Gemini.
