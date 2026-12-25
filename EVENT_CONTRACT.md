@@ -505,7 +505,7 @@ Kapasitas antrean dan kebijakan overflow produksi tetap PENDING. Kapasitas semen
 
 **Status: PROPOSED — PENDING PROJECT OWNER APPROVAL**
 
-**Batas penerapan:** Seluruh usulan pada bagian ini semata-mata untuk pembahasan kemungkinan kebijakan sistem produksi masa depan. Tidak satu pun merupakan kebijakan Core Prototype, telah disetujui, atau boleh diimplementasikan pada Phase 1. Seluruh usulan tetap berstatus PENDING sampai memperoleh persetujuan eksplisit Project Owner.
+**Batas penerapan:** Seluruh usulan pada bagian ini semata-mata untuk pembahasan kemungkinan kebijakan sistem produksi masa depan. Usulan ini bukan kebijakan Core Prototype, belum disetujui, dan tidak boleh diimplementasikan pada Phase 1. Seluruh usulan tetap berstatus PENDING sampai memperoleh persetujuan eksplisit Project Owner.
 
 Usulan perilaku untuk pembahasan sistem produksi masa depan:
 1. Critical interruption dan vehicle cleanup tidak boleh bergantung pada ketersediaan slot antrean biasa.
