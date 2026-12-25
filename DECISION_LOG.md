@@ -1,4 +1,3 @@
-
 # BENGKEL LIVE — DECISION LOG
 
 Dokumen ini mencatat keputusan penting dalam pengembangan BENGKEL LIVE.
@@ -228,3 +227,57 @@ Tidak ada AI yang boleh mengubah keputusan APPROVED tanpa persetujuan Project Ow
 3. Perubahan keputusan harus mencatat tanggal dan alasan.
 4. Keputusan yang memengaruhi desain utama memerlukan persetujuan Project Owner.
 5. AI tidak boleh mengubah keputusan secara sepihak.
+
+---
+
+## BL-033 — Android-First Workflow with External Tooling Exception
+
+- Status: APPROVED
+- Decision:
+  Android remains the primary development device and workflow.
+  External tools or CI services may be used when necessary,
+  specifically for asset production and validation.
+- Scope:
+  This exception does not change the Android-first development
+  requirement.
+- Approved by: Project Owner
+
+## BL-034 — Renderer Testing Baseline
+
+- Status: APPROVED
+- Decision:
+  Godot Compatibility Renderer is the baseline for initial
+  Android testing.
+  Godot Mobile Renderer remains a comparison candidate.
+- Scope:
+  This decision does not establish the final renderer.
+  Final selection requires real-device testing.
+- Approved by: Project Owner
+
+## BL-035 — LIVE Integration Development Strategy
+
+- Status: APPROVED
+- Decision:
+  A local event simulation system must be implemented and
+  tested before any TikTok LIVE connector integration.
+  A LIVE connector may only be integrated after its method,
+  availability, feasibility, and operational risks have
+  been verified.
+- Scope:
+  The simulation system must work independently of TikTok LIVE.
+- Approved by: Project Owner
+
+## BL-036 — AI and TTS Architecture
+
+- Status: APPROVED
+- Decision:
+  AI and TTS processing must use a backend proxy.
+  The architecture must include:
+  - Dialogue queue
+  - TTS audio cache
+  - Fallback dialogue
+  - Separation between game simulation and AI processing
+- Security:
+  API credentials must not be embedded in the Android
+  application or committed to the repository.
+- Approved by: Project Owner
