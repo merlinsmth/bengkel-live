@@ -71,6 +71,17 @@ The following are candidate information groups, not final positions or dimension
 
 Avoid displaying every possible detail simultaneously. The final layout should prioritize the current vehicle, owner identity, host, and essential participation guidance.
 
+### 4.5 Initial Information Priority
+
+Use this as the starting hierarchy for wireframe review, not a final fixed layout:
+1. **Primary stage:** current vehicle and its action, with its owner identity clearly attached.
+2. **Host and character context:** RONNN and any active temporary donor mechanics; empty mechanic positions remain visually intentional.
+3. **Participation clarity:** a compact guide or progress cue explaining how viewers can contribute, shown without implying unapproved gift thresholds.
+4. **LIVE recognition:** gift acknowledgement and Recent Supporters, visible but secondary to the current vehicle.
+5. **Secondary activity:** selected comments and non-critical status messages, which may be condensed or rotated when the screen is busy.
+
+If platform-native LIVE controls already display equivalent information, the custom overlay should avoid duplicating it unless duplication serves a clear viewer-experience purpose. Exact platform behavior and safe areas must be verified before final placement.
+
 ## 5. Mobile Readability and Layout Constraints
 
 - Design for portrait mobile viewing as the primary presentation assumption, subject to confirmation against the actual LIVE setup.
@@ -126,6 +137,8 @@ Design a visible state for each relevant case:
 
 These are design states, not approvals of the underlying operational policies.
 
+For wireframe purposes, show the user-visible state without inventing an operational answer. For example, a waiting indicator may say that a vehicle is waiting, but must not display an exact queue position until queue ordering and capacity policies are approved.
+
 ## 9. Cross-Document Issues to Reconcile
 
 - `PROJECT_ANCHOR.md` currently summarizes service animation as approximately 3 seconds normal and 6 seconds maximum. The newer character/gift design introduces tier-dependent vehicle visit duration and a possible premium showcase. The project must distinguish **service animation duration**, **showcase duration**, and **total vehicle visit duration** before those values are treated as consistent.
@@ -136,8 +149,8 @@ These are design states, not approvals of the underlying operational policies.
 ## 10. Deliverables and Recommended Sequence
 
 1. **Experience map:** map viewer states and the information needed in each state.
-2. **Low-fidelity wireframes:** rough portrait-screen layouts for idle, vehicle arrival/service, gift acknowledgement, premium showcase, and busy/quiet states.
-3. **UI inventory:** list every panel, label, badge, notification, and fallback state with its purpose and priority.
+2. **UI inventory and priority matrix:** list each panel, label, badge, notification, and fallback state, including purpose, importance, and whether it may be hidden or condensed.
+3. **Low-fidelity wireframes:** rough portrait-screen layouts for (a) idle/first-join, (b) vehicle waiting and arrival, (c) normal service, (d) premium showcase, (e) gift acknowledgement and supporter rotation, and (f) busy/quiet or degraded states.
 4. **Visual direction sheet:** colors, typography, component styles, nameplates, icons, and motion principles.
 5. **Review against the 3D composition:** verify that UI does not collide with RONNN, mechanics, vehicles, or camera framing.
 6. **Prototype validation plan:** after implementation is explicitly authorized, test readability and performance on the primary Android validation device and other representative screen sizes.
