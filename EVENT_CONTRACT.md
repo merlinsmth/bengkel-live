@@ -484,7 +484,7 @@ Operasi lifecycle berikut tidak boleh menunggu atau dimasukkan ke antrean FIFO n
 - Pelepasan resource untuk menyelesaikan cleanup.
 - Pelepasan alur agar kendaraan berikutnya dapat diproses.
 
-Operasi tersebut berjalan melalui jalur lifecycle langsung. Ini bukan sistem penjadwalan berdasarkan prioritas dan tidak membentuk prioritas event. AI/TTS tidak boleh memblokir vehicle state machine.
+Operasi tersebut berjalan melalui jalur lifecycle langsung, terpisah dari urutan FIFO event normal. AI/TTS tidak boleh memblokir vehicle state machine.
 
 Kebijakan penjadwalan event untuk sistem produksi masa depan tetap PENDING dan tidak ditentukan oleh kontrak Core Prototype.
 
