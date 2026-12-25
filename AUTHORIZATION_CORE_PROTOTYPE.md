@@ -21,13 +21,16 @@ These approvals are limited to the Core Prototype. They do not select a final re
 The Core Prototype may cover:
 
 1. A local event simulator; no live TikTok connection.
-2. Basic event-envelope validation and a local dialogue/event queue, without implementing unapproved thresholds or policies.
+2. Basic event-envelope validation and a local dialogue/event queue. The Core Prototype queue uses deterministic FIFO for normal events; failure cleanup and session invalidation use a direct lifecycle path and must not be delayed by FIFO. No unapproved thresholds or production policies may be implemented.
 3. Vehicle lifecycle and state-machine behavior.
-4. Cleanup and recovery when a vehicle or event leaves an active state or fails.
+4. Cleanup and recovery when a vehicle or event leaves an active state or fails. Cleanup must be idempotent, invalidate the active session, preserve consistent terminal vehicle state, and allow the next vehicle to proceed without waiting for the normal FIFO queue.
 5. Local correlation/session identifiers and tests for stale asynchronous responses.
-6. Android build and device testing.
+6. Android build and device testing, using vivo Y19s as the primary physical validation device (reported 8 GB RAM / 256 GB storage; remaining device details are subject to verification).
 7. Comparison testing of Godot Compatibility and Mobile renderers; no final renderer selection is implied.
 8. Local stubs or deterministic simulations for AI, TTS, and connector responses.
+9. Temporary primitive 3D geometry for the initial scene and functional validation only; this does not approve final art assets or replace GLB as the approved asset exchange format.
+
+Any temporary queue-capacity values are permitted only inside controlled test fixtures, clearly labeled TEST-ONLY. They are not runtime configuration, production capacity, or an overflow policy. The `tiktok_connector` source remains RESERVED/FUTURE and is not active in the Core Prototype. Username Sanitizer implementation is not part of the authorized prototype scope.
 
 ## Explicit exclusions
 
