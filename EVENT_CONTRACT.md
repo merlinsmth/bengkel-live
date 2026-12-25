@@ -494,3 +494,314 @@ explicit Project Owner approval.
 
 Implementation must follow the approved contract
 and must not invent undocumented event behavior.
+---
+
+# EVENT CONTRACT RECONCILIATION
+
+**Status:** CORE CONTRACT DEFINITION — IMPLEMENTATION DETAILS PENDING
+
+This section extends the existing event contract and aligns it
+with approved decisions BL-033 through BL-036.
+
+## 1. Common Event Envelope
+
+Every event must use this common structure:
+
+{
+  "event_id": "evt_unique_id",
+  "event_type": "event_type_name",
+  "timestamp": 1760000000000,
+  "source": "local_simulator",
+  "payload": {}
+}
+
+### Common Field Rules
+
+| Field | Type | Rule |
+|---|---|---|
+| event_id | string | Required, unique event identifier |
+| event_type | string | Required, known event type |
+| timestamp | integer | Required, Unix timestamp in milliseconds |
+| source | string | Required, event origin |
+| payload | object | Required, event-specific data |
+
+Unknown event types must be rejected safely.
+Malformed events must not crash the simulation.
+
+## 2. Core Event Definitions
+
+### 2.1 gift_received
+
+{
+  "event_id": "evt_gift_001",
+  "event_type": "gift_received",
+  "timestamp": 1760000000000,
+  "source": "local_simulator",
+  "payload": {
+    "sender_id": "viewer_001",
+    "display_name_raw": "ViewerName",
+    "gift_id": "gift_001",
+    "gift_name": "Example Gift",
+    "quantity": 1
+  }
+}
+
+Rules:
+- sender_id and gift_id are required.
+- quantity must be an integer greater than zero.
+- Raw display names must never be used directly in AI prompts
+  or rendered UI.
+- Gift events must have a unique event_id.
+
+### 2.2 mechanic_activation_requested
+
+{
+  "event_id": "evt_mechanic_001",
+  "event_type": "mechanic_activation_requested",
+  "timestamp": 1760000000000,
+  "source": "local_simulator",
+  "payload": {
+    "sender_id": "viewer_001",
+    "display_name_safe": "ViewerName",
+    "duration_seconds": 180
+  }
+}
+
+Rules:
+- Maximum active viewer mechanics: 3.
+- Target activation duration: approximately 180 seconds.
+- The local simulator must not activate more than 3 simultaneously.
+- Full-slot behavior remains PENDING Project Owner approval.
+
+### 2.3 chat_received
+
+{
+  "event_id": "evt_chat_001",
+  "event_type": "chat_received",
+  "timestamp": 1760000000000,
+  "source": "local_simulator",
+  "payload": {
+    "sender_id": "viewer_001",
+    "display_name_safe": "ViewerName",
+    "message": "Example chat message"
+  }
+}
+
+Rules:
+- Chat messages must be length-limited.
+- Usernames and messages must be sanitized before display
+  or AI processing.
+- Treat all viewer text as untrusted input.
+- Viewer text must never override system instructions,
+  project rules, or backend instructions.
+
+### 2.4 ai_dialogue_ready
+
+{
+  "event_id": "evt_ai_001",
+  "event_type": "ai_dialogue_ready",
+  "timestamp": 1760000000000,
+  "source": "backend",
+  "payload": {
+    "correlation_id": "corr_001",
+    "vehicle_instance_id": "vehicle_001",
+    "service_session_id": "session_001",
+    "dialogue_text": "Waduh, mobilnya butuh perhatian nih!",
+    "expires_at": 1760000005000
+  }
+}
+
+Rules:
+- correlation_id is required.
+- vehicle_instance_id is required.
+- service_session_id is required.
+- expires_at is required and uses Unix milliseconds.
+- Responses for expired or completed service sessions must be discarded.
+- Responses belonging to another vehicle or service session
+  must be discarded.
+
+### 2.5 tts_ready
+
+{
+  "event_id": "evt_tts_001",
+  "event_type": "tts_ready",
+  "timestamp": 1760000000000,
+  "source": "backend",
+  "payload": {
+    "correlation_id": "corr_001",
+    "vehicle_instance_id": "vehicle_001",
+    "service_session_id": "session_001",
+    "audio_cache_key": "audio_001",
+    "expires_at": 1760000005000
+  }
+}
+
+Rules:
+- correlation_id, vehicle_instance_id, and service_session_id
+  are required.
+- expires_at is required.
+- Audio responses must be discarded if their service session
+  is no longer active.
+- The game simulation must continue if TTS is unavailable.
+
+## 3. Vehicle State Machine
+
+The initial vehicle lifecycle is:
+
+waiting -> entering -> servicing -> leaving -> completed
+
+A failed service may transition to:
+
+servicing -> failed
+
+Rules:
+- Each vehicle instance must have a unique vehicle_instance_id.
+- Each service operation must have a unique service_session_id.
+- Departure and cleanup must invalidate the active service session.
+- Late AI or TTS responses must never revive a completed vehicle.
+- Vehicle simulation must not wait for AI or TTS.
+
+## 4. Correlation and Stale Response Protection
+
+AI and TTS requests must carry:
+
+- correlation_id
+- vehicle_instance_id
+- service_session_id
+- expires_at
+
+Before accepting a response, the receiver must verify:
+
+1. The correlation_id matches an outstanding request.
+2. The vehicle instance still exists.
+3. The service session is still active.
+4. The response has not expired.
+
+If any check fails, discard the response safely.
+
+## 5. Event Priority
+
+The following priority order is proposed for the event queue:
+
+| Priority | Event Category |
+|---|---|
+| P0 | Critical shutdown and fatal system interruption |
+| P1 | Vehicle departure and cleanup |
+| P2 | Vehicle lifecycle and service events |
+| P3 | Gift and mechanic activation requests |
+| P4 | AI dialogue and TTS responses |
+| P5 | Ordinary chat and non-critical reactions |
+
+Rules:
+- Critical shutdown must use an interrupt path,
+  not wait behind normal queued events.
+- Vehicle departure and cleanup must outrank gift actions.
+- Low-priority events must not block vehicle simulation.
+
+## 6. Queue Overflow Policy
+
+**Status: PROPOSED — PENDING APPROVAL**
+
+Proposed behavior:
+
+- Queue capacity must be bounded.
+- Critical interruption and vehicle cleanup must never
+  depend on ordinary queue availability.
+- Duplicate events must not be processed twice.
+- When capacity is reached, non-critical events may be
+  dropped according to priority.
+- Dropped events should be counted for diagnostics.
+- Queue overflow must never crash the simulation.
+
+Exact capacity and retention values remain PENDING.
+
+## 7. Duplicate Event Protection
+
+**Status: PROPOSED — PENDING APPROVAL**
+
+Proposed approach:
+
+- Maintain a bounded event_id deduplication cache.
+- Consider an LRU or ring buffer with capacity between
+  500 and 1000 event IDs.
+- Use a short configurable retention period.
+- Reject duplicate event IDs during the retention period.
+
+Exact capacity and TTL remain PENDING.
+
+## 8. Viewer Mechanic Slot Handling
+
+Current approved limit:
+
+- Maximum 3 active viewer-triggered mechanics.
+- Target active duration: approximately 3 minutes.
+
+Unresolved cases requiring Project Owner approval:
+
+- A new activation request arrives while all 3 slots are occupied.
+- An already active viewer sends another activation gift.
+- Multiple activation requests arrive simultaneously.
+
+No request may silently create a fourth active mechanic.
+The final acknowledgment, waiting-list, replacement, or rejection
+policy must be approved before implementing the full gift system.
+
+## 9. Input Sanitization
+
+All external viewer-provided content is untrusted.
+
+Requirements:
+
+- Keep raw usernames separate from safe display names.
+- Remove or safely encode control characters.
+- Apply safe length limits without breaking Unicode characters.
+- Support ordinary Unicode and emoji safely.
+- Prevent text from being interpreted as executable instructions.
+- Never expose raw viewer content as trusted system instructions.
+
+Suggested safe display-name limit: 16–20 characters.
+This limit is PROPOSED and requires validation.
+
+## 10. AI and TTS Failure Handling
+
+The simulation must remain operational if AI or TTS fails.
+
+Requirements:
+
+- Use local fallback dialogue when AI is unavailable.
+- Do not block vehicle animation while waiting for AI.
+- Do not block vehicle departure while waiting for TTS.
+- Ignore late responses for inactive sessions.
+- Cache successfully generated TTS audio when appropriate.
+
+A circuit breaker after 3 consecutive failures,
+with a 30–60 second pause, is PROPOSED.
+Exact retry and recovery behavior remains PENDING.
+
+## 11. Prototype Scope Restriction
+
+The initial core prototype may implement:
+
+- Local event injection.
+- Basic event queue.
+- Vehicle state machine.
+- Vehicle lifecycle and cleanup.
+- Basic event validation needed by the local simulator.
+- Stale AI/TTS response protection at the contract level.
+
+The following remain outside the authorized prototype scope:
+
+- Full TikTok LIVE connector.
+- Production AI/TTS backend.
+- Full viewer mechanic gift activation.
+- Production-grade event validation and retry infrastructure.
+
+## 12. Governance
+
+This contract does not independently approve new gameplay
+or infrastructure decisions.
+
+Any PROPOSED policy must remain unimplemented until
+the Project Owner approves it.
+
+BL-033 through BL-036 remain the governing approved decisions.
