@@ -1,0 +1,59 @@
+# Core Prototype Authorization
+
+**Project:** BENGKEL LIVE  
+**Authorization date:** 2026-12-25  
+**Status:** APPROVED — scope authorization only
+
+## Purpose
+
+This document records the Project Owner's approval of the bounded Core Prototype scope. It does not authorize production implementation, production integrations, deployment, or spending on paid services.
+
+## Approved technology choices (Core Prototype only)
+
+- Godot 4 as the engine for the Core Prototype.
+- GDScript as the programming language for the Core Prototype.
+- GLB as the 3D asset exchange format for the Core Prototype.
+
+These approvals are limited to the Core Prototype. They do not select a final renderer or establish the production asset pipeline.
+
+## Approved prototype scope
+
+The Core Prototype may cover:
+
+1. A local event simulator; no live TikTok connection.
+2. Basic event-envelope validation and a local dialogue/event queue, without implementing unapproved thresholds or policies.
+3. Vehicle lifecycle and state-machine behavior.
+4. Cleanup and recovery when a vehicle or event leaves an active state or fails.
+5. Local correlation/session identifiers and tests for stale asynchronous responses.
+6. Android build and device testing.
+7. Comparison testing of Godot Compatibility and Mobile renderers; no final renderer selection is implied.
+8. Local stubs or deterministic simulations for AI, TTS, and connector responses.
+
+## Explicit exclusions
+
+This authorization does not approve:
+
+- A production TikTok LIVE connector or live account integration.
+- Production AI or TTS backend integration, paid API usage, or provider selection.
+- Full gift processing or gift-triggered mechanic activation.
+- Hosting, deployment, or selection of production infrastructure/providers.
+- Final renderer selection before device testing and a separate decision.
+- A production-grade event validator.
+- Unapproved queue thresholds, priorities, timeouts, retry rules, circuit breakers, or mechanic-slot policies.
+- Any production release or expansion beyond the bounded prototype scope.
+
+## Phase gate
+
+Approval of this document authorizes the scope only. **Phase 1 implementation remains on hold until the Project Owner gives a separate, explicit instruction to start Phase 1.**
+
+Until that instruction is given, work may be limited to planning, documentation, review, and preparation within the approved scope.
+
+## Security and cost constraints
+
+- Never place API keys, tokens, passwords, or other credentials in the repository, game project, or Android APK.
+- Do not request or use paid API services for the local prototype.
+- Keep AI/TTS and external connector behavior simulated locally.
+
+## Governance
+
+Any scope expansion, production integration, paid service usage, final renderer selection, or new operational policy requires a separate explicit Project Owner decision and must be recorded in DECISION_LOG.md.
