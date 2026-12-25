@@ -22,6 +22,10 @@ This is a planning and handoff control document. It does not authorize implement
 | TECHNICAL_DESIGN.md | Architecture directions and implementation boundaries consistent | Full audit pending |
 | EVENT_CONTRACT.md | Canonical event contract and unresolved policies consistent | Full audit pending |
 | AUTHORIZATION_CORE_PROTOTYPE.md | Scope, exclusions, security, and HOLD explicit | Full audit pending |
+| P1-01_GODOT_PROJECT_FOUNDATION_SPEC.md | Review/approval required | Pending |
+| P1-02_GARAGE_SCENE_FOUNDATION_SPEC.md | Review/approval required | Pending |
+| P1-03_EVENT_ENVELOPE_VALIDATION_SPEC.md | Review/approval required | Pending |
+| P1-04_LOCAL_EVENT_SIMULATOR_SPEC.md | Review/approval required | Pending |
 | P1-05A_FIFO_SPEC.md | APPROVED — documentation only | Reverify in full audit |
 | P1-05B_DUPLICATE_PROTECTION_SPEC.md | APPROVED — documentation only | Reverify in full audit |
 | P1-06_VEHICLE_STATE_MACHINE_SPEC.md | APPROVED — documentation only | Reverify in full audit |
@@ -96,8 +100,7 @@ There is no automatic transition from READY to implementation. Only a separate e
 ## 8. Current status at creation
 
 - P1-05A through P1-08 have documentation approval recorded.
-- P1-09 remains a review draft.
-- P1-10, P1-11, and P1-12 are review drafts.
+- P1-01 through P1-04 and P1-09 through P1-12 are review drafts.
 - Full-package audit is intentionally deferred until the planned documentation set is assembled.
 - No implementation has been authorized or started by this document.
 
