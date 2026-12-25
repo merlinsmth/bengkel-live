@@ -14,6 +14,8 @@ This is a planning and handoff control document. It does not authorize implement
 
 ## 2. Required document inventory
 
+The inventory contains **19 unique files**: six canonical documents and thirteen work-package specification files. P1-05A and P1-05B are separate files.
+
 | Document | Required state at handoff | Current verification |
 |---|---|---|
 | README.md | Current summary and HOLD visible | Verified — Gemini final audit ACCEPT (2026-12-25) |
@@ -107,7 +109,7 @@ There is no automatic transition from READY to implementation. Only a separate e
 ## 9. Audit result update — 2026-12-25
 
 - Gemini final documentation audit: **ACCEPT**.
-- Document coverage: **18/18 unique documents verified**, including supplementary P1-03 review.
+- Document coverage: **19/19 unique documents verified**, including supplementary P1-03 review.
 - Documentation readiness: **READY FOR PROJECT OWNER START DECISION**.
 - Optional LOW note: P1-03 §4 does not locally enumerate active prototype event types; it relies on EVENT_CONTRACT.md and P1-09. No mandatory correction was identified.
 - This audit result does not approve this checklist or any other review-draft specification.
