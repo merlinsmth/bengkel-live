@@ -377,7 +377,7 @@ API credentials must not be embedded in the Android application or committed to 
 ### BL-042 — FIFO Deterministik dan Jalur Lifecycle Langsung
 - Status: APPROVED
 - Keputusan: Event normal Core Prototype diproses dengan antrean FIFO deterministik. Failure cleanup, session invalidation, dan pemrosesan kendaraan berikutnya tidak boleh tertahan oleh FIFO dan memiliki jalur lifecycle langsung.
-- Batasan: Cleanup wajib idempotent; transisi state kendaraan harus konsisten. Tidak menetapkan kebijakan penjadwalan berdasarkan prioritas atau kebijakan antrean produksi.
+- Batasan: Cleanup wajib idempotent; transisi state kendaraan harus konsisten. Tidak menetapkan mekanisme penjadwalan tambahan atau kebijakan antrean produksi.
 - Approved by: Project Owner
 - Date: 2026-12-25
 
