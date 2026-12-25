@@ -366,6 +366,8 @@ Ketentuan:
 
 Arah prioritas yang digunakan dalam kontrak event:
 
+Pemetaan P0–P5 berikut hanya contoh PROPOSED dari EVENT_CONTRACT.md, bukan kebijakan prioritas yang disetujui atau izin untuk membangun scheduler:
+
 - P0: Critical shutdown dan fatal system interruption.
 - P1: Vehicle departure dan cleanup.
 - P2: Vehicle lifecycle dan service events.
@@ -373,9 +375,9 @@ Arah prioritas yang digunakan dalam kontrak event:
 - P4: AI dialogue dan TTS responses.
 - P5: Ordinary chat dan non-critical reactions.
 
-Critical shutdown menggunakan jalur interrupt tersendiri, bukan menunggu antrean normal.
+Tidak ada P0/P1 scheduler atau priority behavior yang boleh dianggap disetujui. Penanganan keselamatan dasar yang diperlukan untuk menjaga cleanup kendaraan tetap aman tidak boleh diperluas menjadi implementasi priority policy yang belum disetujui.
 
-Prioritas dan kebijakan antrean harus mengikuti EVENT_CONTRACT.md.
+Prioritas dan kebijakan antrean harus mengikuti status PROPOSED/PENDING di EVENT_CONTRACT.md.
 
 ### 6.2 Duplicate Protection
 
@@ -594,6 +596,8 @@ Pengembangan dilakukan bertahap.
 
 ### Phase 1 — Documentation and Foundation
 
+Status: Documentation reconciliation completed. The remaining Phase 1 implementation/start gate requires a separate explicit instruction from the Project Owner.
+
 - Menyelesaikan dokumentasi.
 - Menyelaraskan Decision Log.
 - Menyelaraskan Technical Design.
@@ -602,7 +606,7 @@ Pengembangan dilakukan bertahap.
 
 ### Phase 2 — Core Prototype & Local Simulator
 
-Status: SCOPE APPROVED (BL-040); IMPLEMENTATION ON HOLD pending a separate explicit Project Owner instruction to start Phase 1.
+Status: SCOPE APPROVED (BL-040); IMPLEMENTATION ON HOLD. No coding may begin until the Project Owner explicitly instructs the team to start Phase 1 implementation.
 
 The approved scope is recorded in AUTHORIZATION_CORE_PROTOTYPE.md. Scope approval alone is not implementation authorization.
 
