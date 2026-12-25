@@ -170,15 +170,15 @@ Pengecualian ini tidak mengubah prinsip Android-first.
 
 BL-023 tetap menjadi bagian dari riwayat keputusan dan harus dibaca bersama BL-033.
 
-### BL-024 — Godot 4
-- Rekomendasi engine utama.
-- Status: PROPOSED
-- Catatan: Belum mendapat persetujuan final Project Owner.
+### BL-024 — Godot 4 (historical proposal)
+- Rekomendasi engine utama pada saat keputusan dibuat.
+- Status: SUPERSEDED dalam ruang lingkup Core Prototype oleh BL-037.
+- Catatan: BL-037 memberikan persetujuan terbatas untuk Core Prototype saja; status produksi/final tetap belum diputuskan.
 
-### BL-025 — GDScript
-- Rekomendasi bahasa pemrograman.
-- Status: PROPOSED
-- Catatan: Belum mendapat persetujuan final Project Owner.
+### BL-025 — GDScript (historical proposal)
+- Rekomendasi bahasa pemrograman pada saat keputusan dibuat.
+- Status: SUPERSEDED dalam ruang lingkup Core Prototype oleh BL-038.
+- Catatan: BL-038 memberikan persetujuan terbatas untuk Core Prototype saja; status produksi/final tetap belum diputuskan.
 
 ### BL-026 — Mobile Renderer
 - Rekomendasi renderer historis.
@@ -189,10 +189,10 @@ Rekomendasi Mobile Renderer sebagai pilihan awal telah digantikan oleh arah peng
 
 Mobile Renderer tetap menjadi kandidat pembanding, bukan renderer final.
 
-### BL-027 — Format GLB
-- Rekomendasi format aset 3D.
-- Status: PROPOSED
-- Catatan: Menunggu penetapan pipeline aset.
+### BL-027 — Format GLB (historical proposal)
+- Rekomendasi format aset 3D pada saat keputusan dibuat.
+- Status: SUPERSEDED dalam ruang lingkup Core Prototype oleh BL-039.
+- Catatan: GLB disetujui sebagai format pertukaran aset Core Prototype saja; pipeline produksi tetap PENDING.
 
 ---
 
@@ -225,9 +225,8 @@ Mobile Renderer tetap menjadi kandidat pembanding, bukan renderer final.
 
 Daftar ini hanya memuat hal yang benar-benar belum diputuskan atau masih membutuhkan verifikasi.
 
-1. Persetujuan final Godot 4 sebagai game engine.
-2. Persetujuan final GDScript sebagai bahasa pemrograman.
-3. Penetapan pipeline produksi dan optimasi aset 3D.
+1. Penetapan engine dan bahasa pemrograman untuk produksi di luar Core Prototype.
+2. Penetapan pipeline produksi dan optimasi aset 3D.
 4. Verifikasi metode, ketersediaan, kelayakan, dan risiko integrasi TikTok LIVE.
 5. Pemilihan penyedia AI.
 6. Pemilihan penyedia TTS Bahasa Indonesia.
@@ -244,6 +243,8 @@ Daftar ini hanya memuat hal yang benar-benar belum diputuskan atau masih membutu
 - Arah pengujian renderer: DISETUJUI berdasarkan BL-034.
 - Strategi local event simulation sebelum LIVE: DISETUJUI berdasarkan BL-035.
 - Arah arsitektur backend AI/TTS: DISETUJUI berdasarkan BL-036.
+- Godot 4, GDScript, dan GLB untuk Core Prototype: DISETUJUI secara terbatas berdasarkan BL-037 sampai BL-039.
+- Batas scope Core Prototype dan gerbang Phase 1: DISETUJUI berdasarkan BL-040; implementasi tetap menunggu instruksi eksplisit terpisah.
 
 Catatan:
 Persetujuan arah arsitektur tidak berarti seluruh provider, parameter numerik, layanan eksternal, atau detail implementasi telah disetujui.
@@ -329,6 +330,40 @@ API credentials must not be embedded in the Android application or committed to 
 
 ---
 
+
+### BL-037 — Godot 4 untuk Core Prototype
+- Status: APPROVED
+- Keputusan: Godot 4 disetujui sebagai game engine khusus Core Prototype.
+- Batasan: Persetujuan ini tidak menetapkan engine produksi/final dan tidak mengubah scope di luar Core Prototype.
+- Menggantikan BL-024 hanya dalam ruang lingkup Core Prototype.
+- Approved by: Project Owner
+- Date: 2026-12-25
+
+### BL-038 — GDScript untuk Core Prototype
+- Status: APPROVED
+- Keputusan: GDScript disetujui sebagai bahasa pemrograman khusus Core Prototype.
+- Batasan: Persetujuan ini tidak menetapkan bahasa produksi/final dan tidak mengubah scope di luar Core Prototype.
+- Menggantikan BL-025 hanya dalam ruang lingkup Core Prototype.
+- Approved by: Project Owner
+- Date: 2026-12-25
+
+### BL-039 — GLB untuk Core Prototype
+- Status: APPROVED
+- Keputusan: GLB disetujui sebagai format pertukaran aset 3D khusus Core Prototype.
+- Batasan: Persetujuan ini tidak menetapkan pipeline produksi aset 3D.
+- Menggantikan BL-027 hanya dalam ruang lingkup Core Prototype.
+- Approved by: Project Owner
+- Date: 2026-12-25
+
+### BL-040 — Core Prototype Scope Authorization and Phase Gate
+- Status: APPROVED
+- Keputusan: Scope Core Prototype sebagaimana dirinci dalam AUTHORIZATION_CORE_PROTOTYPE.md disetujui.
+- Batasan: Persetujuan scope bukan perintah untuk memulai implementasi. Phase 1 implementation tetap HOLD sampai Project Owner memberikan instruksi eksplisit terpisah untuk memulai Phase 1.
+- AI/TTS dan connector dalam prototype hanya boleh berupa local stub/simulation.
+- Produksi TikTok LIVE, AI/TTS produksi, full gift processing/mechanic activation, deployment, dan paid API usage tidak termasuk scope.
+- Approved by: Project Owner
+- Date: 2026-12-25
+
 ## 12. Riwayat Perubahan
 
 | Tanggal | Perubahan |
@@ -339,6 +374,7 @@ API credentials must not be embedded in the Android application or committed to 
 | 2026-12-25 | BL-035: Local event simulation sebelum integrasi LIVE |
 | 2026-12-25 | BL-036: Arah arsitektur backend AI/TTS |
 | 2026-12-25 | Rekonsiliasi status keputusan dan klarifikasi BL-023 serta BL-026 |
+| 2026-12-25 | BL-037 sampai BL-040: persetujuan teknologi terbatas Core Prototype dan gerbang otorisasi implementasi |
 
 ---
 
@@ -355,11 +391,7 @@ API credentials must not be embedded in the Android application or committed to 
 
 ### Catatan Pencatatan GitHub
 
-GitHub telah tercantum sebagai APPROVED dalam tabel teknologi pada TECHNICAL_DESIGN.md.
-
-Namun, belum ada ID keputusan BL khusus yang tercatat untuk status tersebut dalam Decision Log ini.
-
-Tidak ada keputusan baru yang dibuat melalui catatan ini. Status dan pencatatan formalnya menunggu konfirmasi Project Owner.
+GitHub telah tercantum sebagai APPROVED dalam tabel teknologi pada TECHNICAL_DESIGN.md. Catatan ini bukan keputusan baru dan tidak mengubah status tersebut.
 
 ---
 
