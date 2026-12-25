@@ -52,18 +52,20 @@ The following are candidate information groups, not final positions or dimension
 - Vehicle entrance and departure paths.
 - Character and vehicle nameplates.
 
-### 4.2 LIVE Activity
+### 4.2 LIVE Activity and Supporter Recognition
 - Gift acknowledgements and Recent Supporters, presented as compact BENGKEL LIVE-specific elements.
+- A compact Top 3 Supporters area may communicate the proposed donor ranking associated with temporary MAGANG mechanic opportunities. It should be visually grouped with supporter recognition rather than introduced as a large standalone panel.
+- The Top 3 area must not imply finalized ranking windows, tie-break rules, eligibility thresholds, slot replacement behavior, or guaranteed active occupancy until those policies are approved.
 - Selected comments or chat highlights only if they are not already clearly available through TikTok's native LIVE interface and add a distinct in-game purpose.
 - Important BENGKEL LIVE event/status messages when needed.
 - Do not add a custom LIVE badge, viewer-count display, or duplicate platform status indicators.
 
-### 4.3 Compact Gift / Reward Guide
-- Use one small, clearly titled guide panel to explain the basic gift-to-vehicle relationship.
+### 4.3 Persistent Compact Gift / Reward Guide
+- Keep one small, clearly titled guide panel visible throughout LIVE to explain the basic gift-to-vehicle relationship.
 - Keep the guide concise: show only a few useful examples or the currently relevant next milestone, not the full gift catalogue.
 - Clearly distinguish small-gift accumulation from direct high-value vehicle rewards.
 - Show personal/current progress only when the applicable rules have been finalized.
-- The panel should be collapsible, context-sensitive, or periodically minimized after onboarding; it must not permanently compete with the vehicle for attention.
+- Keep the guide persistently visible throughout LIVE. It must be simple, compact, and immediately understandable rather than collapsible or hidden. Use a small number of examples and concise labels; do not turn it into a full gift catalogue.
 - Temporary mechanic participation explanation only after eligibility and slot policies are approved.
 
 ### 4.4 Vehicle Information
@@ -79,8 +81,8 @@ Avoid displaying every possible detail simultaneously. The final layout should p
 Use this as the starting hierarchy for wireframe review, not a final fixed layout:
 1. **Primary stage:** current vehicle and its action, with its owner identity clearly attached.
 2. **Host and character context:** RONNN and any active temporary donor mechanics; empty mechanic positions remain visually intentional.
-3. **Participation clarity:** a compact guide or progress cue explaining how viewers can contribute, shown without implying unapproved gift thresholds.
-4. **LIVE recognition:** gift acknowledgement and Recent Supporters, visible but secondary to the current vehicle.
+3. **Participation clarity:** a persistent, compact gift/reward guide explaining how viewers can contribute, without implying unapproved gift thresholds.
+4. **LIVE recognition:** gift acknowledgement, Recent Supporters, and a compact Top 3 Supporters / MAGANG explainer, visible but secondary to the current vehicle.
 5. **Secondary activity:** compact gift/reward guidance, supporter recognition, and any necessary selected activity; condense, rotate, or temporarily hide these when the screen is busy.
 
 Platform-native LIVE controls are outside the BENGKEL LIVE custom UI inventory. Do not duplicate TikTok's LIVE indicator, viewer count, or equivalent platform status information. Verify the actual platform overlay and safe areas before placing custom panels.
@@ -147,13 +149,13 @@ For wireframe purposes, show the user-visible state without inventing an operati
 - `PROJECT_ANCHOR.md` now distinguishes the initial 3–6 second concept from the newer tier-dependent visit proposal. The project must still define **service animation duration**, **showcase duration**, and **total vehicle visit duration** separately; no final values have been approved.
 - `P1-02_GARAGE_SCENE_FOUNDATION_SPEC.md` now describes up to three temporary donor-backed mechanic positions, which may remain empty, and placeholder UI regions for owner identity, LIVE activity/supporters, and participation guidance.
 - The approved composition uses a side-view camera and a central vehicle stage. UI overlays must preserve that visual priority and avoid obscuring the vehicle or characters.
-- Gift thresholds, queue capacity/overflow, mechanic eligibility, production event policies, platform UI safe areas, and final display rules remain pending or require verification. This document must not silently settle them.
+- Gift thresholds, queue capacity/overflow, mechanic eligibility, Top 3 ranking period and tie-break rules, mechanic slot replacement behavior, production event policies, platform UI safe areas, and final display rules remain pending or require verification. This document must not silently settle them.
 
 ## 10. Deliverables and Recommended Sequence
 
 1. **Experience map:** map viewer states and the information needed in each state.
 2. **UI inventory and priority matrix:** list each panel, label, badge, notification, and fallback state, including purpose, importance, and whether it may be hidden or condensed.
-3. **Low-fidelity wireframes:** rough portrait-screen layouts for (a) idle/first-join with a compact gift guide, (b) vehicle waiting and arrival, (c) normal service, (d) premium showcase, (e) gift acknowledgement and supporter rotation, and (f) busy/quiet or degraded states. Exclude TikTok-native LIVE indicators and viewer counts from every custom wireframe.
+3. **Low-fidelity wireframes:** rough portrait-screen layouts for (a) idle/first-join with the persistent compact gift guide and Top 3 Supporters / MAGANG explainer, (b) vehicle waiting and arrival, (c) normal service, (d) premium showcase, (e) gift acknowledgement and supporter rotation, and (f) busy/quiet or degraded states. Exclude TikTok-native LIVE indicators and viewer counts from every custom wireframe.
 4. **Visual direction sheet:** colors, typography, component styles, nameplates, icons, and motion principles.
 5. **Review against the 3D composition:** verify that UI does not collide with RONNN, mechanics, vehicles, or camera framing.
 6. **Prototype validation plan:** after implementation is explicitly authorized, test readability and performance on the primary Android validation device and other representative screen sizes.
@@ -165,7 +167,7 @@ The first three deliverables are suitable for documentation and concept planning
 - Is the final LIVE presentation portrait-only, or must landscape/alternate layouts also be supported?
 - Which platform-provided overlays occupy fixed or variable safe areas in the actual broadcast setup?
 - How many recent comments and supporters should be visible at once?
-- Should the compact gift/reward guide collapse after onboarding, remain minimized, or reappear contextually when relevant?
+- What is the final compact placement and visual relationship between the persistent gift/reward guide and the Top 3 Supporters / MAGANG explainer?
 - How should waiting vehicles and queue position be represented once queue policy is approved?
 - Which vehicle details should appear on the owner plate versus a separate status label?
 - How much visual emphasis can premium showcases use without interrupting chat and supporter visibility?
