@@ -370,7 +370,7 @@ Ketentuan:
 - Jalur lifecycle langsung harus membatalkan sesi aktif dan memungkinkan kendaraan berikutnya diproses tanpa tertahan event normal.
 - Cleanup harus idempotent: pemanggilan berulang tidak boleh menggandakan pelepasan resource, menghidupkan kembali kendaraan, atau menghasilkan transisi state yang bertentangan.
 - State terminal `completed` atau `failed` tidak boleh kembali ke state aktif.
-- Ketentuan ini adalah pengamanan lifecycle, bukan kebijakan penjadwalan berdasarkan prioritas.
+- Ketentuan ini adalah pengamanan lifecycle dan tidak mengubah urutan FIFO event normal.
 
 Kapasitas dan overflow produksi tetap PENDING. Kapasitas TEST-ONLY hanya diperbolehkan di fixture pengujian terkontrol.
 
