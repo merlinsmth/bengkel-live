@@ -360,7 +360,7 @@ API credentials must not be embedded in the Android application or committed to 
 ### BL-040 — Core Prototype Scope Authorization and Phase Gate
 - Status: APPROVED
 - Keputusan: Scope Core Prototype sebagaimana dirinci dalam AUTHORIZATION_CORE_PROTOTYPE.md disetujui.
-- Batasan: Persetujuan scope bukan perintah untuk memulai implementasi. Phase 1 implementation tetap HOLD sampai Project Owner memberikan instruksi eksplisit terpisah untuk memulai Phase 1.
+- Batasan: Persetujuan scope bukan perintah untuk memulai implementasi. Phase 1 — Core Prototype implementation tetap HOLD sampai Project Owner memberikan instruksi eksplisit terpisah untuk memulai Phase 1.
 - AI/TTS dan connector dalam prototype hanya boleh berupa local stub/simulation.
 - Produksi TikTok LIVE, AI/TTS produksi, full gift processing/mechanic activation, deployment, dan paid API usage tidak termasuk scope.
 - Approved by: Project Owner
