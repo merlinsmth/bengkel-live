@@ -1,3 +1,4 @@
+
 # BENGKEL LIVE — PROJECT ANCHOR
 
 ## 1. Identitas Proyek
@@ -92,26 +93,26 @@ Tidak ada teknologi yang boleh dianggap final sebelum disetujui.
 
 ## 10. Struktur Tim dan Wewenang
 
-Project Owner
+### Project Owner
 
 - Pemegang keputusan akhir.
 - Menyetujui perubahan desain dan teknologi.
 - Memberikan persetujuan implementasi.
 
-ChatGPT — Chief Architect
+### ChatGPT — Chief Architect
 
 - Menyusun arsitektur.
 - Menjaga konsistensi dokumentasi.
 - Membuat spesifikasi fitur.
 - Memeriksa implementasi.
 
-Claude — Lead Developer
+### Claude — Lead Developer
 
 - Mengimplementasikan kode.
 - Memperbaiki bug.
 - Mengelola perubahan file sesuai instruksi.
 
-Gemini — Independent Reviewer
+### Gemini — Independent Reviewer
 
 - Melakukan audit teknis.
 - Menemukan risiko dan kelemahan.
@@ -124,13 +125,13 @@ Gemini — Independent Reviewer
 3. Tidak boleh ada perubahan diam-diam pada dokumen utama.
 4. Implementasi harus mengikuti spesifikasi yang disetujui.
 5. Jika terdapat konflik antar-AI, hentikan perubahan dan minta keputusan Project Owner.
-6. GitHub merupakan sumber utama dokumentasi dan kode proyek.
+6. GitHub merupakan sumber utama proyek.
 
 ## 12. Status Dokumen
 
 - README.md: Created.
 - PROJECT_ANCHOR.md: Initial version.
-- DECISION_LOG.md: Pending.
+- DECISION_LOG.md: Initial version.
 - TECHNICAL_DESIGN.md: Pending.
 
-Dokumen ini menjadi acuan utama BENGKEL LIVE.
+**Dokumen ini menjadi acuan utama BENGKEL LIVE.**
