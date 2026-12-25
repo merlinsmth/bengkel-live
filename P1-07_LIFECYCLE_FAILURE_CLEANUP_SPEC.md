@@ -1,7 +1,7 @@
 # BENGKEL LIVE — P1-07 LIFECYCLE & FAILURE CLEANUP SPECIFICATION
 
 **Document ID:** P1-07  
-**Status:** REVIEW DRAFT — NOT APPROVED  
+**Status:** APPROVED — DOCUMENTATION ONLY  
 **Work Package:** P1-07 — Lifecycle & Failure Cleanup  
 **Scope:** Core Prototype only  
 **Implementation status:** HOLD — no coding authorization  
@@ -207,13 +207,15 @@ These items must not be treated as implementation requirements until separately 
 
 ## 14. Review and implementation gate
 
-This document is submitted as **REVIEW DRAFT — NOT APPROVED** for independent technical review.
+This document is approved for documentation and planning purposes following an independent Gemini technical audit with verdict **ACCEPT** and no mandatory corrections.
 
-- READ-ONLY review is requested.
-- No APPROVED decision is modified.
-- No code or implementation is authorized.
+- The audit was READ-ONLY; no code was reviewed or authorized.
+- No existing APPROVED decision is modified.
+- Recovery/retry after cleanup sub-operation failure remains PENDING.
+- Waiting-state cancellation/withdrawal remains PENDING.
 - No production integration or paid service is authorized.
 - Phase 1 remains **HOLD** until the Project Owner explicitly issues a separate instruction to start implementation.
 
-**Status:** REVIEW DRAFT — NOT APPROVED.  
+**Status:** APPROVED — DOCUMENTATION ONLY.  
+**Technical review:** GEMINI — ACCEPT; no mandatory corrections.  
 **Implementation:** HOLD — no coding authorization.
