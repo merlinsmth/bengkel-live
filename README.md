@@ -14,7 +14,7 @@ Penonton dapat berinteraksi dengan bengkel virtual melalui komentar dan gift. Mo
 - Bengkel pinggir jalan dengan suasana cerah, colorful, dan menyenangkan.
 - Karakter 3D bergaya semi-chibi.
 - RONNN sebagai host utama.
-- Tiga mekanik yang menangani kendaraan.
+- Hingga tiga posisi mekanik sementara yang dapat diisi donatur eligible; posisi boleh kosong dan bukan kru NPC permanen.
 - Beragam kendaraan dengan desain dan kondisi berbeda.
 - Interaksi penonton melalui komentar dan gift.
 - AI untuk dialog, reaksi, dan hiburan.
@@ -23,7 +23,7 @@ Penonton dapat berinteraksi dengan bengkel virtual melalui komentar dan gift. Mo
 
 - RONNN berada di foreground kiri pada meja host.
 - Mobil berada di tengah area servis dan terlihat jelas dari samping.
-- Tiga mekanik bekerja di sekitar kendaraan.
+- Hingga tiga posisi mekanik sementara tersedia di sekitar kendaraan; hanya ditempati karakter donatur eligible dan boleh kosong.
 - Panel LIVE menampilkan komentar, gift, supporter, dan event.
 - Bengkel memiliki suasana cerah, colorful, dan tetap tertata.
 - Satu kendaraan ditangani dalam satu sesi servis.
@@ -38,13 +38,13 @@ Penonton dapat berinteraksi dengan bengkel virtual melalui komentar dan gift. Mo
 - Membawa kunci pas.
 - Berada di meja host untuk membaca komentar dan berinteraksi dengan penonton.
 
-### Tiga Mekanik
+### Mekanik Sementara dari Donatur
 
-- Menggunakan desain semi-chibi 3D.
-- Menggunakan wearpack mekanik abu-abu.
-- Memakai topi mekanik.
-- Bekerja pada tiga posisi berbeda di sekitar mobil.
-- Memiliki kepribadian dan gaya dialog yang berbeda.
+- Hingga tiga posisi dapat diisi karakter donatur eligible; tidak ada kru mekanik NPC permanen.
+- Karakter menggunakan desain semi-chibi 3D, wearpack mekanik abu-abu, dan topi mekanik.
+- Username donatur ditampilkan sebagai identitas karakter; role badge menggunakan label MAGANG.
+- Masa aktif sekitar tiga menit merupakan konsep awal; aturan eligibility, antrean, penggantian, dan slot penuh masih PENDING.
+- Posisi yang tidak memiliki donatur eligible tetap kosong.
 
 ## Sistem Kendaraan
 
@@ -70,9 +70,9 @@ Jenis kendaraan yang direncanakan:
 
 - Mobil masuk dari sisi kanan layar.
 - Kendaraan berhenti di area servis.
-- Tiga mekanik melakukan animasi pemeriksaan dan perbaikan.
-- Durasi normal kendaraan berada di bengkel sekitar 3 detik.
-- Durasi maksimal sekitar 6 detik.
+- Karakter mekanik yang sedang aktif melakukan animasi pemeriksaan dan perbaikan; posisi kosong tetap diperbolehkan.
+- Durasi kunjungan kendaraan direncanakan mengikuti tier gift. Angka 3–6 detik dari konsep awal tidak dianggap sebagai batas total kunjungan yang sudah final.
+- Durasi animasi servis, durasi showcase, dan total waktu kendaraan berada di bengkel harus ditentukan sebagai tiga hal yang berbeda; nilainya masih TBD.
 - Animasi dibuat cepat, sederhana, dan menghibur.
 - Tidak menggunakan dongkrak hidrolik atau peralatan bengkel yang rumit.
 
@@ -81,6 +81,9 @@ Jenis kendaraan yang direncanakan:
 Fitur yang direncanakan:
 
 - Penonton mengirim kendaraan virtual melalui interaksi LIVE.
+- Gift kecil mengikuti konsep akumulasi milestone per pengirim; gift bernilai tinggi dapat memicu reward kendaraan langsung sesuai tier gift. Threshold dan jadwal final masih TBD.
+- Kendaraan menampilkan username dan foto profil pemilik selama kunjungan; variasi body/warna dapat berbeda dalam tier yang sama tanpa mengubah kesetaraan reward.
+- Gift acknowledgement dan panel Recent Supporters memberi pengakuan terpisah dari reward kendaraan.
 - Gift tertentu memicu event khusus.
 - Gift tertentu dapat mengubah pengirim menjadi karakter mekanik dengan nama username pengirim.
 - Karakter mekanik tambahan dikendalikan AI dan aktif sekitar 3 menit.
