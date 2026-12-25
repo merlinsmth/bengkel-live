@@ -175,6 +175,23 @@ Readability and fairness safeguards:
 - Usernames and profile images are untrusted external content and require safe display/fallback handling under separately specified rules.
 - This is a design proposal only; it does not authorize TikTok LIVE integration or establish production gift-event policies.
 
+
+### 7.4 Vehicle Visit Duration by Gift Tier — Owner Proposal
+
+Project Owner proposal:
+- A vehicle's time in the garage/service scene should be determined by the gift's coin tier.
+- Higher-value gift tiers may receive a longer vehicle visit, making the reward feel proportionate to the contribution.
+- Example for discussion only: a top-tier gift worth thousands of coins could spawn a hypercar/supercar with an approximately 20-second garage visit.
+- The vehicle's model, owner nameplate, profile image, and visit duration should be treated as one coherent reward presentation for that gift.
+
+Open design and operational questions:
+- The example of approximately 20 seconds is not a finalized duration or production rule.
+- Exact coin thresholds, vehicle tiers, visit durations, whether duration means total scene presence or active service/showcase time, and how the vehicle proceeds through arrival, inspection, repair, and departure remain **TBD**.
+- Duration must not cause abrupt deletion, skip required lifecycle cleanup, or interrupt a vehicle action unsafely. The scene should provide a clear completion/exit beat when the visit ends.
+- The design must consider queueing and fairness so a long premium vehicle visit does not indefinitely block other viewers' vehicles. Queue capacity, overflow, priority, and scheduling policies remain **PENDING**.
+- If the same sender earns multiple vehicle rewards while one is already present or queued, handling remains **TBD** and must not be inferred from this proposal.
+- This is planning-only and does not establish production coin policy, runtime limits, or authorization for implementation/integration.
+
 ## 8. Animation and Expression Library — To Be Defined
 
 For each character, plan reusable categories:
