@@ -1,10 +1,18 @@
 # BENGKEL LIVE — TECHNICAL DESIGN
 
-Dokumen ini menjelaskan rancangan teknis awal BENGKEL LIVE.
+**Status Dokumen:** APPROVED ARCHITECTURE DIRECTIONS — IMPLEMENTATION DETAILS PENDING
 
-Status dokumen: INITIAL PROPOSAL
+Dokumen ini menjelaskan rancangan teknis BENGKEL LIVE dan menjadi acuan arsitektur bagi proses pengembangan.
 
-Seluruh teknologi yang belum disetujui Project Owner harus dianggap sebagai PROPOSED.
+Seluruh teknologi, layanan, dan parameter yang belum disetujui Project Owner tetap berstatus PROPOSED atau PENDING.
+
+Dokumen ini harus dibaca bersama:
+- README.md
+- PROJECT_ANCHOR.md
+- DECISION_LOG.md
+- EVENT_CONTRACT.md
+
+Keputusan APPROVED dalam DECISION_LOG.md menjadi acuan utama apabila terdapat perbedaan interpretasi.
 
 ---
 
@@ -15,168 +23,386 @@ Membangun sistem hiburan 3D interaktif yang mampu:
 1. Menampilkan lingkungan bengkel virtual.
 2. Menampilkan karakter host dan mekanik.
 3. Menampilkan kendaraan dengan berbagai variasi.
-4. Memproses event dari TikTok LIVE.
-5. Menghasilkan dialog AI dalam Bahasa Indonesia.
-6. Mengatur animasi karakter dan kendaraan.
-7. Menampilkan informasi interaksi penonton.
-8. Beroperasi dengan workflow pengembangan Android-only.
+4. Memproses event melalui sistem simulasi lokal.
+5. Mendukung integrasi TikTok LIVE setelah kelayakan diverifikasi dan disetujui.
+6. Menghasilkan dialog AI dalam Bahasa Indonesia melalui backend.
+7. Mengatur animasi karakter dan kendaraan.
+8. Menampilkan informasi interaksi penonton.
+9. Berjalan dengan Android sebagai perangkat dan workflow pengembangan utama.
 
 Arsitektur harus modular agar setiap sistem dapat dikembangkan dan diuji secara terpisah.
 
+### Prinsip Utama
+
+- Android-first development.
+- Local simulation before LIVE integration.
+- Game simulation independent from AI/TTS processing.
+- Backend proxy for AI and TTS.
+- Event-driven architecture.
+- Bounded queues and controlled event processing.
+- No unapproved technology or service selection.
+
 ---
 
-## 2. Rekomendasi Teknologi
+## 2. Status Teknologi dan Platform
 
-| Komponen | Rekomendasi | Status |
+| Komponen | Teknologi atau Arah | Status |
 |---|---|---|
+| Primary Development Device | Android | APPROVED |
+| External Tools / CI | Limited use for asset production and validation | APPROVED |
 | Game Engine | Godot 4 | PROPOSED |
 | Programming Language | GDScript | PROPOSED |
-| Renderer | Mobile Renderer | PROPOSED |
+| Renderer Baseline | Godot Compatibility Renderer | APPROVED |
+| Renderer Comparison | Godot Mobile Renderer | APPROVED |
+| Final Renderer | Pending real-device testing | PENDING |
 | 3D Asset Format | GLB | PROPOSED |
-| Version Control | GitHub | APPROVED |
+| Version Control | GitHub | APPROVED in existing technical record |
 | AI Dialogue | Backend AI Service | PROPOSED |
 | Text-to-Speech | Indonesian TTS | PENDING |
 | LIVE Event Connector | TikTok LIVE Integration | PENDING |
+| Backend Hosting | Not selected | PENDING |
 
-Pemilihan teknologi final menunggu audit teknis Gemini dan persetujuan Project Owner.
+### 2.1 Android-First Workflow
+
+Android tetap menjadi perangkat dan workflow pengembangan utama.
+
+External tools dan CI services boleh digunakan secara terbatas apabila diperlukan untuk:
+
+- Produksi aset 3D.
+- Validasi GLB.
+- Validasi build.
+- Automated testing.
+- Packaging dan export.
+- Pemeriksaan teknis yang tidak praktis dilakukan langsung pada Android.
+
+Pengecualian tersebut tidak mengubah prinsip Android-first.
+
+### 2.2 Renderer Strategy
+
+Godot Compatibility Renderer menjadi baseline pengujian awal Android.
+
+Godot Mobile Renderer tetap menjadi pembanding.
+
+Renderer final belum ditetapkan.
+
+Pemilihan final harus didasarkan pada hasil pengujian nyata, bukan asumsi.
+
+### 2.3 Catatan Status Teknologi
+
+Godot 4, GDScript, dan GLB belum boleh dianggap sebagai keputusan final hanya karena tercantum dalam rancangan teknis.
+
+Status masing-masing tetap mengikuti DECISION_LOG.md.
+
+Status GitHub sebagai APPROVED tercatat pada dokumen teknis yang ada. ID keputusan formalnya di Decision Log masih menunggu konfirmasi Project Owner.
 
 ---
 
 ## 3. Gambaran Arsitektur
 
-Sistem direncanakan memiliki beberapa komponen utama:
+Sistem direncanakan memiliki beberapa komponen utama.
 
 ### A. Presentation Layer
 
 Bertanggung jawab atas tampilan visual.
 
 Komponen:
-- Garage Environment
-- Host Character
-- Mechanic Characters
-- Vehicle Models
-- Animation Controller
-- Camera Controller
-- LIVE Overlay UI
+
+- Garage Environment.
+- Host Character.
+- Mechanic Characters.
+- Vehicle Models.
+- Animation Controller.
+- Camera Controller.
+- LIVE Overlay UI.
 
 ### B. Game Logic Layer
 
 Bertanggung jawab atas perilaku dan logika simulasi.
 
 Komponen:
-- Vehicle Manager
-- Garage Manager
-- Mechanic Manager
-- Animation Manager
-- Event Manager
-- Queue Manager
-- Timer Manager
 
-### C. LIVE Integration Layer
+- Vehicle Manager.
+- Garage Manager.
+- Mechanic Manager.
+- Animation Manager.
+- Event Manager.
+- Queue Manager.
+- Timer Manager.
+- Vehicle State Machine.
+
+### C. Event Processing Layer
+
+Bertanggung jawab menerima, memvalidasi, dan memproses event.
+
+Komponen:
+
+- Local Event Simulator.
+- Event Receiver.
+- Event Validator.
+- Event Deduplication.
+- Event Queue.
+- Event Priority Manager.
+- Username Sanitizer.
+- Gift Event Handler.
+- Comment Event Handler.
+
+Local Event Simulator wajib tersedia dan menjadi sumber event utama selama tahap prototype.
+
+### D. LIVE Integration Layer
 
 Bertanggung jawab menerima event dari platform LIVE melalui konektor yang kompatibel.
 
-Komponen:
-- LIVE Event Receiver
-- Event Validator
-- Username Sanitizer
-- Gift Event Handler
-- Comment Event Handler
-- Event Queue
+Komponen yang direncanakan:
 
-Integrasi harus menggunakan metode yang sah dan tersedia. Jangan mengasumsikan akses API TikTok LIVE tersedia secara otomatis.
+- LIVE Event Receiver.
+- LIVE Connector Interface.
+- External Event Adapter.
+- Event Validator.
+- Connection Monitor.
 
-### D. AI Service Layer
+Ketentuan:
+
+- Core game tidak boleh bergantung pada koneksi TikTok LIVE.
+- Connector harus terpisah dari logika inti game.
+- Jangan mengasumsikan akses API TikTok LIVE tersedia otomatis.
+- Metode dan kelayakan integrasi harus diverifikasi terlebih dahulu.
+- Implementasi connector memerlukan persetujuan terpisah.
+
+### E. AI Service Layer
 
 Bertanggung jawab menghasilkan dialog dan respons karakter.
 
-Komponen:
-- AI Dialogue Controller
-- Character Personality Manager
-- Prompt Manager
-- Response Validator
-- Dialogue Queue
-- Cooldown Controller
+Komponen yang direncanakan:
 
-### E. Audio Layer
+- AI Dialogue Controller.
+- Character Personality Manager.
+- Prompt Manager.
+- Response Validator.
+- Dialogue Queue.
+- Cooldown Controller.
+
+AI tidak boleh mengendalikan sistem game secara langsung.
+
+### F. Audio Layer
 
 Bertanggung jawab atas keluaran suara.
 
 Komponen:
-- Text-to-Speech Controller
-- Voice Manager
-- Audio Queue
-- Sound Effects Manager
 
-Teknologi TTS final masih menunggu evaluasi.
+- Text-to-Speech Controller.
+- Voice Manager.
+- Audio Queue.
+- TTS Cache.
+- Sound Effects Manager.
+
+Penyedia TTS final masih PENDING.
+
+### G. Backend Layer
+
+Backend menjadi perantara untuk layanan AI dan TTS.
+
+Tanggung jawab:
+
+- Menerima permintaan dari aplikasi.
+- Mengelola komunikasi dengan penyedia AI/TTS.
+- Mengelola antrean permintaan yang diperlukan.
+- Mengembalikan hasil yang sudah divalidasi.
+- Mengelola cache audio.
+- Menjaga API credentials dan secret.
+
+API key, token, password, dan credential tidak boleh dimasukkan ke APK atau repository GitHub.
+
+Backend hosting dan provider belum ditentukan.
 
 ---
 
-## 4. Alur Interaksi Utama
+## 4. Fast Path dan Slow Path
 
-### Alur Kendaraan
+Arsitektur harus memisahkan proses simulasi utama dari proses AI dan TTS.
 
-1. Event kendaraan diterima.
+### 4.1 Fast Path
+
+Fast Path bertanggung jawab atas:
+
+- Kendaraan masuk.
+- Kendaraan berhenti di area servis.
+- Animasi mekanik.
+- Perubahan state kendaraan.
+- Kendaraan meninggalkan area servis.
+- Cleanup kendaraan.
+- Pembaruan tampilan simulasi.
+
+Fast Path tidak boleh menunggu hasil AI atau TTS.
+
+### 4.2 Slow Path
+
+Slow Path bertanggung jawab atas:
+
+- Pemrosesan chat.
+- Pembuatan dialog AI.
+- Moderasi.
+- Pengaturan kepribadian karakter.
+- Pembuatan audio TTS.
+- Penjadwalan dialog.
+- Pengelolaan cache audio.
+
+Slow Path berjalan secara asynchronous.
+
+### 4.3 Fallback
+
+Jika AI atau TTS terlambat, gagal, atau tidak tersedia:
+
+- Simulasi kendaraan tetap berjalan.
+- Dialog fallback dapat digunakan.
+- TTS dapat dilewati.
+- UI dapat menampilkan teks dialog.
+- Kegagalan Slow Path tidak boleh menghentikan Fast Path.
+
+---
+
+## 5. Alur Interaksi Utama
+
+### 5.1 Alur Kendaraan
+
+1. Event kendaraan diterima dari simulator lokal.
 2. Event divalidasi.
-3. Kendaraan masuk antrean.
-4. Garage Manager memeriksa ketersediaan area servis.
-5. Kendaraan muncul dari sisi kanan.
-6. Kendaraan berhenti di area servis.
-7. Mekanik menjalankan animasi pemeriksaan dan perbaikan.
-8. AI menghasilkan dialog sesuai konteks.
-9. Kendaraan meninggalkan area servis.
-10. Sistem kembali siap menerima kendaraan berikutnya.
+3. Event duplikat diperiksa.
+4. Kendaraan masuk antrean.
+5. Garage Manager memeriksa ketersediaan area servis.
+6. Kendaraan muncul dari sisi kanan.
+7. Kendaraan berhenti di area servis.
+8. Mekanik menjalankan animasi pemeriksaan dan perbaikan.
+9. Sistem dapat meminta dialog AI secara asynchronous.
+10. Kendaraan meninggalkan area servis.
+11. Sistem melakukan cleanup.
+12. Sistem siap memproses kendaraan berikutnya.
 
-Durasi:
+Durasi visual servis:
+
 - Normal: sekitar 3 detik.
-- Maksimal: sekitar 6 detik.
+- Maksimal target: sekitar 6 detik.
 
-### Alur Gift Mekanik
+Durasi tersebut merupakan target animasi visual, bukan batas waktu untuk menunggu respons AI atau TTS.
+
+### 5.2 Vehicle State Machine
+
+State awal:
+
+- waiting
+- entering
+- servicing
+- leaving
+- completed
+- failed
+
+Alur normal:
+
+waiting -> entering -> servicing -> leaving -> completed
+
+Kegagalan dapat terjadi dari seluruh state aktif:
+
+- entering -> failed
+- servicing -> failed
+- leaving -> failed
+
+Jalur kegagalan:
+
+active_state -> failed -> cleanup
+
+Ketentuan:
+
+- Cleanup harus melepaskan resource kendaraan.
+- Cleanup harus membatalkan service session yang aktif.
+- Kendaraan completed atau failed tidak boleh kembali ke state aktif.
+- Kegagalan tidak boleh membuat antrean kendaraan macet.
+- Respons AI/TTS yang terlambat harus dibuang setelah session tidak aktif.
+
+Detail event dan korelasi mengikuti EVENT_CONTRACT.md.
+
+### 5.3 Alur Gift Mekanik
+
+Alur yang direncanakan:
 
 1. Gift event diterima.
 2. Event divalidasi.
-3. Sistem membaca username pengirim.
-4. Username dibersihkan dan divalidasi.
+3. Sistem membaca identitas pengirim.
+4. Username melalui proses sanitasi.
 5. Sistem memeriksa kapasitas mekanik tambahan.
-6. Jika tersedia, karakter mekanik tambahan dibuat.
-7. Karakter dikendalikan melalui AI.
+6. Jika tersedia, karakter mekanik tambahan dapat dibuat.
+7. Karakter menjalankan perilaku sesuai sistem yang disetujui.
 8. Karakter aktif sekitar 3 menit.
-9. Setelah waktu habis, karakter dinonaktifkan.
+9. Setelah durasi berakhir, karakter dinonaktifkan.
 
 Batas maksimal mekanik tambahan aktif: 3 karakter.
 
+Kebijakan ketika seluruh slot penuh dan pengiriman gift berulang belum diputuskan.
+
+Sistem gift lengkap belum termasuk scope Core Prototype.
+
 ---
 
-## 5. Sistem Antrean dan Prioritas Event
+## 6. Sistem Antrean dan Prioritas Event
 
 Semua event harus diproses secara teratur.
 
 Kategori event:
-- Vehicle Event
-- Gift Event
-- Comment Event
-- Special Event
-- System Event
+
+- Vehicle Event.
+- Gift Event.
+- Comment Event.
+- AI Dialogue Event.
+- TTS Event.
+- System Event.
 
 Ketentuan:
+
 - Event tidak boleh menyebabkan sistem macet.
 - Event duplikat harus ditangani.
-- Event yang tidak valid harus ditolak.
+- Event tidak valid harus ditolak dengan aman.
 - Antrean harus memiliki batas kapasitas.
-- Event yang gagal harus memiliki mekanisme penanganan.
-- Prioritas event harus dapat dikonfigurasi.
+- Event gagal harus memiliki mekanisme penanganan.
+- Event memiliki prioritas yang jelas.
+- Event non-kritis tidak boleh menghambat simulasi kendaraan.
 
-Sistem tidak boleh menganggap seluruh komentar harus dijawab oleh AI.
+### 6.1 Prioritas Event
+
+Arah prioritas yang digunakan dalam kontrak event:
+
+- P0: Critical shutdown dan fatal system interruption.
+- P1: Vehicle departure dan cleanup.
+- P2: Vehicle lifecycle dan service events.
+- P3: Gift dan mechanic activation requests.
+- P4: AI dialogue dan TTS responses.
+- P5: Ordinary chat dan non-critical reactions.
+
+Critical shutdown menggunakan jalur interrupt tersendiri, bukan menunggu antrean normal.
+
+Prioritas dan kebijakan antrean harus mengikuti EVENT_CONTRACT.md.
+
+### 6.2 Duplicate Protection
+
+Event yang memiliki event_id sama tidak boleh diproses dua kali selama periode deduplikasi yang berlaku.
+
+Strategi dan nilai numerik deduplikasi masih PROPOSED/PENDING.
+
+### 6.3 Queue Overflow
+
+Antrean harus memiliki batas kapasitas.
+
+Kebijakan overflow final belum disetujui.
+
+Sistem harus mampu menangani antrean penuh tanpa menyebabkan crash atau menghambat cleanup kendaraan.
 
 ---
 
-## 6. Sistem Dialog AI
+## 7. Sistem Dialog AI
 
 AI tidak boleh langsung mengendalikan seluruh sistem game.
 
-AI hanya memberikan instruksi atau konten respons yang sudah dibatasi.
+AI hanya memberikan konten respons yang dibatasi dan divalidasi.
 
 Contoh tanggung jawab AI:
+
 - Mengomentari kondisi kendaraan.
 - Memberikan roasting lucu.
 - Membuat percakapan antar mekanik.
@@ -184,16 +410,32 @@ Contoh tanggung jawab AI:
 - Memberikan reaksi terhadap gift.
 
 Batasan:
+
 - AI tidak boleh mengubah data internal game secara bebas.
 - Output AI harus divalidasi.
 - Dialog harus melalui antrean.
 - Dialog memiliki cooldown.
 - Karakter memiliki kepribadian berbeda.
 - Dialog tidak boleh menghina penonton.
+- AI tidak boleh mengubah keputusan proyek atau instruksi sistem.
+- Input penonton harus dianggap sebagai data tidak tepercaya.
+
+### 7.1 Dialogue Scheduling
+
+Sistem dialog harus mengatur:
+
+- Prioritas dialog.
+- Giliran berbicara.
+- Cooldown karakter.
+- Pencegahan dialog bertumpuk.
+- Pembatalan dialog yang sudah tidak relevan.
+- Fallback jika AI tidak tersedia.
+
+Provider AI belum dipilih.
 
 ---
 
-## 7. Keamanan dan Validasi
+## 8. Keamanan dan Validasi
 
 Sistem harus memperhatikan:
 
@@ -206,12 +448,55 @@ Sistem harus memperhatikan:
 - Penanganan koneksi terputus.
 - Penanganan respons AI yang gagal.
 - Pemisahan data rahasia dari repository GitHub.
+- Pencegahan prompt injection.
+- Validasi korelasi respons AI/TTS.
 
-API key, token, password, dan credential tidak boleh dimasukkan ke source code atau repository.
+API key, token, password, dan credential tidak boleh dimasukkan ke source code, APK, atau repository.
+
+### 8.1 Input Safety
+
+Username dan komentar merupakan input tidak tepercaya.
+
+Raw input harus dipisahkan dari safe display value.
+
+Sistem harus menangani:
+
+- Karakter kontrol.
+- Unicode.
+- Emoji.
+- Karakter RTL.
+- Panjang teks.
+- Konten berbahaya.
+- Input yang mencoba memengaruhi instruksi AI.
+
+Detail implementasi sanitasi mengikuti EVENT_CONTRACT.md.
+
+Batas numerik karakter dan aturan pemotongan final masih PENDING.
 
 ---
 
-## 8. Performa dan Optimasi
+## 9. Penanganan Kegagalan
+
+Sistem harus tetap memiliki mode simulasi apabila integrasi eksternal belum tersedia.
+
+| Kondisi | Perilaku Sistem |
+|---|---|
+| LIVE terputus | Tetap berjalan dengan simulator lokal |
+| AI tidak merespons | Gunakan dialog fallback |
+| TTS gagal | Tampilkan teks dialog atau lewati audio |
+| Event duplikat | Abaikan event duplikat |
+| Antrean penuh | Terapkan kebijakan overflow yang disetujui |
+| Username tidak valid | Gunakan nama pengganti yang aman |
+| Kendaraan gagal dimuat | Gunakan kendaraan default jika tersedia |
+| AI/TTS terlambat | Buang respons yang sudah tidak relevan |
+| Kendaraan gagal saat aktif | Masuk failed lalu cleanup |
+| Backend tidak tersedia | Simulasi tetap berjalan |
+
+Mode simulasi diperlukan agar pengembangan visual dan gameplay tidak bergantung pada integrasi TikTok LIVE.
+
+---
+
+## 10. Performa dan Optimasi
 
 Prioritas optimasi:
 
@@ -221,44 +506,29 @@ Prioritas optimasi:
 4. Kompleksitas shader.
 5. Jumlah animasi aktif.
 6. Penggunaan memori.
-7. Beban pemrosesan AI dan event.
+7. Beban pemrosesan event.
 8. Pengelolaan audio.
+9. Loading dan resource lifecycle.
 
 Prinsip:
+
 - Gunakan aset 3D yang efisien.
 - Hindari objek yang tidak terlihat kamera.
 - Gunakan ulang resource yang memungkinkan.
 - Batasi efek visual yang tidak diperlukan.
 - Hindari pemrosesan AI berlebihan.
 - Uji performa pada perangkat Android nyata.
+- Bandingkan Compatibility Renderer dengan Mobile Renderer.
 
-Target performa numerik belum ditetapkan. Target harus dibuat setelah pengujian perangkat.
+Target numerik FPS, memori, dan suhu perangkat belum ditetapkan.
 
----
-
-## 9. Penanganan Kegagalan
-
-Sistem harus tetap memiliki mode simulasi apabila integrasi eksternal belum tersedia.
-
-Skenario yang harus ditangani:
-
-| Kondisi | Perilaku Sistem |
-|---|---|
-| LIVE terputus | Masuk mode simulasi atau menunggu koneksi |
-| AI tidak merespons | Gunakan dialog fallback |
-| TTS gagal | Tampilkan teks dialog |
-| Event duplikat | Abaikan event duplikat |
-| Antrean penuh | Terapkan kebijakan antrean |
-| Username tidak valid | Gunakan nama pengganti |
-| Kendaraan gagal dimuat | Gunakan kendaraan default |
-
-Mode simulasi diperlukan agar pengembangan visual dan gameplay tidak bergantung pada integrasi TikTok LIVE.
+Target harus dibuat berdasarkan hasil pengujian perangkat nyata.
 
 ---
 
-## 10. Struktur Modul yang Direncanakan
+## 11. Struktur Modul yang Direncanakan
 
-Struktur awal masih bersifat usulan.
+Struktur berikut merupakan rancangan, bukan perintah untuk langsung membuat seluruh folder.
 
 ```text
 BENGKEL_LIVE/
@@ -267,6 +537,7 @@ BENGKEL_LIVE/
 |-- PROJECT_ANCHOR.md
 |-- DECISION_LOG.md
 |-- TECHNICAL_DESIGN.md
+|-- EVENT_CONTRACT.md
 |
 |-- Game_Project/
 |   |
@@ -310,56 +581,97 @@ BENGKEL_LIVE/
 |-- .gitignore
 ```
 
-Folder dan modul hanya dibuat ketika implementasinya diperlukan dan telah disetujui.
+Ketentuan:
+
+- Folder dan modul hanya dibuat ketika implementasinya diperlukan dan telah disetujui.
+- Jangan membuat seluruh struktur sekaligus tanpa kebutuhan.
+- Jangan membuat folder kosong yang belum memiliki fungsi.
+- Perubahan struktur harus didokumentasikan.
 
 ---
 
-## 11. Strategi Pengembangan
+## 12. Strategi Pengembangan
 
 Pengembangan dilakukan bertahap.
 
-### Phase 1 — Foundation
+### Phase 1 — Documentation and Foundation
+
 - Menyelesaikan dokumentasi.
-- Audit teknologi.
-- Menyetujui arsitektur.
-- Menentukan workflow Android-only.
+- Menyelaraskan Decision Log.
+- Menyelaraskan Technical Design.
+- Menyelaraskan Event Contract.
+- Memastikan scope prototype jelas.
 
-### Phase 2 — Visual Prototype
-- Membuat lingkungan bengkel.
-- Membuat karakter RONNN.
-- Membuat tiga mekanik.
-- Membuat kendaraan.
-- Membuat kamera dan komposisi visual.
+### Phase 2 — Core Prototype & Local Simulator
 
-### Phase 3 — Simulation System
-- Vehicle Manager.
-- Garage Manager.
-- Mechanic Manager.
-- Animation Controller.
-- Event Simulation.
+Status: LIMITED PROTOTYPE AUTHORIZED AFTER DOCUMENT RECONCILIATION.
 
-### Phase 4 — AI System
+Scope:
+
+1. Android test scene.
+2. Compatibility Renderer sebagai baseline.
+3. Mobile Renderer sebagai pembanding.
+4. Satu kendaraan uji.
+5. Vehicle state machine.
+6. Basic event queue.
+7. Local event simulator.
+8. Vehicle lifecycle dan cleanup.
+9. Basic event validation yang diperlukan untuk simulator.
+10. Stub/guard untuk korelasi dan stale response AI/TTS.
+
+Target visual servis sekitar 3 detik dengan maksimal target 6 detik.
+
+Prototype ini tidak memerlukan koneksi TikTok LIVE atau layanan AI/TTS produksi.
+
+### Phase 3 — Visual and Character Development
+
+Setelah scope dan kebutuhan disetujui:
+
+- Lingkungan bengkel.
+- Karakter RONNN.
+- Tiga mekanik utama.
+- Kendaraan.
+- Kamera dan komposisi visual.
+- Animasi servis.
+
+### Phase 4 — AI and TTS Backend
+
+Memerlukan spesifikasi dan persetujuan terpisah.
+
+- Backend proxy.
 - Dialogue Controller.
 - Character Personality.
 - Dialogue Queue.
 - TTS Integration.
+- Audio Cache.
+- Fallback Dialogue.
+- Failure Handling.
 
 ### Phase 5 — LIVE Integration
-- LIVE Event Connector.
+
+Memerlukan verifikasi dan persetujuan terpisah.
+
+- LIVE Connector.
 - Gift Event.
 - Comment Event.
 - Username Validation.
-- Event Queue.
+- External Event Adapter.
+- Connection Handling.
 
-### Phase 6 — Optimization
+### Phase 6 — Optimization and Validation
+
 - Pengujian performa.
 - Pengujian stabilitas.
 - Perbaikan bug.
+- Evaluasi penggunaan memori.
 - Evaluasi kesiapan LIVE.
+- Validasi build pada perangkat target.
+
+Tahapan berikutnya tidak otomatis mendapat izin hanya karena tahapan sebelumnya selesai.
 
 ---
 
-## 12. Pengujian
+## 13. Pengujian
 
 Setiap modul wajib memiliki:
 
@@ -372,293 +684,110 @@ Setiap modul wajib memiliki:
 
 Tidak boleh menganggap fitur selesai hanya karena kode berhasil dibuat.
 
+### 13.1 Renderer Testing
+
+Pengujian awal harus membandingkan:
+
+- Godot Compatibility Renderer.
+- Godot Mobile Renderer.
+
+Catat:
+
+- Average FPS.
+- Frame-time stability.
+- Memory usage.
+- Loading time.
+- Visual quality.
+- Device temperature.
+- Thermal throttling.
+
+Hasil pengujian harus digunakan untuk evaluasi renderer final.
+
+### 13.2 Core Simulator Testing
+
+Pengujian minimum:
+
+- Kendaraan berhasil masuk.
+- Kendaraan berhasil menjalani servis.
+- Kendaraan berhasil keluar.
+- Kendaraan gagal dimuat.
+- Event duplikat ditangani.
+- Antrean tetap berjalan.
+- Cleanup berjalan.
+- Respons terlambat tidak mengaktifkan kembali sesi yang selesai.
+
 ---
 
-## 13. Hal yang Belum Diputuskan
+## 14. Hal yang Belum Diputuskan
 
-- Engine dan renderer final.
+Hal-hal berikut tetap PENDING atau PROPOSED:
+
+- Engine final.
+- Bahasa pemrograman final.
+- Format dan pipeline aset final.
 - Backend hosting.
 - Penyedia AI.
-- TTS Bahasa Indonesia.
+- Penyedia TTS Bahasa Indonesia.
 - Metode integrasi TikTok LIVE.
-- Format komunikasi antarmodul.
-- Sistem penyimpanan data.
+- Strategi deployment.
 - Target FPS dan batas memori.
-- Mekanisme deployment.
+- Anggaran latensi AI/TTS.
+- Kapasitas antrean.
+- TTL deduplikasi.
+- Circuit breaker dan strategi retry.
+- Batas karakter username.
+- Kebijakan slot penuh mekanik viewer.
+- Detail produksi dan operasional layanan eksternal.
 
-Semua keputusan tersebut memerlukan evaluasi dan persetujuan Project Owner.
-
----
-
-## 14. Aturan Arsitektur
-
-1. Setiap modul harus memiliki tanggung jawab jelas.
-2. Hindari ketergantungan langsung yang tidak diperlukan.
-3. Sistem eksternal harus dipisahkan dari logika visual.
-4. AI tidak boleh mengendalikan game tanpa validasi.
-5. Mode simulasi harus tersedia.
-6. Semua perubahan arsitektur harus terdokumentasi.
-7. Tidak boleh mengubah keputusan APPROVED tanpa izin Project Owner.
+Tidak satu pun parameter di atas boleh dianggap final tanpa persetujuan Project Owner.
 
 ---
 
-**END OF TECHNICAL DESIGN**
-
----
-
-# TECHNICAL ADDENDUM — APPROVED ARCHITECTURE DIRECTIONS
-
-## 1. Android-First Development Workflow
-
-Android remains the primary development environment.
-
-External tools and CI services are permitted only when
-necessary for:
-- 3D asset production
-- GLB validation
-- Build validation
-- Automated testing
-- Packaging and export support
-
-The use of external tooling does not change the
-Android-first development requirement.
-
-## 2. Renderer Evaluation
-
-Initial renderer testing must use Godot Compatibility
-Renderer as the baseline.
-
-Godot Mobile Renderer must also be tested as a comparison.
-
-The final renderer selection remains pending until
-performance tests have been completed on the target
-Android device.
-
-Testing must record:
-- Average FPS
-- Frame-time stability
-- Memory usage
-- Loading time
-- Visual quality
-- Device temperature and throttling behavior
-
-Do not assume either renderer is superior without
-measured results.
-
-## 3. LIVE Connector Isolation
-
-The core game must not depend on a working TikTok LIVE
-connection.
-
-A local event simulation system is mandatory.
-
-The game must support simulated:
-- Vehicle arrival
-- Gift events
-- Chat comments
-- Supporter events
-- Mechanic activation
-- Connection failure scenarios
-
-TikTok LIVE integration must remain behind an
-independent connector interface.
-
-No specific connector or API may be treated as
-available until verified.
-
-## 4. AI and TTS Separation
-
-AI and TTS processing must run independently from
-the core vehicle and garage simulation.
-
-The Android application must communicate with a
-backend proxy.
-
-API credentials must remain on the backend.
-
-The architecture must support:
-- Dialogue queue
-- Character speaking cooldown
-- Dialogue priority
-- Cached TTS audio
-- Fallback dialogue
-- AI request timeout
-- TTS request timeout
-
-AI or TTS failure must never block vehicle movement
-or prevent the garage simulation from continuing.
-
-## 5. Fast Path and Slow Path
-
-### Fast Path
-
-Responsible for:
-- Vehicle arrival
-- Vehicle service animation
-- Mechanic animation
-- Vehicle departure
-- Garage state transitions
-
-The Fast Path must not wait for an AI or TTS response.
-
-### Slow Path
-
-Responsible for:
-- AI dialogue generation
-- Chat processing
-- Moderation
-- TTS generation
-- Dialogue scheduling
-
-The Slow Path may operate asynchronously.
-
-If AI or TTS is unavailable, predefined fallback
-dialogue must be used where appropriate.
-
-## 6. Initial Performance Test
-
-The first Android prototype must test:
-- One vehicle
-- RONNN
-- Three main mechanics
-- Garage environment
-- Fixed side-view camera
-- Basic LIVE interface
-
-Compatibility Renderer is the baseline.
-Mobile Renderer is the comparison build.
-
-Performance targets must be established from
-actual device testing before production scaling.
-
-## 7. Pending Technical Specifications
-
-The following details are not yet final:
-
-- Exact event JSON schema
-- Event deduplication strategy
-- Queue overflow policy
-- AI provider
-- TTS provider
-- Backend hosting provider
-- Maximum AI and TTS latency
-- Final renderer
-- Final Android performance targets
-- Verified TikTok LIVE connector
-
-These details require separate technical specification
-and Project Owner approval.
-
-## 8. Governance
-
-This addendum records the approved directions
-BL-033 through BL-036.
-
-Previously approved decisions remain unchanged.
-
-Any change to an existing approved decision requires
-explicit Project Owner approval.
----
-
-# TECHNICAL DESIGN STATUS RECONCILIATION
-
-**Status:** APPROVED DIRECTION — IMPLEMENTATION DETAILS PENDING
-
-This section reconciles earlier technical statements with the
-Project Owner's approved decisions BL-033 through BL-036.
-
-## 1. Development Workflow
-
-**Decision:** BL-033 — APPROVED
-
-- Android remains the primary development device and workflow.
-- External tools and CI may be used when necessary for asset
-  production and validation.
-- This exception does not change the Android-first development
-  approach.
-
-Any earlier statement that strictly prohibits all external tooling
-is SUPERSEDED by BL-033.
-
-## 2. Rendering Strategy
-
-**Decision:** BL-034 — APPROVED
-
-- Godot Compatibility Renderer is the baseline for initial
-  Android testing.
-- Godot Mobile Renderer remains a comparison candidate.
-- Final renderer selection is PENDING real-device testing.
-
-Any earlier statement identifying Mobile Renderer as the
-final or mandatory primary renderer is SUPERSEDED.
-
-## 3. Event Simulation Before LIVE Integration
-
-**Decision:** BL-035 — APPROVED
-
-- Local event simulation must be implemented and tested first.
-- Core vehicle and event behavior must work without TikTok LIVE.
-- TikTok LIVE connector implementation is not yet authorized.
-- Connector feasibility, availability, method, and operational
-  risks must be verified before integration is proposed.
-
-## 4. AI and TTS Architecture
-
-**Decision:** BL-036 — APPROVED
-
-The approved architectural direction requires:
-
-- AI and TTS requests to use a backend proxy.
-- API credentials must never be embedded in the Android APK.
-- API credentials must never be committed to the repository.
-- Dialogue processing must use a queue.
-- TTS audio should use a cache.
-- Fallback dialogue must remain available.
-- Game simulation must remain separate from AI processing.
-
-Specific AI providers, TTS providers, backend services,
-cost limits, latency budgets, and deployment details remain PENDING.
-
-## 5. Core Prototype Scope
-
-**Status:** LIMITED PROTOTYPE AUTHORIZED
-
-The initial prototype may cover:
-
-1. Android test scene.
-2. Compatibility Renderer baseline test.
-3. Mobile Renderer comparison test.
-4. Local event simulator.
-5. Basic event queue.
-6. Vehicle state machine:
-   - waiting
-   - entering
-   - servicing
-   - leaving
-   - completed
-   - failed
-
-Target service animation duration remains approximately
-3 seconds, with a maximum target of 6 seconds.
-
-This duration applies to the visual service sequence.
-AI response and TTS generation must not block the vehicle simulation.
-
-## 6. Implementation Restrictions
-
-The following are NOT authorized for implementation yet:
+## 15. Batas Kewenangan Implementasi
+
+### Core Prototype yang Diizinkan
+
+Claude sebagai Lead Developer dapat mengerjakan scope berikut setelah dokumen dinyatakan konsisten:
+
+- Android test scene.
+- Compatibility Renderer baseline test.
+- Mobile Renderer comparison test.
+- Local Event Simulator.
+- Basic Event Queue.
+- Vehicle State Machine.
+- Vehicle lifecycle.
+- Cleanup.
+- Basic validation yang diperlukan untuk simulasi lokal.
+- Stub/guard korelasi respons AI/TTS.
+
+### Belum Diizinkan
 
 - Full TikTok LIVE integration.
 - Production AI/TTS backend integration.
+- Full viewer mechanic gift system.
+- Pemilihan provider AI/TTS.
+- Pemilihan backend hosting.
 - Final renderer selection.
-- Full viewer mechanic activation system.
-- Unapproved external service or provider selection.
+- Fitur tambahan di luar scope prototype.
+- Perubahan keputusan APPROVED.
 
-## 7. Governance
+Setiap perluasan scope membutuhkan persetujuan Project Owner.
 
-This reconciliation does not revoke or silently modify
-any previously approved decision.
+---
 
-All technical implementation must follow the current
-approved Decision Log and receive Project Owner approval
-when a new decision is required.
+## 16. Governance
+
+1. Project Owner memegang keputusan akhir.
+2. ChatGPT bertindak sebagai Chief Architect.
+3. Claude bertindak sebagai Lead Developer.
+4. Gemini bertindak sebagai Independent Technical Reviewer.
+5. Semua implementasi harus mengikuti dokumen yang telah disetujui.
+6. Tidak boleh mengubah keputusan APPROVED secara sepihak.
+7. Rekomendasi reviewer tidak otomatis menjadi keputusan.
+8. Perubahan arsitektur harus terdokumentasi.
+9. Jika terdapat konflik dokumen, implementasi harus dihentikan pada bagian yang terdampak sampai konflik diselesaikan.
+10. EVENT_CONTRACT.md menjadi acuan untuk struktur dan perilaku event.
+
+### Approved Architecture References
+
+- BL-033: Android-first workflow with limited external
