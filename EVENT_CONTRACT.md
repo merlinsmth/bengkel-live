@@ -80,12 +80,12 @@ Semua field envelope wajib ada. Field di dalam `payload` mengikuti definisi even
 
 ### 3.2 Canonical Event Sources
 
-Hanya sumber berikut yang diperbolehkan:
+Daftar berikut membedakan source aktif internal dari source masa depan yang dicadangkan:
 
 | Source | Penggunaan |
 |---|---|
 | `simulation` | Local simulator dan mock event selama pengembangan |
-| `tiktok_connector` | Event dari connector TikTok LIVE yang telah diverifikasi dan disetujui |
+| `tiktok_connector` | RESERVED/FUTURE; hanya untuk integrasi masa depan setelah verifikasi/persetujuan terpisah. Tidak aktif dan tidak diterima sebagai source Core Prototype |
 | `game_system` | Event internal yang dibuat oleh game |
 | `ai_backend` | Respons atau notifikasi dari backend AI/TTS |
 
@@ -95,7 +95,7 @@ Pemetaan nama:
 
 Keduanya bukan nilai `source` tambahan yang sah.
 
-`tiktok_connector` hanya boleh digunakan setelah verifikasi dan persetujuan terpisah. Selama core prototype, sumber utama adalah `simulation`.
+Source aktif Core Prototype hanya `simulation`, `game_system`, dan `ai_backend` (untuk stub/simulasi lokal). `tiktok_connector` tetap RESERVED/FUTURE: tidak aktif, tidak boleh dipancarkan local simulator, dan harus ditolak validasi source Core Prototype. Aktivasi masa depan memerlukan verifikasi dan persetujuan terpisah.
 
 ### 3.3 Envelope Validation
 
@@ -474,40 +474,32 @@ Kapasitas dan TTL final tetap PENDING dan harus ditentukan melalui pengujian ser
 
 ---
 
-## 8. EVENT PRIORITY
+## 8. EVENT ORDERING — CORE PROTOTYPE
 
-Prioritas berikut adalah **PROPOSED**, bukan keputusan final:
+Event normal dalam antrean Core Prototype diproses dengan FIFO deterministik: event yang diterima lebih dahulu diproses lebih dahulu.
 
-| Priority | Kategori | Contoh |
-|---|---|---|
-| P0 | Critical interruption | Shutdown dan fatal system interruption |
-| P1 | Vehicle departure dan cleanup | Kendaraan keluar, cleanup sesi |
-| P2 | Vehicle lifecycle | Kedatangan dan transisi servis |
-| P3 | Gift actions | Pemrosesan gift dan permintaan aktivasi mekanik |
-| P4 | AI/TTS responses | Hasil dialog dan audio |
-| P5 | Ordinary chat/cosmetic | Chat biasa dan notifikasi non-kritis |
+Operasi lifecycle berikut tidak boleh menunggu atau dimasukkan ke antrean FIFO normal:
+- Failure cleanup kendaraan.
+- Session invalidation/cancellation.
+- Pelepasan resource untuk menyelesaikan cleanup.
+- Pelepasan alur agar kendaraan berikutnya dapat diproses.
 
-Aturan keselamatan:
-- Critical interruption harus memiliki jalur penanganan yang tidak menunggu antrean event biasa.
-- Vehicle departure dan cleanup harus diprioritaskan di atas gift actions.
-- AI/TTS tidak boleh memblokir vehicle state machine.
-- FIFO berlaku di antara event dengan prioritas yang sama, kecuali ada aturan keselamatan yang lebih tinggi.
-- Detail bobot dan scheduler final tetap PROPOSED.
+Operasi tersebut berjalan melalui jalur lifecycle langsung. Ini bukan sistem penjadwalan berdasarkan prioritas dan tidak membentuk prioritas event. AI/TTS tidak boleh memblokir vehicle state machine.
+
+Kebijakan penjadwalan event untuk sistem produksi masa depan tetap PENDING dan tidak ditentukan oleh kontrak Core Prototype.
 
 ---
 
 ## 9. QUEUE MANAGEMENT
 
-Event queue harus mendukung:
-- FIFO ordering dalam prioritas yang sama.
-- Priority-based processing.
-- Bounded queue capacity.
+Event queue Core Prototype mendukung:
+- FIFO deterministik untuk event normal.
 - Duplicate detection.
-- Queue overflow reporting.
-- Safe event rejection.
-- Queue monitoring.
+- Safe event rejection untuk validasi dasar local simulator.
 
-Queue tidak boleh tumbuh tanpa batas.
+Failure cleanup dan session invalidation tidak bergantung pada slot antrean FIFO normal dan berjalan melalui jalur lifecycle langsung.
+
+Kapasitas antrean dan kebijakan overflow produksi tetap PENDING. Kapasitas sementara hanya boleh ditetapkan dalam fixture pengujian terkontrol dan wajib berlabel TEST-ONLY; nilai fixture bukan konfigurasi runtime atau batas operasional.
 
 ### 9.1 Overflow Policy
 
@@ -522,7 +514,7 @@ Usulan perilaku:
 6. Event yang ditolak/dibuang harus dihitung atau dicatat tanpa membocorkan data sensitif.
 7. Queue overflow tidak boleh membuat simulasi crash.
 
-Kapasitas dan ambang overflow final ditentukan melalui pengujian prototype. Kebijakan overflow final masih menunggu persetujuan.
+Kapasitas dan ambang overflow produksi tetap PENDING dan tidak ditentukan oleh fixture TEST-ONLY. Fixture hanya menguji test harness dan tidak menyetujui kapasitas atau kebijakan overflow produksi.
 
 ---
 
@@ -564,7 +556,9 @@ Aturan:
 - Kendaraan tidak boleh menunggu respons AI/TTS untuk bergerak.
 - Kegagalan asset loading tidak boleh menghentikan antrean bengkel.
 - Kendaraan yang macet harus memiliki timeout dan cleanup path yang aman.
-- Saat departure/cleanup, sesi servis aktif harus dinonaktifkan agar respons asynchronous yang datang belakangan ditolak.
+- Saat departure/cleanup, sesi servis aktif harus diinvalidasi melalui jalur lifecycle langsung agar respons asynchronous yang datang belakangan ditolak.
+- Cleanup harus idempotent: pengulangan cleanup tidak menggandakan pelepasan resource atau mengubah state terminal.
+- Failure cleanup dan session invalidation tidak boleh menunggu FIFO; kendaraan berikutnya harus dapat diproses setelah cleanup selesai.
 - Kendaraan yang telah selesai atau gagal tidak boleh dihidupkan kembali oleh respons AI/TTS yang terlambat.
 
 Durasi servis normal tetap sekitar 3 detik dengan target maksimum 6 detik, sesuai desain proyek yang telah disetujui. Batas timeout teknis rinci tetap perlu diuji.
@@ -748,7 +742,7 @@ Nilai dan kebijakan berikut belum final dan tidak boleh diperlakukan sebagai kep
 | Queue capacity | PENDING |
 | Queue overflow thresholds/policy details | PROPOSED — PENDING APPROVAL |
 | Event deduplication capacity and TTL | PROPOSED — PENDING APPROVAL |
-| Priority weights and final scheduler | PROPOSED — PENDING APPROVAL |
+| Future production event scheduling policy | PENDING |
 | Chat length limit | PENDING |
 | Username/display-name length limit | PENDING |
 | Unicode grapheme and RTL handling details | PENDING TECHNICAL VALIDATION |
@@ -825,13 +819,14 @@ Dokumen ini harus dibaca bersama:
 
 Jika terdapat konflik, keputusan APPROVED dalam `DECISION_LOG.md` menjadi acuan. Dokumen ini tidak boleh mengubah keputusan APPROVED secara sepihak.
 
-BL-033 sampai BL-040 tetap menjadi keputusan yang mengatur:
+BL-033 sampai BL-045 tetap menjadi keputusan yang mengatur:
 - Android sebagai perangkat/workflow utama dengan penggunaan alat eksternal terbatas bila diperlukan.
 - Compatibility Renderer sebagai baseline pengujian awal; Mobile Renderer tetap pembanding.
 - Local event simulation sebelum connector TikTok LIVE.
 - Backend proxy, dialogue queue, TTS cache, fallback dialogue, dan pemisahan game simulation dari AI processing; credentials tidak boleh ditanam di APK atau repository.
 - Godot 4, GDScript, dan GLB hanya disetujui untuk Core Prototype (BL-037 sampai BL-039).
 - Scope Core Prototype disetujui tetapi implementasi Phase 1 tetap HOLD sampai instruksi eksplisit terpisah (BL-040).
+- FIFO deterministik/jalur lifecycle langsung, fixture TEST-ONLY, geometri primitif sementara, dan perangkat validasi vivo Y19s (BL-041 sampai BL-045).
 
 Semua kebijakan berstatus PROPOSED atau PENDING harus tetap belum diimplementasikan sampai memperoleh persetujuan yang diperlukan. Perubahan terhadap keputusan APPROVED memerlukan persetujuan eksplisit Project Owner.
 
@@ -844,8 +839,8 @@ AUTHORIZATION_CORE_PROTOTYPE.md dan BL-040 menetapkan batas scope Core Prototype
 - Phase 1 implementation tetap HOLD sampai instruksi eksplisit terpisah dari Project Owner.
 - Semua AI/TTS dan connector behavior dalam prototype harus menggunakan local stub atau simulasi deterministik.
 - Tidak ada production TikTok LIVE connector, production AI/TTS backend, full gift processing/mechanic activation, atau paid API usage dalam scope ini.
-- P0–P5 priority mapping tetap PROPOSED. Tidak ada P0/P1 scheduler atau priority behavior yang boleh dianggap disetujui hanya karena dicantumkan sebagai contoh.
-- Queue thresholds, priorities, capacities, TTL, timeouts, retries, circuit breakers, dan mechanic-slot policies yang belum disetujui tidak boleh diimplementasikan sebagai kebijakan final.
+- Core Prototype menggunakan FIFO deterministik untuk event normal; cleanup dan session invalidation berjalan melalui jalur lifecycle langsung.
+- Queue thresholds, capacities, overflow, TTL, timeouts, retries, circuit breakers, dan mechanic-slot policies produksi yang belum disetujui tetap PENDING dan tidak boleh diimplementasikan sebagai kebijakan final.
 
 ## 22. CHANGE SUMMARY — VERSION 0.2
 
@@ -855,6 +850,6 @@ AUTHORIZATION_CORE_PROTOTYPE.md dan BL-040 menetapkan batas scope Core Prototype
 - Menyatukan failure flow kendaraan: setiap active state dapat menuju `failed`, lalu cleanup.
 - Menambahkan correlation/session/expiry fields pada event start, request, dan response yang terkait AI/TTS.
 - Menetapkan stale-response rejection sebagai persyaratan kontrak.
-- Menegaskan bahwa prioritas P0–P5, dedup cache, sanitasi numerik, circuit breaker, dan kebijakan slot mekanik tetap PROPOSED/PENDING.
+- Menegaskan bahwa kebijakan produksi terkait dedup cache, sanitasi numerik, circuit breaker, overflow, dan slot mekanik tetap PROPOSED/PENDING.
 - Membatasi core prototype dan menegaskan bahwa integrasi LIVE serta AI/TTS produksi belum diizinkan oleh dokumen ini.
 
