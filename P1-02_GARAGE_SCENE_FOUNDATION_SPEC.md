@@ -16,7 +16,7 @@ Preserve the approved composition:
 - Bright, colorful roadside garage.
 - RONNN at the host desk in the left foreground, with screen/chat presentation.
 - One vehicle clearly visible in the central service area, primarily from the side.
-- Three mechanics positioned around the vehicle.
+- Up to three temporary donor-backed mechanic positions around the vehicle; positions are occupied only when eligible donor-backed characters are active and may remain empty. Do not imply permanent background mechanic NPCs.
 - LIVE-style comment, supporter, and event panels may be represented as local visual placeholders only.
 - Vehicle entry is from the right side of the screen.
 - Character style is semi-chibi 3D.
@@ -30,6 +30,7 @@ Preserve the approved composition:
 5. Presentation callbacks do not independently create, validate, complete, fail, or reactivate a vehicle lifecycle.
 6. Temporary primitive geometry is permitted for functional validation under BL-044.
 7. Temporary geometry and placeholder UI must be clearly treated as prototype assets, not final art.
+8. Placeholder LIVE UI should reserve clear visual regions for vehicle owner identity, activity/supporter information, and participation guidance without requiring final panel styling or production platform integration.
 8. The scene must not require final character models, final animation choreography, or final environment assets to validate event/lifecycle behavior.
 
 ## 4. Scene and lifecycle boundary
@@ -54,6 +55,7 @@ P1-02 is ready when:
 1. Garage scene launches locally.
 2. Approved overall composition is recognizable.
 3. Vehicle service area and host/UI regions are visually clear.
+3a. Temporary mechanic placeholders, when shown, do not imply that all three positions are permanently occupied.
 4. Temporary geometry is sufficient to validate the functional vehicle path.
 5. Scene presentation follows lifecycle-owned state.
 6. Scene operation does not depend on TikTok LIVE, AI/TTS provider, backend, or network.
