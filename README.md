@@ -134,6 +134,10 @@ Target pengembangan:
 
 ## Spesifikasi Work Package Core Prototype
 
+- [P1-01 — Godot Project Foundation](P1-01_GODOT_PROJECT_FOUNDATION_SPEC.md)
+- [P1-02 — Garage Scene Foundation](P1-02_GARAGE_SCENE_FOUNDATION_SPEC.md)
+- [P1-03 — Event Envelope & Basic Validation](P1-03_EVENT_ENVELOPE_VALIDATION_SPEC.md)
+- [P1-04 — Local Event Simulator](P1-04_LOCAL_EVENT_SIMULATOR_SPEC.md)
 - [P1-05A — FIFO](P1-05A_FIFO_SPEC.md)
 - [P1-05B — Duplicate Protection](P1-05B_DUPLICATE_PROTECTION_SPEC.md)
 - [P1-06 — Vehicle State Machine](P1-06_VEHICLE_STATE_MACHINE_SPEC.md)
@@ -144,7 +148,7 @@ Target pengembangan:
 - [P1-11 — Regression & Acceptance Tests](P1-11_REGRESSION_ACCEPTANCE_TEST_SPEC.md)
 - [P1-12 — Phase 1 Readiness & Handoff](P1-12_PHASE1_READINESS_AND_HANDOFF_CHECKLIST.md)
 
-P1-05A sampai P1-08 telah disetujui untuk dokumentasi saja. P1-09 sampai P1-12 masih berstatus REVIEW DRAFT dan akan diperiksa dalam audit paket penuh.
+P1-05A sampai P1-08 telah disetujui untuk dokumentasi saja. P1-01 sampai P1-04 dan P1-09 sampai P1-12 masih berstatus REVIEW DRAFT dan akan diperiksa dalam audit paket penuh.
 
 ## Status Proyek
 
