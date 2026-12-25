@@ -39,7 +39,7 @@ Arsitektur harus modular agar setiap sistem dapat dikembangkan dan diuji secara 
 - Game simulation independent from AI/TTS processing.
 - Backend proxy for AI and TTS.
 - Event-driven architecture.
-- Bounded queues and controlled event processing.
+- Prinsip pencegahan pertumbuhan resource yang tidak terkendali melalui pengelolaan antrean. Prinsip ini tidak mengotorisasi batas kapasitas runtime atau perilaku overflow produksi pada Core Prototype. Sesuai BL-043, nilai kapasitas sementara hanya boleh digunakan dalam fixture TEST-ONLY terkontrol; kapasitas runtime dan produksi serta kebijakan overflow tetap PENDING.
 - No unapproved technology or service selection.
 
 ---
@@ -382,11 +382,15 @@ Strategi dan nilai numerik deduplikasi masih PROPOSED/PENDING.
 
 ### 6.3 Queue Overflow
 
-Antrean harus memiliki batas kapasitas.
+Core Prototype tidak mengimplementasikan batas kapasitas antrean runtime atau kebijakan overflow produksi.
 
-Kebijakan overflow final belum disetujui.
+Nilai kapasitas hanya boleh digunakan dalam fixture pengujian terkontrol yang secara eksplisit ditandai TEST-ONLY. Fixture pengujian tidak boleh menetapkan atau menyiratkan perilaku antrean penuh pada runtime.
 
-Sistem harus mampu menangani antrean penuh tanpa menyebabkan crash atau menghambat cleanup kendaraan.
+Kapasitas antrean runtime dan produksi serta kebijakan overflow tetap PENDING sampai disetujui secara eksplisit oleh Project Owner.
+
+Failure cleanup, session invalidation, pelepasan resource, dan pemrosesan lifecycle kendaraan berikutnya harus berjalan independen dari pemrosesan FIFO normal. Operasi tersebut tidak boleh menunggu atau terhambat oleh antrean event normal.
+
+Persyaratan lifecycle BL-042 yang telah disetujui, termasuk cleanup idempotent dan konsistensi state kendaraan, tetap berlaku.
 
 ---
 
@@ -804,6 +808,11 @@ Scope dan technology approvals BL-037 sampai BL-040 hanya berlaku dalam batas AU
 - BL-038: GDScript is approved as the programming language for the Core Prototype only; this does not select the production language.
 - BL-039: GLB is approved as the 3D asset exchange format for the Core Prototype only; this does not approve the production asset pipeline.
 - BL-040: The bounded Core Prototype scope is approved, but implementation remains on hold until a separate, explicit Project Owner instruction to start Phase 1.
+- BL-041 — Struktur Tim Proyek (APPROVED): ChatGPT bertindak sebagai Project Lead, Codex sebagai Lead Coding Agent, dan Gemini sebagai Technical Reviewer. Project Owner tetap memegang keputusan akhir. Penugasan ini tidak memberi otorisasi implementasi atau mengubah gerbang Phase 1 pada BL-040.
+- BL-042 — FIFO Deterministik dan Jalur Lifecycle Langsung (APPROVED): Event normal Core Prototype diproses dengan FIFO deterministik. Failure cleanup, session invalidation, dan pemrosesan kendaraan berikutnya memiliki jalur lifecycle langsung dan tidak boleh tertahan FIFO. Cleanup wajib idempotent dan state kendaraan harus konsisten. Keputusan ini tidak menetapkan penjadwalan tambahan atau kebijakan antrean produksi.
+- BL-043 — Kapasitas Antrean TEST-ONLY (APPROVED): Nilai kapasitas antrean sementara hanya boleh digunakan pada fixture pengujian terkontrol yang ditandai TEST-ONLY. Nilai tersebut bukan kapasitas runtime, konfigurasi, batas operasional, atau kebijakan overflow produksi. Kapasitas dan overflow produksi tetap PENDING.
+- BL-044 — Geometri Primitif Sementara (APPROVED): Geometri 3D primitif sementara boleh digunakan untuk scene awal dan pengujian fungsi Core Prototype. Ini tidak menggantikan GLB sebagai format pertukaran aset dan tidak menyetujui aset atau art direction final.
+- BL-045 — Perangkat Android Validasi Utama (APPROVED): vivo Y19s menjadi perangkat Android utama untuk validasi fisik Core Prototype. RAM 8 GB dan storage 256 GB dicatat sebagai spesifikasi yang dilaporkan. Chipset, GPU, versi Android, resolusi, dan kondisi uji aktual masih perlu diverifikasi. Keputusan ini tidak menetapkan target FPS, batas memori, atau ambang performa baru.
 
 These references summarize approved directions recorded in DECISION_LOG.md. They do not approve technologies, providers, hosting, numeric parameters, or implementation scope beyond the permissions explicitly stated in this document and the other canonical project documents.
 
