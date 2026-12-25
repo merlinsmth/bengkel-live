@@ -2,7 +2,7 @@
 
 Dokumen ini merupakan catatan resmi seluruh keputusan penting dalam pengembangan BENGKEL LIVE.
 
-Dokumen ini menjadi salah satu sumber acuan utama bagi Project Owner, Chief Architect, Lead Developer, dan Independent Reviewer.
+Dokumen ini menjadi salah satu sumber acuan utama bagi Project Owner, Project Lead, Lead Coding Agent, dan Technical Reviewer.
 
 ## 1. Status Keputusan
 
@@ -202,17 +202,17 @@ Mobile Renderer tetap menjadi kandidat pembanding, bukan renderer final.
 - Memegang keputusan akhir.
 - Status: APPROVED
 
-### BL-029 — ChatGPT
-- Peran: Chief Architect.
-- Status: APPROVED
+### BL-029 — ChatGPT (historical role)
+- Peran sebelumnya: Chief Architect.
+- Status: SUPERSEDED untuk tata kelola aktif oleh BL-041.
 
-### BL-030 — Claude
-- Peran: Lead Developer.
-- Status: APPROVED
+### BL-030 — Lead Developer assignment (historical role)
+- Penugasan Lead Developer sebelumnya.
+- Status: SUPERSEDED untuk tata kelola aktif oleh BL-041.
 
 ### BL-031 — Gemini
-- Peran: Independent Technical Reviewer.
-- Status: APPROVED
+- Peran sebelumnya: Independent Technical Reviewer.
+- Status: SUPERSEDED untuk tata kelola aktif oleh BL-041.
 
 ### BL-032 — Tata Kelola
 - Semua perubahan penting harus terdokumentasi.
@@ -249,7 +249,7 @@ Daftar ini hanya memuat hal yang benar-benar belum diputuskan atau masih membutu
 Catatan:
 Persetujuan arah arsitektur tidak berarti seluruh provider, parameter numerik, layanan eksternal, atau detail implementasi telah disetujui.
 
-Nomor BL-041, BL-042, dan BL-043 belum menjadi entri keputusan formal dalam DECISION_LOG.md. Penyebutan nomor tersebut dalam catatan kerja atau dokumen teknis tidak dengan sendirinya membentuk keputusan resmi. Seluruh parameter dan kebijakan terkait tetap mengikuti status PROPOSED/PENDING pada dokumen terkait. Durasi servis sekitar 3 detik dan target maksimum sekitar 6 detik tetap APPROVED berdasarkan BL-014; penyebutan ulang angka tersebut tidak membuat keputusan baru atau mengubah BL-014.
+BL-041 sampai BL-045 dicatat sebagai keputusan APPROVED berdasarkan otorisasi Project Owner. Keputusan tersebut tidak mengubah BL-014: durasi servis normal tetap sekitar 3 detik dan maksimal sekitar 6 detik. Kebijakan produksi yang belum disetujui tetap PENDING.
 
 ---
 
@@ -366,6 +366,42 @@ API credentials must not be embedded in the Android application or committed to 
 - Approved by: Project Owner
 - Date: 2026-12-25
 
+### BL-041 — Struktur Tim Proyek
+- Status: APPROVED
+- Keputusan: ChatGPT bertindak sebagai Project Lead; Codex sebagai Lead Coding Agent; Gemini sebagai Technical Reviewer.
+- Batasan: Project Owner tetap pemegang keputusan akhir. Penugasan ini tidak memberi otorisasi implementasi dan tidak mengubah gerbang Phase 1 pada BL-040.
+- Supersedes: Peran aktif BL-029, BL-030, dan BL-031 sebelumnya.
+- Approved by: Project Owner
+- Date: 2026-12-25
+
+### BL-042 — FIFO Deterministik dan Jalur Lifecycle Langsung
+- Status: APPROVED
+- Keputusan: Event normal Core Prototype diproses dengan antrean FIFO deterministik. Failure cleanup, session invalidation, dan pemrosesan kendaraan berikutnya tidak boleh tertahan oleh FIFO dan memiliki jalur lifecycle langsung.
+- Batasan: Cleanup wajib idempotent; transisi state kendaraan harus konsisten. Tidak menetapkan kebijakan penjadwalan berdasarkan prioritas atau kebijakan antrean produksi.
+- Approved by: Project Owner
+- Date: 2026-12-25
+
+### BL-043 — Kapasitas Antrean TEST-ONLY
+- Status: APPROVED
+- Keputusan: Nilai kapasitas antrean sementara hanya boleh digunakan pada fixture pengujian terkontrol dan harus ditandai TEST-ONLY.
+- Batasan: Bukan kapasitas runtime, konfigurasi, batas operasional, atau kebijakan overflow produksi. Kapasitas dan overflow produksi tetap PENDING.
+- Approved by: Project Owner
+- Date: 2026-12-25
+
+### BL-044 — Geometri Primitif Sementara
+- Status: APPROVED
+- Keputusan: Geometri 3D primitif sementara boleh digunakan untuk scene awal dan pengujian fungsi Core Prototype.
+- Batasan: Tidak menggantikan GLB sebagai format pertukaran aset dan tidak menyetujui aset/art direction final.
+- Approved by: Project Owner
+- Date: 2026-12-25
+
+### BL-045 — Perangkat Android Validasi Utama
+- Status: APPROVED
+- Keputusan: vivo Y19s ditetapkan sebagai perangkat Android utama untuk validasi fisik Core Prototype. RAM 8 GB dan storage 256 GB dicatat sebagai spesifikasi yang dilaporkan.
+- Batasan: Chipset, GPU, versi Android, resolusi, dan kondisi uji aktual perlu diverifikasi. Tidak menetapkan target FPS, batas memori, atau ambang performa baru.
+- Approved by: Project Owner
+- Date: 2026-12-25
+
 ## 12. Riwayat Perubahan
 
 | Tanggal | Perubahan |
@@ -377,6 +413,7 @@ API credentials must not be embedded in the Android application or committed to 
 | 2026-12-25 | BL-036: Arah arsitektur backend AI/TTS |
 | 2026-12-25 | Rekonsiliasi status keputusan dan klarifikasi BL-023 serta BL-026 |
 | 2026-12-25 | BL-037 sampai BL-040: persetujuan teknologi terbatas Core Prototype dan gerbang otorisasi implementasi |
+| 2026-12-25 | BL-041 sampai BL-045: struktur tim, FIFO/lifecycle, fixture TEST-ONLY, geometri sementara, perangkat validasi |
 
 ---
 
