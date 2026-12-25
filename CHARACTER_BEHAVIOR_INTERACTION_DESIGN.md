@@ -53,6 +53,7 @@ Open design fields:
 - Reactions to ordinary, unusual, expensive, damaged, or impressive vehicles: **TBD**
 - How RONNN hands conversation to mechanics: **TBD**
 - How RONNN handles quiet periods, busy periods, and conflicting audience input: **TBD**
+- Selective spoken gift acknowledgements and periodic random comment reading are owner-directed behavior; exact cadence and selection policy remain **TBD**.
 - Specific idle animation set and variation rules: **TBD**
 
 ### 4.2 Temporary Mechanic Position 1 — Occupant Profile TBD
@@ -97,7 +98,7 @@ The following are planning categories, not finalized scripts:
 4. Diagnosis, disagreement, or humorous discovery.
 5. Repair activity and visual reactions.
 6. Repair completion and reveal.
-7. Viewer comment or gift reaction.
+7. Viewer comment or selected gift reaction; RONNN may periodically read a suitable random comment independently of gift events.
 8. Temporary mechanic arrival, participation, and departure.
 9. Quiet-period behavior when no new vehicle or event arrives, including how RONNN stays lively without repeating a single idle loop and how empty mechanic positions are presented.
 10. Recovery behavior when a dialogue or animation cannot be delivered.
@@ -163,17 +164,29 @@ Design safeguards and open details:
 
 The Project Owner wants viewers who send small gifts to receive visible recognition even when their gift does not immediately produce a vehicle. The purpose is to make participation feel appreciated and give small-gift supporters a chance to be seen, rather than reserving all on-screen recognition for high-value gifts.
 
+**Additional Project Owner direction — selective gift callouts and periodic comment reading:**
+- RONNN must not loudly announce or verbally thank every small/low-value gift individually. Some low-value gift events may receive only a compact visual acknowledgement, be grouped with other gifts, or receive no individual spoken callout.
+- Spoken gift acknowledgements should be selective and proportionate. Avoid making the host sound like a continuous donation announcer or allowing gift events to dominate the show.
+- RONNN should periodically read a randomly selected suitable viewer comment to keep the conversation lively even when gifts are not arriving. Comment reading is a separate interaction stream from gift acknowledgement.
+- Comment selection should draw from eligible recent comments, avoid repeatedly choosing the same viewer when practical, and skip content that is empty, unsafe, abusive, irrelevant, or otherwise unsuitable for reading aloud.
+- The cadence for comment reading should feel natural and leave room for vehicle inspection, repair narration, premium showcases, and character banter. The exact interval, selection/fairness rules, moderation policy, and dialogue scheduling values remain **TBD**; do not invent a fixed number of seconds as an approved rule.
+- When several gifts, comments, or vehicle events arrive close together, RONNN should prioritize the live scene and use a controlled dialogue schedule rather than trying to speak every event immediately.
+
+Planned acknowledgement layers:
+
+The Project Owner wants viewers who send small gifts to receive visible recognition even when their gift does not immediately produce a vehicle. The purpose is to make participation feel appreciated and give small-gift supporters a chance to be seen, rather than reserving all on-screen recognition for high-value gifts.
+
 Planned acknowledgement layers:
 - **Gift acknowledgement:** a valid gift can trigger a brief on-screen acknowledgement showing the sender's username and profile image. The presentation should be noticeable but must not cover the vehicle, mechanics, owner nameplates, or important LIVE interface elements.
 - **Recent Supporters panel:** maintain a visible supporter area that rotates or refreshes to give recent contributors—including viewers sending small gifts—opportunities to appear. Do not design it as a high-value-only leaderboard.
-- **RONNN reaction:** gift events may trigger a short, varied host reaction (for example, a spoken thank-you, glance, wave, or celebratory gesture). Reactions must respect dialogue/animation scheduling so they do not all fire simultaneously or interrupt critical vehicle actions.
+- **RONNN reaction:** selected gift events may trigger a short, varied host reaction (for example, a brief spoken thank-you, glance, wave, or celebratory gesture). Many small gifts may receive visual/grouped acknowledgement without a spoken callout. Reactions must respect dialogue/animation scheduling so they do not all fire simultaneously or interrupt critical vehicle actions.
 - **Vehicle reward remains separate:** acknowledgement does not itself grant a vehicle. Vehicle rewards continue to follow the separate small-gift accumulation and high-value direct-reward rules in §7.2.
 
 Readability and fairness safeguards:
 - Repeated small gifts should still contribute to the sender's applicable accumulation rules, while acknowledgement presentation may be grouped, rotated, or rate-limited to avoid flooding the screen.
 - The system should avoid letting one rapid burst monopolize the entire Recent Supporters panel; rotation should provide reasonable visibility to multiple contributors.
 - Do not promise that every individual gift will produce a full-screen alert or a vehicle. The audience-facing wording must clearly distinguish acknowledgement from vehicle rewards.
-- The exact acknowledgement duration, grouping window, display cooldown, panel capacity, rotation/fairness algorithm, profile-image fallback, and RONNN reaction frequency remain **TBD**.
+- The exact acknowledgement duration, grouping window, display cooldown, panel capacity, rotation/fairness algorithm, profile-image fallback, RONNN's spoken gift-callout frequency, comment-reading interval, comment selection rules, and comment moderation policy remain **TBD**.
 - Usernames and profile images are untrusted external content and require safe display/fallback handling under separately specified rules.
 - This is a design proposal only; it does not authorize TikTok LIVE integration or establish production gift-event policies.
 
