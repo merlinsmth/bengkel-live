@@ -1,0 +1,496 @@
+# EVENT CONTRACT — BENGKEL LIVE
+
+Version: 0.1
+Status: INITIAL PROPOSAL
+Project: BENGKEL LIVE
+Owner: Project Owner
+
+---
+
+## 1. PURPOSE
+
+This document defines the event communication contract
+between the BENGKEL LIVE systems.
+
+Its purpose is to ensure that game simulation, event
+processing, LIVE integration, and AI dialogue systems
+use consistent event structures and predictable behavior.
+
+This contract applies to:
+- Local simulation events
+- Vehicle events
+- Gift events
+- Chat events
+- Supporter events
+- Mechanic activation events
+- System events
+- AI dialogue events
+
+This document does not authorize TikTok LIVE integration.
+Any external LIVE connector must be verified separately.
+
+---
+
+## 2. ARCHITECTURE PRINCIPLES
+
+1. The core game must operate without TikTok LIVE.
+2. Local event simulation is mandatory.
+3. Every incoming event must pass validation.
+4. Duplicate events must not trigger duplicate actions.
+5. Event processing must not block the game simulation.
+6. AI and TTS processing must remain asynchronous.
+7. API credentials must never be embedded in the Android application.
+8. Invalid or unsafe input must never directly control game logic.
+9. Previously approved project decisions must remain unchanged.
+
+---
+
+## 3. STANDARD EVENT STRUCTURE
+
+All internal events must follow a common structure.
+
+Example:
+
+```json
+{
+  "event_id": "evt_000001",
+  "event_type": "vehicle_arrival",
+  "source": "simulation",
+  "timestamp": 0,
+  "schema_version": "1.0",
+  "payload": {
+    "vehicle_id": "sedan_001",
+    "viewer_id": "viewer_001",
+    "display_name": "Viewer"
+  }
+}
+```
+
+### Field definitions
+
+| Field | Type | Description |
+|---|---|---|
+| event_id | String | Unique event identifier |
+| event_type | String | Event category |
+| source | String | Origin of event |
+| timestamp | Integer | Unix timestamp in milliseconds |
+| schema_version | String | Event schema version |
+| payload | Object | Event-specific data |
+
+All fields are required unless an event-specific
+schema explicitly defines otherwise.
+
+The timestamp must represent event creation time,
+not event processing time.
+
+---
+
+## 4. EVENT SOURCES
+
+Allowed internal source identifiers:
+
+- simulation
+- tiktok_connector
+- game_system
+- ai_backend
+
+The tiktok_connector source may only be used after
+a connector has been independently verified and approved.
+
+During initial development, simulation is the
+primary event source.
+
+---
+
+## 5. EVENT TYPES
+
+Initial event categories:
+
+### 5.1 Vehicle Events
+
+- vehicle_arrival
+- vehicle_service_started
+- vehicle_service_completed
+- vehicle_departure
+- vehicle_service_failed
+
+### 5.2 Gift Events
+
+- gift_received
+- gift_processed
+- mechanic_activation_requested
+- mechanic_activated
+- mechanic_expired
+
+### 5.3 Chat Events
+
+- chat_received
+- chat_moderated
+- chat_rejected
+
+### 5.4 Supporter Events
+
+- supporter_updated
+- leaderboard_updated
+
+### 5.5 AI and Dialogue Events
+
+- ai_dialogue_requested
+- ai_dialogue_ready
+- ai_dialogue_failed
+- tts_requested
+- tts_ready
+- tts_failed
+- dialogue_started
+- dialogue_completed
+
+### 5.6 System Events
+
+- connection_lost
+- connection_restored
+- queue_overflow
+- asset_load_failed
+- system_warning
+
+New event types require documentation before
+implementation.
+
+---
+
+## 6. EVENT VALIDATION
+
+Every incoming event must be validated before processing.
+
+Validation rules:
+
+1. event_id must be present and valid.
+2. event_type must belong to the registered event list.
+3. source must be recognized.
+4. timestamp must be valid.
+5. schema_version must be supported.
+6. payload must match the event-specific schema.
+7. String fields must have defined maximum lengths.
+8. Numeric values must have defined minimum and maximum values.
+9. Unknown or malformed fields must not be trusted.
+
+Invalid events must be rejected safely.
+
+An invalid event must never crash the game.
+
+---
+
+## 7. EVENT DEDUPLICATION
+
+The system must prevent duplicate events from
+triggering repeated actions.
+
+Rules:
+
+- Each event must have a unique event_id.
+- Processed event identifiers must be tracked.
+- Duplicate event identifiers must be ignored.
+- Deduplication records must have a bounded retention period.
+- Repeated delivery of the same event must not
+  produce repeated vehicle spawns or gift rewards.
+
+For external connectors, source-specific identifiers
+should be used to construct stable internal event IDs.
+
+The exact retention duration remains PROPOSED.
+
+---
+
+## 8. EVENT PRIORITY
+
+Initial priority proposal:
+
+| Priority | Category | Examples |
+|---|---|---|
+| Critical | System safety | Shutdown, fatal system failure |
+| High | Vehicle flow | Vehicle arrival and departure |
+| High | Gift actions | Gift processing and mechanic activation |
+| Normal | Chat | Viewer comments |
+| Low | Cosmetic updates | Non-critical visual notifications |
+
+Priority must not allow AI or TTS processing
+to block the vehicle state machine.
+
+Events with the same priority should normally
+be processed in arrival order.
+
+Final priority weights remain PROPOSED.
+
+---
+
+## 9. QUEUE MANAGEMENT
+
+The event queue must support:
+
+- FIFO ordering within the same priority.
+- Priority-based processing.
+- Bounded queue capacity.
+- Duplicate detection.
+- Queue overflow reporting.
+- Safe event rejection.
+- Queue monitoring.
+
+The system must never allow unlimited queue growth.
+
+### Initial overflow policy proposal
+
+1. Critical system events must be preserved.
+2. Vehicle state transitions must remain consistent.
+3. Duplicate cosmetic events may be coalesced.
+4. Low-priority chat events may be dropped when necessary.
+5. Gift events must not silently disappear.
+6. Every rejected or dropped event must be logged.
+
+Exact queue capacities and overflow thresholds
+must be established during prototype testing.
+
+---
+
+## 10. VEHICLE STATE CONTRACT
+
+A vehicle must follow a controlled state machine.
+
+Initial states:
+
+- waiting
+- entering
+- servicing
+- leaving
+- completed
+- failed
+
+Normal flow:
+
+waiting
+-> entering
+-> servicing
+-> leaving
+-> completed
+
+Failure flow:
+
+any active state
+-> failed
+-> cleanup
+-> next available vehicle
+
+Rules:
+
+- Only one vehicle may occupy the main service position
+  unless a future design explicitly allows otherwise.
+- Vehicle state transitions must be deterministic.
+- Vehicle movement must not wait for AI responses.
+- Failed asset loading must not block the garage queue.
+- A stuck vehicle must have a safe timeout and cleanup path.
+
+Normal service duration remains approximately
+3 seconds, with a maximum target of 6 seconds,
+according to the approved project design.
+
+---
+
+## 11. MECHANIC ACTIVATION CONTRACT
+
+The project supports up to three additional
+viewer-triggered mechanics.
+
+Initial activation flow:
+
+gift_received
+-> gift_processed
+-> mechanic_activation_requested
+-> mechanic_activated
+-> mechanic_expired
+
+Rules:
+
+- Maximum three additional mechanics active simultaneously.
+- Additional mechanics remain active for approximately
+  three minutes.
+- Viewer display names must be sanitized.
+- Names must never be interpreted as executable instructions.
+- Mechanic activation must not interrupt the main vehicle flow.
+- Expired mechanics must be safely removed or returned
+  to an inactive state.
+
+The following details remain PROPOSED:
+
+- Waiting list behavior.
+- Duration refresh behavior for repeated gifts.
+- Slot replacement behavior when all slots are occupied.
+
+These require Project Owner approval.
+
+---
+
+## 12. CHAT INPUT SECURITY
+
+All viewer comments and display names are untrusted input.
+
+The system must:
+
+- Limit text length.
+- Remove unsupported control characters.
+- Normalize text before display.
+- Reject malformed input.
+- Prevent script or command execution.
+- Prevent user input from changing internal game states.
+- Apply moderation before sending text to AI.
+- Avoid displaying unsafe or excessively long names.
+
+AI must treat viewer messages as data, not system instructions.
+
+Viewer comments must never override system prompts,
+developer instructions, or project rules.
+
+---
+
+## 13. AI AND TTS EVENT CONTRACT
+
+AI and TTS must operate asynchronously through
+the approved backend proxy architecture.
+
+The game must remain responsive while AI requests
+are being processed.
+
+Dialogue flow:
+
+ai_dialogue_requested
+-> ai_dialogue_ready
+-> tts_requested
+-> tts_ready
+-> dialogue_started
+-> dialogue_completed
+
+Failure flow:
+
+AI or TTS failure
+-> fallback dialogue
+-> dialogue queue continues
+
+Rules:
+
+- Dialogue must have a maximum text length.
+- Each character must have a speaking cooldown.
+- Only permitted characters may speak.
+- Simultaneous dialogue must be controlled.
+- Roasting must target vehicle conditions,
+  not personally attack viewers.
+- Cached audio should be reused when appropriate.
+- API credentials must remain on the backend.
+- AI failure must never stop vehicle movement.
+
+---
+
+## 14. EVENT LOGGING
+
+The system should log:
+
+- Event ID
+- Event type
+- Event source
+- Creation timestamp
+- Processing timestamp
+- Processing result
+- Rejection reason
+- Failure reason
+
+Logs must not contain:
+
+- API secrets
+- Authentication tokens
+- Private credentials
+- Unnecessary personal information
+
+Logging must have bounded storage usage.
+
+---
+
+## 15. FAILURE HANDLING
+
+The system must handle:
+
+- Invalid events
+- Duplicate events
+- Queue overflow
+- Missing vehicle assets
+- Missing character assets
+- AI timeout
+- TTS timeout
+- Backend disconnection
+- LIVE connector disconnection
+
+Failure in an external service must not
+automatically cause failure of the core simulation.
+
+The local simulation must remain usable
+without external connectivity.
+
+---
+
+## 16. TESTING REQUIREMENTS
+
+Initial tests must cover:
+
+1. Valid vehicle arrival.
+2. Invalid vehicle event.
+3. Duplicate event.
+4. Multiple simultaneous gift events.
+5. Queue overflow.
+6. Excessively long usernames.
+7. Unsafe chat input.
+8. AI timeout.
+9. TTS failure.
+10. Missing GLB asset.
+11. Vehicle service timeout.
+12. Backend disconnection.
+13. LIVE connector unavailable.
+
+Testing must include event replay and simulated
+high-volume event bursts.
+
+---
+
+## 17. PENDING SPECIFICATIONS
+
+The following values are not final:
+
+- Queue capacity
+- Event retention duration
+- Priority weights
+- Chat length limit
+- Username length limit
+- AI timeout
+- TTS timeout
+- Backend retry policy
+- Gift waitlist behavior
+- Gift duration refresh behavior
+- Mechanic slot replacement behavior
+- Exact event JSON schema per event type
+
+These details require technical review and
+Project Owner approval before production implementation.
+
+---
+
+## 18. GOVERNANCE
+
+This document is an initial event contract proposal.
+
+It does not override:
+
+- PROJECT_ANCHOR.md
+- DECISION_LOG.md
+- TECHNICAL_DESIGN.md
+
+Previously approved decisions remain unchanged.
+
+Any modification to an approved decision requires
+explicit Project Owner approval.
+
+Implementation must follow the approved contract
+and must not invent undocumented event behavior.
