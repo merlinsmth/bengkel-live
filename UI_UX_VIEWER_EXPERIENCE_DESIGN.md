@@ -21,8 +21,9 @@ This is a planning document. It does not approve final UI artwork, production as
 6. Gift reward, supporter acknowledgement, and temporary mechanic eligibility are distinct concepts and must not be visually conflated.
 7. Use progressive disclosure: show essential information first and secondary detail only when useful.
 8. Motion and notifications should be restrained, coordinated, and non-disruptive.
-9. All layouts must account for platform LIVE overlays, device aspect ratios, and safe areas; exact platform constraints require verification.
-10. UI must remain understandable when avatars, network data, AI dialogue, or optional visual effects are unavailable.
+9. Do not recreate platform-native LIVE indicators or information already supplied by TikTok (including the LIVE badge and viewer count). Reserve custom UI for BENGKEL LIVE-specific information.
+10. Account for platform overlays, device aspect ratios, and safe areas; verify the actual broadcast layout before final placement.
+11. UI must remain understandable when avatars, network data, AI dialogue, or optional visual effects are unavailable.
 
 ## 3. Viewer Experience Flow
 
@@ -52,15 +53,17 @@ The following are candidate information groups, not final positions or dimension
 - Character and vehicle nameplates.
 
 ### 4.2 LIVE Activity
-- Recent comments or selected chat highlights.
-- Gift acknowledgements.
-- Recent Supporters rotation.
-- Important event/status messages.
+- Gift acknowledgements and Recent Supporters, presented as compact BENGKEL LIVE-specific elements.
+- Selected comments or chat highlights only if they are not already clearly available through TikTok's native LIVE interface and add a distinct in-game purpose.
+- Important BENGKEL LIVE event/status messages when needed.
+- Do not add a custom LIVE badge, viewer-count display, or duplicate platform status indicators.
 
-### 4.3 Participation Guide
-- Short explanation of small-gift accumulation and milestone progress.
-- Clear distinction between small-gift progress and direct high-value vehicle rewards.
-- Current progress and next milestone only when the applicable rules have been finalized.
+### 4.3 Compact Gift / Reward Guide
+- Use one small, clearly titled guide panel to explain the basic gift-to-vehicle relationship.
+- Keep the guide concise: show only a few useful examples or the currently relevant next milestone, not the full gift catalogue.
+- Clearly distinguish small-gift accumulation from direct high-value vehicle rewards.
+- Show personal/current progress only when the applicable rules have been finalized.
+- The panel should be collapsible, context-sensitive, or periodically minimized after onboarding; it must not permanently compete with the vehicle for attention.
 - Temporary mechanic participation explanation only after eligibility and slot policies are approved.
 
 ### 4.4 Vehicle Information
@@ -78,15 +81,15 @@ Use this as the starting hierarchy for wireframe review, not a final fixed layou
 2. **Host and character context:** RONNN and any active temporary donor mechanics; empty mechanic positions remain visually intentional.
 3. **Participation clarity:** a compact guide or progress cue explaining how viewers can contribute, shown without implying unapproved gift thresholds.
 4. **LIVE recognition:** gift acknowledgement and Recent Supporters, visible but secondary to the current vehicle.
-5. **Secondary activity:** selected comments and non-critical status messages, which may be condensed or rotated when the screen is busy.
+5. **Secondary activity:** compact gift/reward guidance, supporter recognition, and any necessary selected activity; condense, rotate, or temporarily hide these when the screen is busy.
 
-If platform-native LIVE controls already display equivalent information, the custom overlay should avoid duplicating it unless duplication serves a clear viewer-experience purpose. Exact platform behavior and safe areas must be verified before final placement.
+Platform-native LIVE controls are outside the BENGKEL LIVE custom UI inventory. Do not duplicate TikTok's LIVE indicator, viewer count, or equivalent platform status information. Verify the actual platform overlay and safe areas before placing custom panels.
 
 ## 5. Mobile Readability and Layout Constraints
 
 - Design for portrait mobile viewing as the primary presentation assumption, subject to confirmation against the actual LIVE setup.
 - Keep important text short, high-contrast, and readable at reduced stream size.
-- Establish safe zones for platform-provided LIVE controls, comments, gift UI, and device/system overlays.
+- Establish safe zones around platform-provided controls and overlays. Do not recreate those controls inside the game UI.
 - Avoid placing owner nameplates, usernames, or role badges where they overlap character heads, vehicle silhouettes, or one another.
 - Use bounded text lengths and fallback presentation for long usernames; exact limits and truncation rules remain TBD.
 - Profile images need a neutral fallback when unavailable or invalid.
@@ -150,7 +153,7 @@ For wireframe purposes, show the user-visible state without inventing an operati
 
 1. **Experience map:** map viewer states and the information needed in each state.
 2. **UI inventory and priority matrix:** list each panel, label, badge, notification, and fallback state, including purpose, importance, and whether it may be hidden or condensed.
-3. **Low-fidelity wireframes:** rough portrait-screen layouts for (a) idle/first-join, (b) vehicle waiting and arrival, (c) normal service, (d) premium showcase, (e) gift acknowledgement and supporter rotation, and (f) busy/quiet or degraded states.
+3. **Low-fidelity wireframes:** rough portrait-screen layouts for (a) idle/first-join with a compact gift guide, (b) vehicle waiting and arrival, (c) normal service, (d) premium showcase, (e) gift acknowledgement and supporter rotation, and (f) busy/quiet or degraded states. Exclude TikTok-native LIVE indicators and viewer counts from every custom wireframe.
 4. **Visual direction sheet:** colors, typography, component styles, nameplates, icons, and motion principles.
 5. **Review against the 3D composition:** verify that UI does not collide with RONNN, mechanics, vehicles, or camera framing.
 6. **Prototype validation plan:** after implementation is explicitly authorized, test readability and performance on the primary Android validation device and other representative screen sizes.
@@ -162,7 +165,7 @@ The first three deliverables are suitable for documentation and concept planning
 - Is the final LIVE presentation portrait-only, or must landscape/alternate layouts also be supported?
 - Which platform-provided overlays occupy fixed or variable safe areas in the actual broadcast setup?
 - How many recent comments and supporters should be visible at once?
-- Should the participation guide remain persistent, collapse after onboarding, or rotate with other information?
+- Should the compact gift/reward guide collapse after onboarding, remain minimized, or reappear contextually when relevant?
 - How should waiting vehicles and queue position be represented once queue policy is approved?
 - Which vehicle details should appear on the owner plate versus a separate status label?
 - How much visual emphasis can premium showcases use without interrupting chat and supporter visibility?
