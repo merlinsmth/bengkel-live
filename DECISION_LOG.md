@@ -1,15 +1,20 @@
 # BENGKEL LIVE — DECISION LOG
 
-Dokumen ini mencatat keputusan penting dalam pengembangan BENGKEL LIVE.
+Dokumen ini merupakan catatan resmi seluruh keputusan penting dalam pengembangan BENGKEL LIVE.
+
+Dokumen ini menjadi salah satu sumber acuan utama bagi Project Owner, Chief Architect, Lead Developer, dan Independent Reviewer.
 
 ## 1. Status Keputusan
 
 - APPROVED: Sudah disetujui Project Owner.
-- PROPOSED: Masih berupa rekomendasi.
-- PENDING: Menunggu keputusan atau pemeriksaan.
+- PROPOSED: Masih berupa rekomendasi dan belum disetujui.
+- PENDING: Menunggu keputusan, pemeriksaan, atau verifikasi.
 - REJECTED: Tidak digunakan.
+- SUPERSEDED: Telah digantikan atau diperjelas oleh keputusan yang lebih baru.
 
-Tidak ada AI yang boleh mengubah keputusan APPROVED tanpa persetujuan Project Owner.
+Tidak ada AI atau anggota tim yang boleh mengubah, membatalkan, atau menafsirkan ulang keputusan APPROVED tanpa persetujuan Project Owner.
+
+Keputusan historis tetap dipertahankan sebagai catatan.
 
 ---
 
@@ -123,6 +128,9 @@ Tidak ada AI yang boleh mengubah keputusan APPROVED tanpa persetujuan Project Ow
 - Maksimal 3 mekanik tambahan secara bersamaan.
 - Status: APPROVED
 
+Catatan:
+Kebijakan ketika seluruh slot mekanik terisi dan aturan aktivasi berulang dari pengirim yang sama masih memerlukan keputusan terpisah sebelum implementasi penuh sistem gift.
+
 ---
 
 ## 7. Perilaku AI
@@ -150,23 +158,36 @@ Tidak ada AI yang boleh mengubah keputusan APPROVED tanpa persetujuan Project Ow
 ## 8. Teknologi
 
 ### BL-023 — Workflow Android
-- Target workflow pengembangan adalah Android-only.
+- Keputusan historis: Target workflow pengembangan adalah Android-only.
 - Status: APPROVED
+- Klarifikasi resmi berdasarkan BL-033:
+
+Android tetap menjadi perangkat dan workflow pengembangan utama.
+
+External tools dan CI services boleh digunakan secara terbatas apabila diperlukan, khususnya untuk produksi aset dan validasi.
+
+Pengecualian ini tidak mengubah prinsip Android-first.
+
+BL-023 tetap menjadi bagian dari riwayat keputusan dan harus dibaca bersama BL-033.
 
 ### BL-024 — Godot 4
 - Rekomendasi engine utama.
 - Status: PROPOSED
-- Catatan: Menunggu audit Gemini dan persetujuan Project Owner.
+- Catatan: Belum mendapat persetujuan final Project Owner.
 
 ### BL-025 — GDScript
 - Rekomendasi bahasa pemrograman.
 - Status: PROPOSED
-- Catatan: Menunggu audit Gemini dan persetujuan Project Owner.
+- Catatan: Belum mendapat persetujuan final Project Owner.
 
 ### BL-026 — Mobile Renderer
-- Rekomendasi renderer.
-- Status: PROPOSED
-- Catatan: Menunggu audit Gemini dan persetujuan Project Owner.
+- Rekomendasi renderer historis.
+- Status: SUPERSEDED
+- Catatan:
+
+Rekomendasi Mobile Renderer sebagai pilihan awal telah digantikan oleh arah pengujian BL-034.
+
+Mobile Renderer tetap menjadi kandidat pembanding, bukan renderer final.
 
 ### BL-027 — Format GLB
 - Rekomendasi format aset 3D.
@@ -202,133 +223,155 @@ Tidak ada AI yang boleh mengubah keputusan APPROVED tanpa persetujuan Project Ow
 
 ## 10. Keputusan yang Masih Menunggu
 
-1. Persetujuan final engine dan bahasa pemrograman.
-2. Audit workflow Android-only.
-3. Arsitektur integrasi TikTok LIVE.
-4. Arsitektur backend dan komunikasi AI.
-5. Sistem TTS Bahasa Indonesia.
-6. Pipeline produksi dan optimasi aset 3D.
-7. Strategi pengujian performa.
+Daftar ini hanya memuat hal yang benar-benar belum diputuskan atau masih membutuhkan verifikasi.
+
+1. Persetujuan final Godot 4 sebagai game engine.
+2. Persetujuan final GDScript sebagai bahasa pemrograman.
+3. Penetapan pipeline produksi dan optimasi aset 3D.
+4. Verifikasi metode, ketersediaan, kelayakan, dan risiko integrasi TikTok LIVE.
+5. Pemilihan penyedia AI.
+6. Pemilihan penyedia TTS Bahasa Indonesia.
+7. Pemilihan backend hosting dan detail deployment.
+8. Penetapan target FPS dan batas penggunaan memori berdasarkan pengujian perangkat nyata.
+9. Penetapan anggaran latensi dan biaya AI/TTS.
+10. Kebijakan final ketika tiga slot mekanik viewer sudah terisi.
+11. Kebijakan kapasitas antrean, deduplikasi event, dan penanganan overflow.
+12. Detail teknis implementasi dan pengujian produksi.
+
+### Klarifikasi Status yang Sudah Diselesaikan
+
+- Audit arah workflow Android-only: ARAH DISETUJUI berdasarkan BL-033.
+- Arah pengujian renderer: DISETUJUI berdasarkan BL-034.
+- Strategi local event simulation sebelum LIVE: DISETUJUI berdasarkan BL-035.
+- Arah arsitektur backend AI/TTS: DISETUJUI berdasarkan BL-036.
+
+Catatan:
+Persetujuan arah arsitektur tidak berarti seluruh provider, parameter numerik, layanan eksternal, atau detail implementasi telah disetujui.
 
 ---
 
-## 11. Riwayat Perubahan
+## 11. Keputusan Tambahan yang Telah Disetujui
+
+### BL-033 — Android-First Workflow with External Tooling Exception
+
+- Status: APPROVED
+
+Decision:
+
+Android remains the primary development device and workflow.
+
+External tools or CI services may be used when necessary, specifically for asset production and validation.
+
+Scope:
+
+This exception does not change the Android-first development requirement.
+
+- Approved by: Project Owner
+- Date: 2026-12-25
+
+### BL-034 — Renderer Testing Baseline
+
+- Status: APPROVED
+
+Decision:
+
+Godot Compatibility Renderer is the baseline for initial Android testing.
+
+Godot Mobile Renderer remains a comparison candidate.
+
+Scope:
+
+This decision does not establish the final renderer.
+
+Final selection requires real-device testing.
+
+- Approved by: Project Owner
+- Date: 2026-12-25
+
+### BL-035 — LIVE Integration Development Strategy
+
+- Status: APPROVED
+
+Decision:
+
+A local event simulation system must be implemented and tested before any TikTok LIVE connector integration.
+
+A LIVE connector may only be integrated after its method, availability, feasibility, and operational risks have been verified.
+
+Scope:
+
+The simulation system must work independently of TikTok LIVE.
+
+- Approved by: Project Owner
+- Date: 2026-12-25
+
+### BL-036 — AI and TTS Architecture
+
+- Status: APPROVED
+
+Decision:
+
+AI and TTS processing must use a backend proxy.
+
+The architecture must include:
+
+- Dialogue queue.
+- TTS audio cache.
+- Fallback dialogue.
+- Separation between game simulation and AI processing.
+
+Security:
+
+API credentials must not be embedded in the Android application or committed to the repository.
+
+- Approved by: Project Owner
+- Date: 2026-12-25
+
+---
+
+## 12. Riwayat Perubahan
 
 | Tanggal | Perubahan |
 |---|---|
 | 2026-12-25 | Pembuatan awal DECISION_LOG.md |
+| 2026-12-25 | BL-033: Android-first workflow dengan pengecualian external tooling |
+| 2026-12-25 | BL-034: Compatibility Renderer sebagai baseline pengujian |
+| 2026-12-25 | BL-035: Local event simulation sebelum integrasi LIVE |
+| 2026-12-25 | BL-036: Arah arsitektur backend AI/TTS |
+| 2026-12-25 | Rekonsiliasi status keputusan dan klarifikasi BL-023 serta BL-026 |
 
 ---
 
-## 12. Aturan Pencatatan
+## 13. Aturan Pencatatan
 
 1. Setiap keputusan baru harus memiliki ID unik.
 2. Setiap keputusan harus memiliki status.
 3. Perubahan keputusan harus mencatat tanggal dan alasan.
 4. Keputusan yang memengaruhi desain utama memerlukan persetujuan Project Owner.
 5. AI tidak boleh mengubah keputusan secara sepihak.
+6. Keputusan historis harus tetap dapat ditelusuri.
+7. Keputusan SUPERSEDED tidak boleh dianggap sebagai keputusan aktif apabila telah digantikan oleh keputusan yang lebih baru.
+8. Rekomendasi AI atau reviewer tidak otomatis menjadi keputusan APPROVED.
+
+### Catatan Pencatatan GitHub
+
+GitHub telah tercantum sebagai APPROVED dalam tabel teknologi pada TECHNICAL_DESIGN.md.
+
+Namun, belum ada ID keputusan BL khusus yang tercatat untuk status tersebut dalam Decision Log ini.
+
+Tidak ada keputusan baru yang dibuat melalui catatan ini. Status dan pencatatan formalnya menunggu konfirmasi Project Owner.
 
 ---
 
-## BL-033 — Android-First Workflow with External Tooling Exception
+## 14. Aturan Kewenangan
 
-- Status: APPROVED
-- Decision:
-  Android remains the primary development device and workflow.
-  External tools or CI services may be used when necessary,
-  specifically for asset production and validation.
-- Scope:
-  This exception does not change the Android-first development
-  requirement.
-- Approved by: Project Owner
+1. Project Owner memegang keputusan akhir proyek.
+2. Chief Architect bertanggung jawab atas rancangan arsitektur, spesifikasi, dan pemeriksaan konsistensi.
+3. Lead Developer mengimplementasikan pekerjaan berdasarkan spesifikasi yang telah disetujui.
+4. Independent Reviewer melakukan audit dan memberikan rekomendasi tanpa mengubah dokumen kanonis secara sepihak.
+5. Tidak ada perubahan keputusan APPROVED tanpa persetujuan Project Owner.
+6. Status PROPOSED dan PENDING tidak boleh diperlakukan sebagai izin implementasi final.
 
-## BL-034 — Renderer Testing Baseline
-
-- Status: APPROVED
-- Decision:
-  Godot Compatibility Renderer is the baseline for initial
-  Android testing.
-  Godot Mobile Renderer remains a comparison candidate.
-- Scope:
-  This decision does not establish the final renderer.
-  Final selection requires real-device testing.
-- Approved by: Project Owner
-
-## BL-035 — LIVE Integration Development Strategy
-
-- Status: APPROVED
-- Decision:
-  A local event simulation system must be implemented and
-  tested before any TikTok LIVE connector integration.
-  A LIVE connector may only be integrated after its method,
-  availability, feasibility, and operational risks have
-  been verified.
-- Scope:
-  The simulation system must work independently of TikTok LIVE.
-- Approved by: Project Owner
-
-## BL-036 — AI and TTS Architecture
-
-- Status: APPROVED
-- Decision:
-  AI and TTS processing must use a backend proxy.
-  The architecture must include:
-  - Dialogue queue
-  - TTS audio cache
-  - Fallback dialogue
-  - Separation between game simulation and AI processing
-- Security:
-  API credentials must not be embedded in the Android
-  application or committed to the repository.
-- Approved by: Project Owner
 ---
 
-## DOCUMENT STATUS RECONCILIATION
-
-**Purpose:** Reconcile earlier pending statements with decisions approved
-by the Project Owner in BL-033 through BL-036.
-
-### Superseding Clarifications
-
-1. BL-023 remains part of the decision history.
-   Its Android-only wording is clarified by BL-033:
-   Android remains the primary development workflow, while limited
-   external tools and CI are permitted when necessary.
-
-2. Earlier pending status concerning the Android workflow audit
-   is superseded by BL-033.
-
-3. Earlier pending status concerning the backend AI architecture
-   is superseded at the architectural direction level by BL-036.
-   Specific providers, services, costs, and performance budgets
-   remain undecided.
-
-4. Renderer selection is not final.
-   BL-034 establishes Compatibility Renderer as the baseline
-   for initial Android testing. Mobile Renderer remains a comparison
-   candidate pending real-device testing.
-
-5. TikTok LIVE integration remains unapproved for implementation.
-   BL-035 requires local event simulation and feasibility verification
-   before connector integration.
-
-### Approved Decisions Reference
-
-- BL-033: Android-first workflow with limited external tooling exception.
-- BL-034: Compatibility Renderer baseline; Mobile Renderer comparison.
-- BL-035: Local event simulation before TikTok LIVE integration.
-- BL-036: Backend proxy, dialogue queue, TTS cache, fallback dialogue,
-  and separation of simulation from AI processing.
-
-### Change History
-
-| Decision ID | Status | Description |
-|---|---|---|
-| BL-033 | APPROVED | Android-first workflow clarification |
-| BL-034 | APPROVED | Renderer testing strategy |
-| BL-035 | APPROVED | Local simulation before LIVE integration |
-| BL-036 | APPROVED | Backend AI/TTS architecture direction |
-
-**Governance Rule:** This reconciliation does not delete, rewrite,
-or revoke earlier approved decisions. Any new decision requires
-Project Owner approval.
+**END OF DECISION LOG**
