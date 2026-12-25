@@ -192,6 +192,26 @@ Open design and operational questions:
 - If the same sender earns multiple vehicle rewards while one is already present or queued, handling remains **TBD** and must not be inferred from this proposal.
 - This is planning-only and does not establish production coin policy, runtime limits, or authorization for implementation/integration.
 
+
+### 7.5 Tier-Scaled Vehicle Attention and Showcase — Owner Direction
+
+Project Owner confirms that higher-tier vehicles should receive visibly greater attention from RONNN and the mechanics so that viewers who spend more feel meaningfully appreciated.
+
+Proposed presentation:
+- Every vehicle, regardless of tier, receives a clear welcome, owner recognition, and a basic inspection/reaction. Lower-tier contributors must not be ignored or made to feel unwelcome.
+- Higher gift tiers may receive progressively richer presentation: more distinctive entrance/reveal, additional host commentary, more detailed mechanic inspection, stronger expressions of surprise or admiration, special gestures, and a more memorable showcase.
+- Premium and top-tier vehicles (for example, a supercar or hypercar) should feel like a special event in the garage. RONNN and available mechanics may pause their ordinary banter to acknowledge the vehicle, admire distinctive details, and deliver tier-appropriate reactions.
+- The vehicle's tier, owner nameplate/profile image, visit duration, and attention/showcase treatment should feel like one coherent reward.
+- The additional attention should be entertaining and proportionate, not a guarantee of an exact number of spoken lines or uninterrupted exclusive screen time.
+
+Fairness and scheduling safeguards:
+- Tier-scaled attention must not erase basic recognition for small-gift vehicles or prevent other viewers from receiving turns.
+- Longer premium showcases must be bounded by the vehicle's approved visit duration and must not indefinitely block the vehicle queue.
+- Dialogue and animation scheduling must prevent characters from speaking or reacting all at once; critical vehicle actions and safe lifecycle transitions take precedence.
+- Avoid insulting, shaming, or dismissing lower-tier contributors. The humor and excitement should celebrate the vehicle and the contribution without demeaning other viewers.
+- Exact reaction sets, dialogue counts, showcase choreography, attention duration, and scheduling/queue priority remain **TBD** pending design review.
+- This is a working design direction only; it does not approve production gift thresholds, runtime policies, or implementation.
+
 ## 8. Animation and Expression Library — To Be Defined
 
 For each character, plan reusable categories:
