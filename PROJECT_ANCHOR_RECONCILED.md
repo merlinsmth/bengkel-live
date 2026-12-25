@@ -1,0 +1,164 @@
+
+# BENGKEL LIVE — PROJECT ANCHOR
+
+## 1. Identitas Proyek
+
+- Nama proyek: BENGKEL LIVE
+- Slogan: MASUK RUSAK, KELUAR NGAKAK!
+- Jenis proyek: Interactive 3D LIVE Entertainment
+- Platform utama produk: TikTok LIVE
+- Perangkat dan workflow pengembangan utama: Android-first
+- External tools dan CI: Boleh digunakan secara terbatas untuk produksi aset dan validasi bila diperlukan, tanpa mengubah prinsip Android-first.
+- Project Owner: User
+
+## 2. Visi Proyek
+
+Membangun bengkel virtual 3D interaktif yang menghadirkan hiburan melalui karakter mekanik AI, kendaraan virtual, animasi servis, dan interaksi penonton secara real-time.
+
+## 3. Keputusan Visual yang Disetujui
+
+- Bengkel pinggir jalan dengan suasana cerah dan colorful.
+- Gaya karakter semi-chibi 3D.
+- RONNN berada di foreground kiri pada meja host.
+- Mobil berada di tengah area servis.
+- Tiga mekanik bekerja di sekitar mobil.
+- Panel LIVE menampilkan komentar, gift, supporter, dan event.
+- Kamera tampilan samping agar kendaraan terlihat jelas.
+- Mobil masuk dari sisi kanan layar.
+
+## 4. Karakter Utama
+
+### RONNN
+
+- Host utama BENGKEL LIVE.
+- Menggunakan wearpack abu-abu.
+- Rambut terlihat tanpa topi.
+- Membawa kunci pas.
+- Berinteraksi dengan penonton melalui meja host.
+
+### Tiga Mekanik
+
+- Desain semi-chibi 3D.
+- Wearpack abu-abu.
+- Menggunakan topi mekanik.
+- Memiliki tiga posisi kerja berbeda di sekitar mobil.
+- Memiliki karakter dan gaya dialog berbeda.
+
+## 5. Aturan Kendaraan
+
+- Mendukung sedan, SUV, sport car, pickup, mobil tua, mobil modifikasi, mobil mewah, dan mobil absurd.
+- Tidak menggunakan monster truck.
+- Tidak menggunakan roda berukuran ekstrem.
+- Skala kendaraan harus konsisten.
+- Siluet pengemudi tetap terlihat di kabin.
+- Kendaraan ditampilkan dari samping saat berada di area servis.
+
+## 6. Aturan Servis
+
+- Durasi normal kendaraan di bengkel: sekitar 3 detik.
+- Durasi maksimal: sekitar 6 detik.
+- Animasi servis harus cepat, sederhana, dan menghibur.
+- Tidak menggunakan dongkrak hidrolik.
+- Tidak menggunakan peralatan bengkel rumit.
+
+## 7. Sistem Interaksi
+
+- Penonton dapat memicu kendaraan virtual melalui interaksi LIVE.
+- Gift tertentu memicu event khusus.
+- Gift tertentu dapat menjadikan pengirim karakter mekanik.
+- Nama karakter mekanik menggunakan username pengirim.
+- Karakter mekanik tambahan aktif sekitar 3 menit.
+- Maksimal 3 mekanik tambahan aktif secara bersamaan.
+
+## 8. Aturan AI
+
+- Bahasa utama: Indonesia.
+- Dialog harus memiliki antrean dan cooldown.
+- Karakter tidak boleh berbicara bersamaan tanpa kendali.
+- Roasting berfokus pada kendaraan, bukan menghina penonton.
+- Komentar dan username harus melalui penyaringan.
+- AI harus menjaga suasana tetap lucu dan ramah.
+
+## 9. Batasan Teknologi
+
+Status teknologi dan arah teknis mengikuti DECISION_LOG.md. Keputusan APPROVED menjadi acuan utama; rekomendasi atau rancangan berstatus PROPOSED/PENDING tidak boleh dianggap final.
+
+| Komponen | Arah Saat Ini | Status |
+|---|---|---|
+| Perangkat dan workflow pengembangan utama | Android-first | APPROVED |
+| External tools / CI | Penggunaan terbatas untuk produksi aset dan validasi bila diperlukan | APPROVED |
+| Game Engine | Godot 4 | PROPOSED |
+| Bahasa pemrograman | GDScript | PROPOSED |
+| Renderer baseline pengujian Android | Godot Compatibility Renderer | APPROVED |
+| Renderer pembanding | Godot Mobile Renderer | APPROVED |
+| Renderer final | Menunggu hasil pengujian perangkat nyata | PENDING |
+| Format aset 3D | GLB | PROPOSED |
+
+Ketentuan:
+
+- Android tetap menjadi perangkat dan workflow pengembangan utama.
+- Penggunaan external tools atau CI secara terbatas tidak membatalkan prinsip Android-first.
+- Compatibility Renderer adalah baseline pengujian awal, bukan keputusan renderer final.
+- Mobile Renderer tetap menjadi pembanding.
+- Godot 4, GDScript, dan GLB tetap PROPOSED.
+- Keputusan final renderer menunggu hasil pengujian pada perangkat Android nyata.
+- Integrasi TikTok LIVE, backend, AI, dan TTS memerlukan verifikasi serta persetujuan terpisah.
+- Detail teknis dan status lengkap mengikuti TECHNICAL_DESIGN.md, EVENT_CONTRACT.md, dan DECISION_LOG.md.
+
+## 10. Struktur Tim dan Wewenang
+
+### Project Owner
+
+- Pemegang keputusan akhir.
+- Menyetujui perubahan desain dan teknologi.
+- Memberikan persetujuan implementasi.
+
+### ChatGPT — Chief Architect
+
+- Menyusun arsitektur.
+- Menjaga konsistensi dokumentasi.
+- Membuat spesifikasi fitur.
+- Memeriksa implementasi.
+
+### Claude — Lead Developer
+
+- Mengimplementasikan kode.
+- Memperbaiki bug.
+- Mengelola perubahan file sesuai instruksi.
+
+### Gemini — Independent Reviewer
+
+- Melakukan audit teknis.
+- Menemukan risiko dan kelemahan.
+- Memberikan rekomendasi tanpa mengubah keputusan secara sepihak.
+
+## 11. Aturan Perubahan Proyek
+
+1. Keputusan yang sudah disetujui tidak boleh diubah tanpa persetujuan Project Owner.
+2. Setiap perubahan harus dicatat.
+3. Tidak boleh ada perubahan diam-diam pada dokumen utama.
+4. Implementasi harus mengikuti spesifikasi yang disetujui.
+5. Jika terdapat konflik antar-AI, hentikan perubahan dan minta keputusan Project Owner.
+6. GitHub merupakan sumber utama proyek.
+
+## 12. Status Dokumen
+
+Status berikut mencerminkan rekonsiliasi dokumentasi terakhir:
+
+- README.md: Created.
+- PROJECT_ANCHOR.md: Reconciled project summary.
+- DECISION_LOG.md: Reconciled decision record, termasuk BL-033 sampai BL-036.
+- TECHNICAL_DESIGN.md: Reconciled technical architecture; implementation details remain subject to their stated status.
+- EVENT_CONTRACT.md: Reconciled canonical event contract, version 0.2.
+
+Catatan rekonsiliasi:
+
+- Frasa Android-only pada versi historis berarti Android sebagai workflow utama; ketentuan aktifnya adalah Android-first dengan penggunaan external tools/CI secara terbatas sesuai BL-033.
+- Rekomendasi Mobile Renderer pada versi historis tidak menetapkan renderer final. Compatibility Renderer menjadi baseline pengujian dan Mobile Renderer menjadi pembanding sesuai BL-034.
+- Status TECHNICAL_DESIGN.md: Pending pada versi historis sudah tidak berlaku. Dokumen teknis telah direkonsiliasi; rincian implementasi yang belum disetujui tetap PROPOSED atau PENDING.
+- Sistem simulasi event lokal harus dibangun dan diuji sebelum konektor TikTok LIVE sesuai BL-035.
+- Pemrosesan AI/TTS menggunakan backend proxy, dialogue queue, cache audio, fallback, dan pemisahan dari simulasi game sesuai BL-036.
+
+**PROJECT_ANCHOR.md merangkum identitas, visi, dan batasan proyek. DECISION_LOG.md merupakan acuan otoritatif untuk status keputusan. Jika terdapat perbedaan, keputusan APPROVED di DECISION_LOG.md yang berlaku.**
+
+**Dokumen ini menjadi ringkasan acuan proyek BENGKEL LIVE dan harus dibaca bersama dokumen teknis lainnya.**
