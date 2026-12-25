@@ -484,7 +484,7 @@ Sistem harus tetap memiliki mode simulasi apabila integrasi eksternal belum ters
 | AI tidak merespons | Gunakan dialog fallback |
 | TTS gagal | Tampilkan teks dialog atau lewati audio |
 | Event duplikat | Abaikan event duplikat |
-| Antrean penuh | Terapkan kebijakan overflow yang disetujui |
+| Antrean penuh | Tidak menetapkan perilaku antrean penuh pada runtime Core Prototype. Kapasitas sementara hanya boleh digunakan dalam fixture pengujian terkontrol yang ditandai TEST-ONLY sesuai BL-043. Kapasitas runtime dan produksi serta kebijakan overflow tetap PENDING. |
 | Username tidak valid | Kebijakan produksi mengikuti keputusan dan validasi terpisah; bukan deliverable Core Prototype |
 | Kendaraan gagal dimuat | Gunakan kendaraan default jika tersedia |
 | AI/TTS terlambat | Buang respons yang sudah tidak relevan |
