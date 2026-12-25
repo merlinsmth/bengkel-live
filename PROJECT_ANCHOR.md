@@ -37,13 +37,15 @@ Membangun bengkel virtual 3D interaktif yang menghadirkan hiburan melalui karakt
 - Membawa kunci pas.
 - Berinteraksi dengan penonton melalui meja host.
 
-### Tiga Mekanik
+### Posisi Mekanik Sementara
 
-- Desain semi-chibi 3D.
-- Wearpack abu-abu.
-- Menggunakan topi mekanik.
-- Memiliki tiga posisi kerja berbeda di sekitar mobil.
-- Memiliki karakter dan gaya dialog berbeda.
+- Terdapat hingga tiga posisi mekanik yang dapat diisi karakter donatur yang memenuhi syarat.
+- Karakter mekanik bersifat sementara, bukan kru NPC permanen.
+- Desain semi-chibi 3D, wearpack abu-abu, dan topi mekanik.
+- Setiap karakter menggunakan username donatur sebagai nama.
+- Karakter aktif sekitar tiga menit menurut konsep saat ini; setelah waktunya habis, karakter pergi dan posisi dapat diisi donatur eligible berikutnya.
+- Jika tidak ada donatur yang memenuhi syarat, posisi mekanik dibiarkan kosong; tidak ada mekanik latar permanen di belakang RONNN.
+- Detail eligibility, antrean pengganti, urutan pengisian, timer, dan kebijakan ketika semua posisi terisi masih perlu dirinci dan disetujui.
 
 ## 5. Aturan Kendaraan
 
@@ -66,10 +68,12 @@ Membangun bengkel virtual 3D interaktif yang menghadirkan hiburan melalui karakt
 
 - Penonton dapat memicu kendaraan virtual melalui interaksi LIVE.
 - Gift tertentu memicu event khusus.
-- Gift tertentu dapat menjadikan pengirim karakter mekanik.
-- Nama karakter mekanik menggunakan username pengirim.
-- Karakter mekanik tambahan aktif sekitar 3 menit.
-- Maksimal 3 mekanik tambahan aktif secara bersamaan.
+- Donatur yang memenuhi syarat dapat menjadi karakter mekanik sementara.
+- Nama karakter mekanik menggunakan username donatur.
+- Masa aktif konsep saat ini sekitar 3 menit; setelah berakhir karakter pergi dan posisi dapat diisi donatur eligible berikutnya.
+- Maksimal tiga posisi mekanik sementara dapat terisi bersamaan.
+- Jika tidak ada donatur eligible, tidak ada karakter mekanik yang mengisi posisi tersebut; tidak disediakan kru mekanik NPC permanen sebagai pengganti.
+- Kriteria eligibility, antrean/urutan pengganti, dan kebijakan slot penuh masih PENDING.
 
 ## 8. Aturan AI
 
