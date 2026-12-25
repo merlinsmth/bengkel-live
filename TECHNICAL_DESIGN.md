@@ -139,8 +139,7 @@ Komponen:
 - Event Validator.
 - Event Deduplication.
 - Event Queue.
-- Event Priority Manager.
-- Username Sanitizer.
+- Deterministic FIFO Event Queue.
 - Gift Event Handler.
 - Comment Event Handler.
 
@@ -309,10 +308,12 @@ active_state -> failed -> cleanup
 
 Ketentuan:
 
-- Cleanup harus melepaskan resource kendaraan.
-- Cleanup harus membatalkan service session yang aktif.
+- Cleanup harus melepaskan resource kendaraan secara aman dan idempotent.
+- Cleanup harus menginvalidasi/membatalkan service session aktif sebelum respons asynchronous dapat diterima.
+- Pemanggilan cleanup berulang tidak boleh menggandakan pelepasan resource atau mengubah hasil terminal.
 - Kendaraan completed atau failed tidak boleh kembali ke state aktif.
-- Kegagalan tidak boleh membuat antrean kendaraan macet.
+- Failure cleanup dan session invalidation berjalan melalui jalur lifecycle langsung, tidak menunggu FIFO.
+- Kendaraan berikutnya dapat diproses setelah lifecycle kendaraan sebelumnya dibersihkan.
 - Respons AI/TTS yang terlambat harus dibuang setelah session tidak aktif.
 
 Detail event dan korelasi mengikuti EVENT_CONTRACT.md.
@@ -357,27 +358,21 @@ Ketentuan:
 - Event tidak boleh menyebabkan sistem macet.
 - Event duplikat harus ditangani.
 - Event tidak valid harus ditolak dengan aman.
-- Antrean harus memiliki batas kapasitas.
-- Event gagal harus memiliki mekanisme penanganan.
-- Event memiliki prioritas yang jelas.
-- Event non-kritis tidak boleh menghambat simulasi kendaraan.
+- Event queue Core Prototype memakai FIFO deterministik untuk event normal.
+- Kapasitas antrean dan kebijakan overflow produksi tetap PENDING.
+- Nilai kapasitas TEST-ONLY hanya boleh berada pada fixture pengujian terkontrol.
+- Failure cleanup dan session invalidation tidak boleh menunggu antrean event normal.
 
-### 6.1 Prioritas Event
+### 6.1 FIFO Event Queue dan Jalur Lifecycle
 
-Arah prioritas yang digunakan dalam kontrak event:
+- Event normal Core Prototype diproses berurutan dengan FIFO deterministik.
+- Failure cleanup, session invalidation, dan pelepasan resource tidak boleh menunggu atau masuk ke antrean FIFO normal.
+- Jalur lifecycle langsung harus membatalkan sesi aktif dan memungkinkan kendaraan berikutnya diproses tanpa tertahan event normal.
+- Cleanup harus idempotent: pemanggilan berulang tidak boleh menggandakan pelepasan resource, menghidupkan kembali kendaraan, atau menghasilkan transisi state yang bertentangan.
+- State terminal `completed` atau `failed` tidak boleh kembali ke state aktif.
+- Ketentuan ini adalah pengamanan lifecycle, bukan kebijakan penjadwalan berdasarkan prioritas.
 
-Pemetaan P0–P5 berikut hanya contoh PROPOSED dari EVENT_CONTRACT.md, bukan kebijakan prioritas yang disetujui atau izin untuk membangun scheduler:
-
-- P0: Critical shutdown dan fatal system interruption.
-- P1: Vehicle departure dan cleanup.
-- P2: Vehicle lifecycle dan service events.
-- P3: Gift dan mechanic activation requests.
-- P4: AI dialogue dan TTS responses.
-- P5: Ordinary chat dan non-critical reactions.
-
-Tidak ada P0/P1 scheduler atau priority behavior yang boleh dianggap disetujui. Penanganan keselamatan dasar yang diperlukan untuk menjaga cleanup kendaraan tetap aman tidak boleh diperluas menjadi implementasi priority policy yang belum disetujui.
-
-Prioritas dan kebijakan antrean harus mengikuti status PROPOSED/PENDING di EVENT_CONTRACT.md.
+Kapasitas dan overflow produksi tetap PENDING. Kapasitas TEST-ONLY hanya diperbolehkan di fixture pengujian terkontrol.
 
 ### 6.2 Duplicate Protection
 
@@ -440,7 +435,7 @@ Provider AI belum dipilih.
 Sistem harus memperhatikan:
 
 - Validasi seluruh event eksternal.
-- Sanitasi username dan komentar.
+- Input username dan komentar merupakan perhatian keamanan integrasi eksternal/produksi; implementasi sanitizer tidak termasuk scope Core Prototype.
 - Pembatasan panjang teks.
 - Pencegahan event duplikat.
 - Rate limiting.
@@ -455,7 +450,7 @@ API key, token, password, dan credential tidak boleh dimasukkan ke source code, 
 
 ### 8.1 Input Safety
 
-Username dan komentar merupakan input tidak tepercaya.
+Username dan komentar merupakan input tidak tepercaya pada integrasi eksternal/produksi. Sanitizer atau pipeline moderasi tidak ditambahkan ke scope Core Prototype.
 
 Raw input harus dipisahkan dari safe display value.
 
@@ -486,7 +481,7 @@ Sistem harus tetap memiliki mode simulasi apabila integrasi eksternal belum ters
 | TTS gagal | Tampilkan teks dialog atau lewati audio |
 | Event duplikat | Abaikan event duplikat |
 | Antrean penuh | Terapkan kebijakan overflow yang disetujui |
-| Username tidak valid | Gunakan nama pengganti yang aman |
+| Username tidak valid | Kebijakan produksi mengikuti keputusan dan validasi terpisah; bukan deliverable Core Prototype |
 | Kendaraan gagal dimuat | Gunakan kendaraan default jika tersedia |
 | AI/TTS terlambat | Buang respons yang sudah tidak relevan |
 | Kendaraan gagal saat aktif | Masuk failed lalu cleanup |
@@ -623,7 +618,9 @@ Scope:
 9. Basic event validation yang diperlukan untuk simulator.
 10. Stub/guard untuk korelasi dan stale response AI/TTS.
 
-Target visual servis sekitar 3 detik dengan maksimal target 6 detik.
+Target visual servis sekitar 3 detik dengan maksimal target 6 detik, sesuai BL-014.
+
+Scene awal boleh memakai geometri 3D primitif sementara sesuai BL-044. vivo Y19s menjadi perangkat validasi fisik utama sesuai BL-045.
 
 Prototype ini tidak memerlukan koneksi TikTok LIVE atau layanan AI/TTS produksi.
 
@@ -753,13 +750,13 @@ Tidak satu pun parameter di atas boleh dianggap final tanpa persetujuan Project 
 
 Scope berikut telah disetujui secara terbatas oleh BL-040 dan dijabarkan dalam AUTHORIZATION_CORE_PROTOTYPE.md. Persetujuan ini belum memberi izin untuk memulai coding. Phase 1 Core Prototype implementation tetap HOLD sampai ada instruksi eksplisit terpisah dari Project Owner.
 
-Jika instruksi mulai diberikan, Claude sebagai Lead Developer dapat mengerjakan scope berikut:
+Jika instruksi mulai diberikan, Codex sebagai Lead Coding Agent dapat mengerjakan scope berikut:
 
 - Android test scene.
 - Compatibility Renderer baseline test.
 - Mobile Renderer comparison test.
 - Local Event Simulator.
-- Basic Event Queue.
+- Deterministic FIFO Event Queue untuk event normal; jalur lifecycle langsung untuk cleanup/session invalidation.
 - Vehicle State Machine.
 - Vehicle lifecycle.
 - Cleanup.
@@ -786,15 +783,16 @@ Setiap perluasan scope membutuhkan persetujuan Project Owner.
 Scope dan technology approvals BL-037 sampai BL-040 hanya berlaku dalam batas AUTHORIZATION_CORE_PROTOTYPE.md. Persetujuan tersebut tidak memulai Phase 1 — Core Prototype implementation. Implementasi tetap HOLD sampai instruksi eksplisit terpisah dari Project Owner.
 
 1. Project Owner memegang keputusan akhir.
-2. ChatGPT bertindak sebagai Chief Architect.
-3. Claude bertindak sebagai Lead Developer.
-4. Gemini bertindak sebagai Independent Technical Reviewer.
+2. ChatGPT bertindak sebagai Project Lead.
+3. Codex bertindak sebagai Lead Coding Agent.
+4. Gemini bertindak sebagai Technical Reviewer.
 5. Semua implementasi harus mengikuti dokumen yang telah disetujui.
 6. Tidak boleh mengubah keputusan APPROVED secara sepihak.
 7. Rekomendasi reviewer tidak otomatis menjadi keputusan.
 8. Perubahan arsitektur harus terdokumentasi.
 9. Jika terdapat konflik dokumen, implementasi harus dihentikan pada bagian yang terdampak sampai konflik diselesaikan.
 10. EVENT_CONTRACT.md menjadi acuan untuk struktur dan perilaku event.
+11. BL-041 sampai BL-045 mengatur struktur tim, FIFO/lifecycle, fixture TEST-ONLY, geometri sementara, dan perangkat validasi.
 
 ### Approved Architecture References
 
