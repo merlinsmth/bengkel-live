@@ -594,9 +594,9 @@ Ketentuan:
 
 Pengembangan dilakukan bertahap.
 
-### Phase 1 — Documentation and Foundation
+### Pre-Implementation — Project Foundation
 
-Status: Documentation reconciliation completed. The remaining Phase 1 implementation/start gate requires a separate explicit instruction from the Project Owner.
+Status: Documentation reconciliation completed. This is a preparation stage, not an implementation phase. No coding authorization is implied.
 
 - Menyelesaikan dokumentasi.
 - Menyelaraskan Decision Log.
@@ -604,9 +604,9 @@ Status: Documentation reconciliation completed. The remaining Phase 1 implementa
 - Menyelaraskan Event Contract.
 - Memastikan scope prototype jelas.
 
-### Phase 2 — Core Prototype & Local Simulator
+### Phase 1 — Core Prototype & Local Simulator
 
-Status: SCOPE APPROVED (BL-040); IMPLEMENTATION ON HOLD. No coding may begin until the Project Owner explicitly instructs the team to start Phase 1 implementation.
+Status: SCOPE APPROVED (BL-040); IMPLEMENTATION ON HOLD. No coding may begin until the Project Owner explicitly instructs the team to start Phase 1.
 
 The approved scope is recorded in AUTHORIZATION_CORE_PROTOTYPE.md. Scope approval alone is not implementation authorization.
 
@@ -627,7 +627,7 @@ Target visual servis sekitar 3 detik dengan maksimal target 6 detik.
 
 Prototype ini tidak memerlukan koneksi TikTok LIVE atau layanan AI/TTS produksi.
 
-### Phase 3 — Visual and Character Development
+### Phase 2 — Visual and Character Development
 
 Setelah scope dan kebutuhan disetujui:
 
@@ -638,7 +638,7 @@ Setelah scope dan kebutuhan disetujui:
 - Kamera dan komposisi visual.
 - Animasi servis.
 
-### Phase 4 — AI and TTS Backend
+### Phase 3 — AI and TTS Backend
 
 Memerlukan spesifikasi dan persetujuan terpisah.
 
@@ -651,7 +651,7 @@ Memerlukan spesifikasi dan persetujuan terpisah.
 - Fallback Dialogue.
 - Failure Handling.
 
-### Phase 5 — LIVE Integration
+### Phase 4 — LIVE Integration
 
 Memerlukan verifikasi dan persetujuan terpisah.
 
@@ -662,7 +662,7 @@ Memerlukan verifikasi dan persetujuan terpisah.
 - External Event Adapter.
 - Connection Handling.
 
-### Phase 6 — Optimization and Validation
+### Phase 5 — Optimization and Validation
 
 - Pengujian performa.
 - Pengujian stabilitas.
@@ -751,7 +751,7 @@ Tidak satu pun parameter di atas boleh dianggap final tanpa persetujuan Project 
 
 ### Core Prototype Scope — Approved, Implementation Held
 
-Scope berikut telah disetujui secara terbatas oleh BL-040 dan dijabarkan dalam AUTHORIZATION_CORE_PROTOTYPE.md. Persetujuan ini belum memberi izin untuk memulai coding. Phase 1 implementation tetap HOLD sampai ada instruksi eksplisit terpisah dari Project Owner.
+Scope berikut telah disetujui secara terbatas oleh BL-040 dan dijabarkan dalam AUTHORIZATION_CORE_PROTOTYPE.md. Persetujuan ini belum memberi izin untuk memulai coding. Phase 1 Core Prototype implementation tetap HOLD sampai ada instruksi eksplisit terpisah dari Project Owner.
 
 Jika instruksi mulai diberikan, Claude sebagai Lead Developer dapat mengerjakan scope berikut:
 
@@ -802,6 +802,10 @@ Scope dan technology approvals BL-037 sampai BL-040 hanya berlaku dalam batas AU
 - BL-034: Godot Compatibility Renderer is the baseline for initial Android testing. Godot Mobile Renderer remains a comparison candidate. This does not establish the final renderer.
 - BL-035: Local event simulation must be built and tested before any TikTok LIVE connector is implemented. Connector method, availability, feasibility, and operational risks must be verified before separate approval.
 - BL-036: AI/TTS processing uses a backend proxy, dialogue queue, TTS audio cache, fallback dialogue, and separation between game simulation and AI processing. API credentials must never be embedded in the APK or committed to the repository.
+- BL-037: Godot 4 is approved as the engine for the Core Prototype only; this does not select the production engine.
+- BL-038: GDScript is approved as the programming language for the Core Prototype only; this does not select the production language.
+- BL-039: GLB is approved as the 3D asset exchange format for the Core Prototype only; this does not approve the production asset pipeline.
+- BL-040: The bounded Core Prototype scope is approved, but implementation remains on hold until a separate, explicit Project Owner instruction to start Phase 1.
 
 These references summarize approved directions recorded in DECISION_LOG.md. They do not approve technologies, providers, hosting, numeric parameters, or implementation scope beyond the permissions explicitly stated in this document and the other canonical project documents.
 
