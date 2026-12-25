@@ -281,3 +281,54 @@ Tidak ada AI yang boleh mengubah keputusan APPROVED tanpa persetujuan Project Ow
   API credentials must not be embedded in the Android
   application or committed to the repository.
 - Approved by: Project Owner
+---
+
+## DOCUMENT STATUS RECONCILIATION
+
+**Purpose:** Reconcile earlier pending statements with decisions approved
+by the Project Owner in BL-033 through BL-036.
+
+### Superseding Clarifications
+
+1. BL-023 remains part of the decision history.
+   Its Android-only wording is clarified by BL-033:
+   Android remains the primary development workflow, while limited
+   external tools and CI are permitted when necessary.
+
+2. Earlier pending status concerning the Android workflow audit
+   is superseded by BL-033.
+
+3. Earlier pending status concerning the backend AI architecture
+   is superseded at the architectural direction level by BL-036.
+   Specific providers, services, costs, and performance budgets
+   remain undecided.
+
+4. Renderer selection is not final.
+   BL-034 establishes Compatibility Renderer as the baseline
+   for initial Android testing. Mobile Renderer remains a comparison
+   candidate pending real-device testing.
+
+5. TikTok LIVE integration remains unapproved for implementation.
+   BL-035 requires local event simulation and feasibility verification
+   before connector integration.
+
+### Approved Decisions Reference
+
+- BL-033: Android-first workflow with limited external tooling exception.
+- BL-034: Compatibility Renderer baseline; Mobile Renderer comparison.
+- BL-035: Local event simulation before TikTok LIVE integration.
+- BL-036: Backend proxy, dialogue queue, TTS cache, fallback dialogue,
+  and separation of simulation from AI processing.
+
+### Change History
+
+| Decision ID | Status | Description |
+|---|---|---|
+| BL-033 | APPROVED | Android-first workflow clarification |
+| BL-034 | APPROVED | Renderer testing strategy |
+| BL-035 | APPROVED | Local simulation before LIVE integration |
+| BL-036 | APPROVED | Backend AI/TTS architecture direction |
+
+**Governance Rule:** This reconciliation does not delete, rewrite,
+or revoke earlier approved decisions. Any new decision requires
+Project Owner approval.
