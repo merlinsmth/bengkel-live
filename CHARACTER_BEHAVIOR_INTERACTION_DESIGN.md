@@ -123,6 +123,23 @@ For each beat, define: trigger, speaking character, optional supporting characte
 - Username/name labels sit above the character's head; role badges sit below the name label. Keep both readable at the intended mobile viewing scale.
 - Temporary mechanic username ornaments may visually reflect gift contribution, but the exact tier system and mapping are still **TBD**.
 
+### 7.1 Vehicle Owner Identity and Gift-Tier Presentation
+
+Project Owner direction:
+- The vehicle must continuously display the identity of the person who sent the gift while that vehicle remains in the garage/service scene.
+- Display a visible owner nameplate above the vehicle, paired with the sender's profile picture/avatar.
+- The nameplate and profile picture should remain visually associated with the correct vehicle as it moves through the scene. They must not obscure the vehicle, mechanics, repair actions, or important LIVE interface elements.
+- The gift coin amount determines the presentation tier: both the nameplate style/type and the vehicle model are selected according to the contribution tier.
+- The owner identity should remain visible throughout the vehicle's garage visit, not only during its entrance or completion moment.
+
+Design safeguards and open details:
+- The nameplate should present the sender's username clearly; the profile image should be placed within or beside the plate in a consistent layout.
+- Higher contribution tiers may receive more elaborate plate treatments and different vehicle models, but every tier must remain readable and visually compatible with the bright, colorful garage.
+- Exact coin thresholds, tier count/names, plate designs, vehicle catalogue/mapping, duplicate-gift aggregation rules, and any duration or stacking rules are **TBD**. Do not invent thresholds or imply that a proposed mapping is approved.
+- The avatar source, availability/fallback when a profile image cannot be loaded, image moderation, and username safety/length handling require separate specification.
+- Vehicle model selection must not change vehicle gameplay/state-machine behavior or bypass event validation and lifecycle rules.
+- If multiple owner labels are visible at once, maintain clear separation and avoid overlap with mechanic nameplates and other UI.
+
 ## 8. Animation and Expression Library — To Be Defined
 
 For each character, plan reusable categories:
@@ -158,7 +175,7 @@ A future review should verify:
 
 ## 10. Open Decisions
 
-RONNN's playful, friendly, energetic personality direction and the temporary donor-backed mechanic occupancy model are Project Owner design inputs captured in this working draft. Detailed behavior, donor eligibility, replacement queue/order, exact timer semantics, production capacity, slot-full policy, and gift-to-username-ornament mapping are not yet finalized or approved.
+RONNN's playful, friendly, energetic personality direction and the temporary donor-backed mechanic occupancy model are Project Owner design inputs captured in this working draft. Detailed behavior, donor eligibility, replacement queue/order, exact timer semantics, production capacity, slot-full policy, and gift-to-username-ornament mapping, gift coin thresholds for vehicle/nameplate tiers, and the vehicle-model catalogue/mapping are not yet finalized or approved.
 
 Record future decisions in the appropriate project decision process. Do not silently convert proposals in this document into approved requirements.
 
