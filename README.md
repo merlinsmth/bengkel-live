@@ -148,7 +148,7 @@ Target pengembangan:
 - [P1-11 — Regression & Acceptance Tests](P1-11_REGRESSION_ACCEPTANCE_TEST_SPEC.md)
 - [P1-12 — Phase 1 Readiness & Handoff](P1-12_PHASE1_READINESS_AND_HANDOFF_CHECKLIST.md)
 
-P1-05A sampai P1-08 telah disetujui untuk dokumentasi saja. P1-01 sampai P1-04 dan P1-09 sampai P1-12 masih berstatus REVIEW DRAFT dan akan diperiksa dalam audit paket penuh.
+P1-05A sampai P1-08 telah disetujui untuk dokumentasi saja. P1-01 sampai P1-04 dan P1-09 sampai P1-12 tetap berstatus REVIEW DRAFT; audit dokumentasi penuh Gemini menerima paket 18/18 dokumen, tetapi status persetujuan masing-masing spesifikasi tidak berubah.
 
 ## Status Proyek
 
@@ -158,8 +158,8 @@ P1-05A sampai P1-08 telah disetujui untuk dokumentasi saja. P1-01 sampai P1-04 d
 - [x] Dokumentasi utama direkonsiliasi dengan BL-033 sampai BL-045.
 - [x] Scope Core Prototype didokumentasikan dalam AUTHORIZATION_CORE_PROTOTYPE.md.
 - [x] Persetujuan terbatas Godot 4, GDScript, dan GLB dicatat.
-- [ ] Audit teknis independen oleh Gemini setelah paket dokumentasi P1-09 sampai P1-12 selesai disusun.
-- [ ] Instruksi eksplisit Project Owner untuk memulai Phase 1 — Core Prototype & Local Simulator.
+- [x] Audit dokumentasi independen oleh Gemini: ACCEPT, 18/18 dokumen terverifikasi (2026-12-25); lihat PHASE1_DOCUMENTATION_AUDIT_REPORT.md.
+- [ ] Instruksi eksplisit Project Owner untuk memulai Phase 1 — Core Prototype & Local Simulator (HOLD tetap berlaku).
 
 **Phase 1 — Core Prototype & Local Simulator (SCOPE APPROVED; IMPLEMENTATION ON HOLD)**
 
