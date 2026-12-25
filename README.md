@@ -132,6 +132,10 @@ Target pengembangan:
 6. Gunakan GitHub sebagai sumber utama proyek.
 7. Setiap perubahan harus dapat ditelusuri dan diperiksa.
 
+## Dokumen Perencanaan Karakter
+
+- [Character Behavior & Interaction Design](CHARACTER_BEHAVIOR_INTERACTION_DESIGN.md) — WORKING DRAFT, NOT APPROVED; mengatur kepribadian, dialog, reaksi, gestur, dan interaksi karakter.
+
 ## Spesifikasi Work Package Core Prototype
 
 - [P1-01 — Godot Project Foundation](P1-01_GODOT_PROJECT_FOUNDATION_SPEC.md)
