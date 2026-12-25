@@ -11,7 +11,7 @@
 
 **Overall verdict: ACCEPT**
 
-Gemini's final consolidated audit, including the supplementary review of P1-03, reports that all 18 unique documents were verified. No mandatory documentation correction remains. One optional LOW note remains in P1-03 §4.
+Gemini's final consolidated audit, including the supplementary review of P1-03, reports that all 19 unique files were verified. No mandatory documentation correction remains. One optional LOW note remains in P1-03 §4.
 
 **Documentation readiness:** READY FOR PROJECT OWNER START DECISION.  
 **Implementation authorization:** HOLD — no coding or implementation authorization is granted by this audit.
@@ -20,7 +20,7 @@ This report records the audit result supplied by the Project Owner in the projec
 
 ## 2. Document Coverage
 
-The final audit reports 18/18 unique documents reviewed:
+The final audit reports 19/19 unique files reviewed:
 
 ### Canonical documents (6)
 1. `README.md`
@@ -30,7 +30,7 @@ The final audit reports 18/18 unique documents reviewed:
 5. `EVENT_CONTRACT.md`
 6. `AUTHORIZATION_CORE_PROTOTYPE.md`
 
-### Work-package specifications (12)
+### Work-package specification files (13)
 7. `P1-01_GODOT_PROJECT_FOUNDATION_SPEC.md`
 8. `P1-02_GARAGE_SCENE_FOUNDATION_SPEC.md`
 9. `P1-03_EVENT_ENVELOPE_VALIDATION_SPEC.md`
@@ -42,9 +42,10 @@ The final audit reports 18/18 unique documents reviewed:
 15. `P1-08_CORRELATION_STALE_RESPONSE_SPEC.md`
 16. `P1-09_EVENT_SIMULATOR_INTEGRATION_SPEC.md`
 17. `P1-10_ANDROID_VALIDATION_RENDERER_COMPARISON_SPEC.md`
-18. `P1-12_PHASE1_READINESS_AND_HANDOFF_CHECKLIST.md`
+18. `P1-11_REGRESSION_ACCEPTANCE_TEST_SPEC.md`
+19. `P1-12_PHASE1_READINESS_AND_HANDOFF_CHECKLIST.md`
 
-**Counting clarification:** The inventory is 6 canonical documents + 12 work-package specification files = **18 unique documents**. P1-05A and P1-05B are two separate files within the twelve work-package slots.  
+**Counting clarification:** The inventory is 6 canonical documents + 13 work-package specification files = **19 unique files**. P1-05A and P1-05B are separate specification files; therefore the twelve numbered P1 work packages produce thirteen specification files.  
 
 ## 3. Consolidated Findings
 
@@ -89,5 +90,5 @@ No code, implementation, production integration, paid service use, or coding-age
 - Initial multi-part review: Packages A, B, and C.
 - Coverage gap closed by supplementary review of `P1-03_EVENT_ENVELOPE_VALIDATION_SPEC.md`.
 - Final reported verdict: ACCEPT.
-- Final reported coverage: 18/18 unique documents.
+- Final reported coverage: 19/19 unique documents.
 - Audit result source: Gemini audit reports supplied by the Project Owner in the project conversation.
