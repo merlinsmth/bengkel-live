@@ -22,7 +22,7 @@ Membangun bengkel virtual 3D interaktif yang menghadirkan hiburan melalui karakt
 - Gaya karakter semi-chibi 3D.
 - RONNN berada di foreground kiri pada meja host.
 - Mobil berada di tengah area servis.
-- Tiga mekanik bekerja di sekitar mobil.
+- Hingga tiga posisi mekanik sementara tersedia di area servis; hanya diisi donatur yang memenuhi syarat, dan boleh kosong jika tidak ada donatur eligible.
 - Panel LIVE menampilkan komentar, gift, supporter, dan event.
 - Kamera tampilan samping agar kendaraan terlihat jelas.
 - Mobil masuk dari sisi kanan layar.
