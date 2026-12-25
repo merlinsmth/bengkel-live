@@ -66,6 +66,13 @@ Each position is occupied only while an eligible donor-backed mechanic is active
 
 ### 4.5 Viewer-Summoned Temporary Mechanic
 
+**Project Owner direction — non-speaking role:**
+- Temporary donor-backed mechanics (MAGANG) do not speak. They must not generate spoken dialogue, voice lines, TTS, or independent verbal commentary.
+- Their communication is entirely non-verbal: facial expressions, gestures, nods, pointing, reactions, and work animations. Examples include showing confusion at a vehicle problem, pointing out a damaged part, giving a thumbs-up, or reacting with surprise.
+- RONNN remains the sole primary speaking host and carries the main spoken interaction with viewers. This keeps the show understandable and prevents the host's dialogue workload from multiplying across several speaking mechanics.
+- Non-verbal reactions must still be coordinated with RONNN and the vehicle activity so the screen does not become visually noisy. Mechanics should not all perform attention-grabbing gestures at once.
+- This restriction applies to temporary MAGANG mechanics; it does not establish a speaking role for any future permanent character.
+
 Concept clarified by the Project Owner:
 - Character is associated with the eligible donor's username.
 - AI-controlled while active.
@@ -108,6 +115,7 @@ For each beat, define: trigger, speaking character, optional supporting characte
 ## 6. Dialogue, Turn-Taking, and Safety
 
 - Indonesian is the established dialogue language.
+- RONNN is the sole primary speaking host; temporary MAGANG mechanics are non-speaking and communicate through coordinated non-verbal actions only.
 - Avoid simultaneous dialogue that makes the show difficult to follow.
 - Preserve the planned dialogue queue/cooldown concept; exact runtime values remain unspecified.
 - Roasting targets the vehicle, its condition, or fictional workshop situations—not the viewer's identity, personal traits, or username.
@@ -281,7 +289,7 @@ The document must be reviewed and explicitly approved through the project's gove
 The Project Owner is invited to contribute ideas for:
 - RONNN's hosting style, catchphrases, and detailed comedic behavior.
 - RONNN's varied idle animation ideas and contextual triggers.
-- The three mechanics' contrasting personalities.
+- The three temporary mechanics' contrasting non-verbal personalities, expressions, and gesture styles.
 - Catchphrases, roasting styles, and comedic boundaries.
 - Signature gestures, facial expressions, and recurring jokes.
 - How mechanics react to different vehicle types and conditions.
