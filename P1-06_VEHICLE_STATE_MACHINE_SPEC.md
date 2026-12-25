@@ -1,7 +1,7 @@
 # BENGKEL LIVE — P1-06 VEHICLE STATE MACHINE SPECIFICATION
 
 **Document ID:** P1-06  
-**Status:** REVIEW DRAFT — NOT APPROVED  
+**Status:** APPROVED — DOCUMENTATION ONLY  
 **Work Package:** P1-06 — Vehicle State Machine  
 **Scope:** Core Prototype only  
 **Implementation status:** HOLD — no coding authorization  
@@ -238,7 +238,7 @@ No PENDING item may be treated as an implementation requirement without the requ
 
 ## 14. Review and implementation gate
 
-This document is submitted as a **REVIEW DRAFT — NOT APPROVED** for independent technical review and Project Owner consideration.
+This document has passed independent Gemini audit (Verdict: ACCEPT) and is approved for documentation purposes under the Project Owner's standing delegation. This approval does not authorize implementation.
 
 - It does not modify any APPROVED decision.
 - It does not amend the event schema.
@@ -246,5 +246,5 @@ This document is submitted as a **REVIEW DRAFT — NOT APPROVED** for independen
 - It does not authorize production integration or paid services.
 - Phase 1 remains **HOLD** until the Project Owner issues a separate explicit instruction to start implementation.
 
-**Status:** REVIEW DRAFT — NOT APPROVED.  
+**Status:** APPROVED — DOCUMENTATION ONLY.  
 **Implementation:** HOLD — no coding authorization.
