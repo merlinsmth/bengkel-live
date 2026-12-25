@@ -1,7 +1,7 @@
 # BENGKEL LIVE — P1-08 CORRELATION & STALE RESPONSE SPECIFICATION
 
 **Document ID:** P1-08  
-**Status:** REVIEW DRAFT — NOT APPROVED  
+**Status:** APPROVED — DOCUMENTATION ONLY  
 **Work Package:** P1-08 — Correlation & Stale Response Handling  
 **Scope:** Core Prototype only  
 **Implementation status:** HOLD — no coding authorization  
@@ -217,7 +217,7 @@ No PENDING item may be treated as an implementation requirement without separate
 
 ## 14. Review and implementation gate
 
-This document is submitted as **REVIEW DRAFT — NOT APPROVED** for independent technical review.
+This document has been reviewed by Gemini and received **ACCEPT**. It is approved by the Project Owner for documentation purposes only; this approval does not authorize implementation.
 
 - READ-ONLY review is requested.
 - Review against EVENT_CONTRACT.md, TECHNICAL_DESIGN.md, P1-05A, P1-05B, P1-06, P1-07, DECISION_LOG.md, and AUTHORIZATION_CORE_PROTOTYPE.md.
@@ -226,5 +226,6 @@ This document is submitted as **REVIEW DRAFT — NOT APPROVED** for independent 
 - No production integration or paid service is authorized.
 - Phase 1 remains **HOLD** until the Project Owner explicitly issues a separate instruction to start implementation.
 
-**Status:** REVIEW DRAFT — NOT APPROVED.  
+**Gemini review:** ACCEPT — no mandatory corrections.  
+**Status:** APPROVED — DOCUMENTATION ONLY.  
 **Implementation:** HOLD — no coding authorization.
