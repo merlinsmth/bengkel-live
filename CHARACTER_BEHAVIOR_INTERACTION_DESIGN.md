@@ -156,6 +156,25 @@ Design safeguards and open details:
 - Vehicle model selection must not change vehicle gameplay/state-machine behavior or bypass event validation and lifecycle rules.
 - If multiple owner labels are visible at once, maintain clear separation and avoid overlap with mechanic nameplates and other UI.
 
+
+### 7.3 Gift Acknowledgement and Supporter Visibility — Owner Direction
+
+The Project Owner wants viewers who send small gifts to receive visible recognition even when their gift does not immediately produce a vehicle. The purpose is to make participation feel appreciated and give small-gift supporters a chance to be seen, rather than reserving all on-screen recognition for high-value gifts.
+
+Planned acknowledgement layers:
+- **Gift acknowledgement:** a valid gift can trigger a brief on-screen acknowledgement showing the sender's username and profile image. The presentation should be noticeable but must not cover the vehicle, mechanics, owner nameplates, or important LIVE interface elements.
+- **Recent Supporters panel:** maintain a visible supporter area that rotates or refreshes to give recent contributors—including viewers sending small gifts—opportunities to appear. Do not design it as a high-value-only leaderboard.
+- **RONNN reaction:** gift events may trigger a short, varied host reaction (for example, a spoken thank-you, glance, wave, or celebratory gesture). Reactions must respect dialogue/animation scheduling so they do not all fire simultaneously or interrupt critical vehicle actions.
+- **Vehicle reward remains separate:** acknowledgement does not itself grant a vehicle. Vehicle rewards continue to follow the separate small-gift accumulation and high-value direct-reward rules in §7.2.
+
+Readability and fairness safeguards:
+- Repeated small gifts should still contribute to the sender's applicable accumulation rules, while acknowledgement presentation may be grouped, rotated, or rate-limited to avoid flooding the screen.
+- The system should avoid letting one rapid burst monopolize the entire Recent Supporters panel; rotation should provide reasonable visibility to multiple contributors.
+- Do not promise that every individual gift will produce a full-screen alert or a vehicle. The audience-facing wording must clearly distinguish acknowledgement from vehicle rewards.
+- The exact acknowledgement duration, grouping window, display cooldown, panel capacity, rotation/fairness algorithm, profile-image fallback, and RONNN reaction frequency remain **TBD**.
+- Usernames and profile images are untrusted external content and require safe display/fallback handling under separately specified rules.
+- This is a design proposal only; it does not authorize TikTok LIVE integration or establish production gift-event policies.
+
 ## 8. Animation and Expression Library — To Be Defined
 
 For each character, plan reusable categories:
