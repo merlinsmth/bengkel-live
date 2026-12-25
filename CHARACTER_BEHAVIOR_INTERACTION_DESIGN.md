@@ -61,7 +61,7 @@ Open design fields:
 
 ### 4.4 Temporary Mechanic Position 3 — Occupant Profile TBD
 
-Each position is occupied only while an eligible donor-backed mechanic is active. The three positions define the visual/interaction capacity of the concept, not three permanent named NPCs. The occupant's username supplies the character name; personality variations, specialties, dialogue style, gestures, and reactions remain **TBD**.
+Each position is occupied only while an eligible donor-backed mechanic is active. The three positions define the visual/interaction capacity of the concept, not three permanent named NPCs. The occupant's TikTok username supplies the character name and is displayed above the character's head. Personality variations, specialties, dialogue style, gestures, and reactions remain **TBD**.
 
 ### 4.5 Viewer-Summoned Temporary Mechanic
 
@@ -76,7 +76,10 @@ Concept clarified by the Project Owner:
 Open design fields:
 - Eligibility requirements for a donor: **TBD**
 - Whether eligible donors wait in a replacement queue and how its order is determined: **TBD**
-- How the temporary mechanic is introduced: **TBD**
+- Entry direction: temporary mechanics enter the scene from the right side of the screen.
+- A clearly visible TikTok username label appears above each temporary mechanic's head so viewers can immediately identify the donor-backed character.
+- Username label treatment should be visually striking (for example, glow, frame, emblem, or other decorative effects) while remaining readable and not obscuring the character or vehicle.
+- The username label may have visual ornament tiers or effects related to the donor's gift contribution. The exact gift-to-ornament mapping, thresholds, duration, and visual rules remain **TBD** and must not be assumed as approved.
 - How RONNN welcomes and interacts with the temporary mechanic: **TBD**
 - Allowed dialogue and behavior boundaries: **TBD**
 - How remaining active time is communicated: **TBD**
@@ -110,7 +113,16 @@ For each beat, define: trigger, speaking character, optional supporting characte
 - Do not invent factual claims about a real viewer.
 - Define fallback/short reactions for unavailable AI/TTS without blocking the vehicle simulation; exact implementation belongs to the relevant technical design and remains outside this behavior draft.
 
-## 7. Animation and Expression Library — To Be Defined
+## 7. Role Badges, Username Labels, and Visual Recognition
+
+- Every character, including RONNN, should have a distinct role badge displayed below the character's name/username.
+- RONNN's example role badge: **MEKANIK & HOST**.
+- Temporary donor-backed mechanics use the example role badge: **MAGANG**.
+- The badge should make each character's role immediately understandable without relying on dialogue.
+- Username/name labels sit above the character's head; role badges sit below the name label. Keep both readable at the intended mobile viewing scale.
+- Temporary mechanic username ornaments may visually reflect gift contribution, but the exact tier system and mapping are still **TBD**.
+
+## 8. Animation and Expression Library — To Be Defined
 
 For each character, plan reusable categories:
 - Idle / listening.
@@ -127,24 +139,26 @@ For each character, plan reusable categories:
 
 RONNN's idle behavior must not rely on one monotonous looping animation. Plan a varied pool of short idle actions (for example: shifting posture, looking toward the LIVE screen, checking the wrench, reacting to chat, stretching, small celebratory motions, or glancing toward the service area), with natural pauses and context-sensitive selection. These are examples for design exploration, not finalized animation requirements. Specific animation names, rigs, assets, timing, selection logic, and technical implementation are **TBD**.
 
-## 8. Character Consistency and Review Criteria
+## 9. Character Consistency and Review Criteria
 
 A future review should verify:
 - Each regular character is distinguishable without name labels.
 - Dialogue voice and reactions remain consistent with the approved profile.
 - Character banter does not overwhelm the host or obscure the vehicle action.
 - Viewer-facing humor remains playful and vehicle-focused.
+- Temporary donor-backed mechanics enter from the right, display a readable TikTok username above the head, and show a role badge below the name.
+- Username ornament effects remain legible and do not obscure gameplay or the character.
 - Temporary donor-backed mechanics fit the show without breaking scene readability; empty positions are valid when no eligible donor is available.
 - RONNN's idle animation variety feels lively and avoids obvious monotonous repetition.
 - Character behavior does not bypass technical event/lifecycle ownership or pending production policies.
 
-## 9. Open Decisions
+## 10. Open Decisions
 
-RONNN's playful, friendly, energetic personality direction and the temporary donor-backed mechanic occupancy model are Project Owner design inputs captured in this working draft. Detailed behavior, donor eligibility, replacement queue/order, exact timer semantics, production capacity, and slot-full policy are not yet finalized or approved.
+RONNN's playful, friendly, energetic personality direction and the temporary donor-backed mechanic occupancy model are Project Owner design inputs captured in this working draft. Detailed behavior, donor eligibility, replacement queue/order, exact timer semantics, production capacity, slot-full policy, and gift-to-username-ornament mapping are not yet finalized or approved.
 
 Record future decisions in the appropriate project decision process. Do not silently convert proposals in this document into approved requirements.
 
-## 10. Implementation Gate
+## 11. Implementation Gate
 
 **Phase 1 implementation remains HOLD.**
 
@@ -152,7 +166,7 @@ This document is planning-only. It does not authorize coding, asset production, 
 
 The document must be reviewed and explicitly approved through the project's governance process before any implementation work based on it begins.
 
-## 11. Owner Input Needed
+## 12. Owner Input Needed
 
 The Project Owner is invited to contribute ideas for:
 - RONNN's hosting style, catchphrases, and detailed comedic behavior.
