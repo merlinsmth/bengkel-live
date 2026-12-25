@@ -825,17 +825,29 @@ Dokumen ini harus dibaca bersama:
 
 Jika terdapat konflik, keputusan APPROVED dalam `DECISION_LOG.md` menjadi acuan. Dokumen ini tidak boleh mengubah keputusan APPROVED secara sepihak.
 
-BL-033 sampai BL-036 tetap menjadi keputusan yang mengatur:
+BL-033 sampai BL-040 tetap menjadi keputusan yang mengatur:
 - Android sebagai perangkat/workflow utama dengan penggunaan alat eksternal terbatas bila diperlukan.
 - Compatibility Renderer sebagai baseline pengujian awal; Mobile Renderer tetap pembanding.
 - Local event simulation sebelum connector TikTok LIVE.
 - Backend proxy, dialogue queue, TTS cache, fallback dialogue, dan pemisahan game simulation dari AI processing; credentials tidak boleh ditanam di APK atau repository.
+- Godot 4, GDScript, dan GLB hanya disetujui untuk Core Prototype (BL-037 sampai BL-039).
+- Scope Core Prototype disetujui tetapi implementasi Phase 1 tetap HOLD sampai instruksi eksplisit terpisah (BL-040).
 
 Semua kebijakan berstatus PROPOSED atau PENDING harus tetap belum diimplementasikan sampai memperoleh persetujuan yang diperlukan. Perubahan terhadap keputusan APPROVED memerlukan persetujuan eksplisit Project Owner.
 
 ---
 
-## 21. CHANGE SUMMARY — VERSION 0.2
+## 21. CORE PROTOTYPE IMPLEMENTATION GATE
+
+AUTHORIZATION_CORE_PROTOTYPE.md dan BL-040 menetapkan batas scope Core Prototype. Persetujuan scope tidak berarti implementasi telah dimulai.
+
+- Phase 1 implementation tetap HOLD sampai instruksi eksplisit terpisah dari Project Owner.
+- Semua AI/TTS dan connector behavior dalam prototype harus menggunakan local stub atau simulasi deterministik.
+- Tidak ada production TikTok LIVE connector, production AI/TTS backend, full gift processing/mechanic activation, atau paid API usage dalam scope ini.
+- P0–P5 priority mapping tetap PROPOSED. Tidak ada P0/P1 scheduler atau priority behavior yang boleh dianggap disetujui hanya karena dicantumkan sebagai contoh.
+- Queue thresholds, priorities, capacities, TTL, timeouts, retries, circuit breakers, dan mechanic-slot policies yang belum disetujui tidak boleh diimplementasikan sebagai kebijakan final.
+
+## 22. CHANGE SUMMARY — VERSION 0.2
 
 - Menyatukan envelope kanonis dan mempertahankan `schema_version`.
 - Menyatukan source identifiers ke `simulation`, `tiktok_connector`, `game_system`, dan `ai_backend`.
