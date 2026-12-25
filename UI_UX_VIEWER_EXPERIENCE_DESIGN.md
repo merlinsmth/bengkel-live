@@ -141,8 +141,8 @@ For wireframe purposes, show the user-visible state without inventing an operati
 
 ## 9. Cross-Document Issues to Reconcile
 
-- `PROJECT_ANCHOR.md` currently summarizes service animation as approximately 3 seconds normal and 6 seconds maximum. The newer character/gift design introduces tier-dependent vehicle visit duration and a possible premium showcase. The project must distinguish **service animation duration**, **showcase duration**, and **total vehicle visit duration** before those values are treated as consistent.
-- The garage scene specification currently describes three mechanics around the vehicle as a scene composition baseline. The current concept is up to three temporary donor-backed occupants, and positions may be empty. Scene documentation should make that conditional occupancy explicit.
+- `PROJECT_ANCHOR.md` now distinguishes the initial 3–6 second concept from the newer tier-dependent visit proposal. The project must still define **service animation duration**, **showcase duration**, and **total vehicle visit duration** separately; no final values have been approved.
+- `P1-02_GARAGE_SCENE_FOUNDATION_SPEC.md` now describes up to three temporary donor-backed mechanic positions, which may remain empty, and placeholder UI regions for owner identity, LIVE activity/supporters, and participation guidance.
 - The approved composition uses a side-view camera and a central vehicle stage. UI overlays must preserve that visual priority and avoid obscuring the vehicle or characters.
 - Gift thresholds, queue capacity/overflow, mechanic eligibility, production event policies, platform UI safe areas, and final display rules remain pending or require verification. This document must not silently settle them.
 
