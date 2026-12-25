@@ -1,0 +1,230 @@
+
+# BENGKEL LIVE — DECISION LOG
+
+Dokumen ini mencatat keputusan penting dalam pengembangan BENGKEL LIVE.
+
+## 1. Status Keputusan
+
+- APPROVED: Sudah disetujui Project Owner.
+- PROPOSED: Masih berupa rekomendasi.
+- PENDING: Menunggu keputusan atau pemeriksaan.
+- REJECTED: Tidak digunakan.
+
+Tidak ada AI yang boleh mengubah keputusan APPROVED tanpa persetujuan Project Owner.
+
+---
+
+## 2. Identitas Proyek
+
+### BL-001 — Nama Proyek
+- Keputusan: Nama proyek adalah BENGKEL LIVE.
+- Status: APPROVED
+
+### BL-002 — Slogan
+- Keputusan: MASUK RUSAK, KELUAR NGAKAK!
+- Status: APPROVED
+
+---
+
+## 3. Konsep dan Visual
+
+### BL-003 — Suasana Bengkel
+- Keputusan: Bengkel memiliki suasana cerah, colorful, dan menyenangkan.
+- Status: APPROVED
+
+### BL-004 — Gaya Karakter
+- Keputusan: Karakter menggunakan gaya semi-chibi 3D.
+- Status: APPROVED
+
+### BL-005 — Posisi RONNN
+- Keputusan: RONNN berada di foreground kiri pada meja host.
+- Status: APPROVED
+
+### BL-006 — Posisi Kendaraan
+- Keputusan: Mobil berada di tengah area servis dan terlihat jelas dari samping.
+- Status: APPROVED
+
+### BL-007 — Posisi Mekanik
+- Keputusan: Tiga mekanik bekerja di sekitar mobil pada tiga posisi berbeda.
+- Status: APPROVED
+
+### BL-008 — Panel LIVE
+- Keputusan: Panel menampilkan komentar, gift, supporter, dan event.
+- Status: APPROVED
+
+### BL-009 — Arah Kendaraan
+- Keputusan: Kendaraan masuk dari sisi kanan layar.
+- Status: APPROVED
+
+---
+
+## 4. Karakter
+
+### BL-010 — RONNN
+- Wearpack mekanik abu-abu.
+- Rambut terlihat tanpa topi.
+- Membawa kunci pas.
+- Berperan sebagai host utama.
+- Status: APPROVED
+
+### BL-011 — Tiga Mekanik
+- Menggunakan wearpack abu-abu.
+- Menggunakan topi mekanik.
+- Memiliki tiga posisi kerja berbeda.
+- Status: APPROVED
+
+---
+
+## 5. Kendaraan dan Servis
+
+### BL-012 — Variasi Kendaraan
+- Sedan.
+- SUV.
+- Sport car.
+- Pickup.
+- Mobil tua.
+- Mobil modifikasi.
+- Mobil mewah.
+- Mobil kecil absurd dan lucu.
+- Status: APPROVED
+
+### BL-013 — Batasan Kendaraan
+- Tidak menggunakan monster truck.
+- Tidak menggunakan roda berukuran ekstrem.
+- Skala kendaraan harus konsisten.
+- Siluet pengemudi tetap terlihat di kabin.
+- Status: APPROVED
+
+### BL-014 — Durasi Servis
+- Durasi normal sekitar 3 detik.
+- Durasi maksimal sekitar 6 detik.
+- Status: APPROVED
+
+### BL-015 — Animasi Servis
+- Animasi harus cepat dan sederhana.
+- Tidak menggunakan dongkrak hidrolik.
+- Tidak menggunakan peralatan rumit.
+- Status: APPROVED
+
+---
+
+## 6. Interaksi LIVE
+
+### BL-016 — Kendaraan Penonton
+- Penonton dapat memicu kendaraan virtual melalui interaksi LIVE.
+- Status: APPROVED
+
+### BL-017 — Gift Mekanik
+- Gift tertentu dapat mengubah pengirim menjadi karakter mekanik.
+- Nama karakter menggunakan username pengirim.
+- Status: APPROVED
+
+### BL-018 — Durasi Mekanik Tambahan
+- Aktif sekitar 3 menit.
+- Maksimal 3 mekanik tambahan secara bersamaan.
+- Status: APPROVED
+
+---
+
+## 7. Perilaku AI
+
+### BL-019 — Bahasa
+- Bahasa utama karakter adalah Bahasa Indonesia.
+- Status: APPROVED
+
+### BL-020 — Antrean Dialog
+- Dialog menggunakan sistem antrean dan cooldown.
+- Karakter tidak boleh berbicara bersamaan tanpa kendali.
+- Status: APPROVED
+
+### BL-021 — Roasting
+- Roasting berfokus pada kondisi kendaraan.
+- Tidak menghina penonton secara pribadi.
+- Status: APPROVED
+
+### BL-022 — Moderasi
+- Username dan komentar harus melalui penyaringan konten.
+- Status: APPROVED
+
+---
+
+## 8. Teknologi
+
+### BL-023 — Workflow Android
+- Target workflow pengembangan adalah Android-only.
+- Status: APPROVED
+
+### BL-024 — Godot 4
+- Rekomendasi engine utama.
+- Status: PROPOSED
+- Catatan: Menunggu audit Gemini dan persetujuan Project Owner.
+
+### BL-025 — GDScript
+- Rekomendasi bahasa pemrograman.
+- Status: PROPOSED
+- Catatan: Menunggu audit Gemini dan persetujuan Project Owner.
+
+### BL-026 — Mobile Renderer
+- Rekomendasi renderer.
+- Status: PROPOSED
+- Catatan: Menunggu audit Gemini dan persetujuan Project Owner.
+
+### BL-027 — Format GLB
+- Rekomendasi format aset 3D.
+- Status: PROPOSED
+- Catatan: Menunggu penetapan pipeline aset.
+
+---
+
+## 9. Struktur Tim
+
+### BL-028 — Project Owner
+- Memegang keputusan akhir.
+- Status: APPROVED
+
+### BL-029 — ChatGPT
+- Peran: Chief Architect.
+- Status: APPROVED
+
+### BL-030 — Claude
+- Peran: Lead Developer.
+- Status: APPROVED
+
+### BL-031 — Gemini
+- Peran: Independent Technical Reviewer.
+- Status: APPROVED
+
+### BL-032 — Tata Kelola
+- Semua perubahan penting harus terdokumentasi.
+- Keputusan APPROVED tidak boleh diubah tanpa izin Project Owner.
+- Status: APPROVED
+
+---
+
+## 10. Keputusan yang Masih Menunggu
+
+1. Persetujuan final engine dan bahasa pemrograman.
+2. Audit workflow Android-only.
+3. Arsitektur integrasi TikTok LIVE.
+4. Arsitektur backend dan komunikasi AI.
+5. Sistem TTS Bahasa Indonesia.
+6. Pipeline produksi dan optimasi aset 3D.
+7. Strategi pengujian performa.
+
+---
+
+## 11. Riwayat Perubahan
+
+| Tanggal | Perubahan |
+|---|---|
+| 2026-12-25 | Pembuatan awal DECISION_LOG.md |
+
+---
+
+## 12. Aturan Pencatatan
+
+1. Setiap keputusan baru harus memiliki ID unik.
+2. Setiap keputusan harus memiliki status.
+3. Perubahan keputusan harus mencatat tanggal dan alasan.
+4. Keputusan yang memengaruhi desain utama memerlukan persetujuan Project Owner.
+5. AI tidak boleh mengubah keputusan secara sepihak.
