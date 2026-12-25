@@ -783,7 +783,7 @@ Setiap perluasan scope membutuhkan persetujuan Project Owner.
 
 ## 16. Governance
 
-Scope dan technology approvals BL-037 sampai BL-040 hanya berlaku dalam batas AUTHORIZATION_CORE_PROTOTYPE.md. Persetujuan tersebut tidak memulai Phase 1 implementation. Implementasi tetap HOLD sampai instruksi eksplisit terpisah dari Project Owner.
+Scope dan technology approvals BL-037 sampai BL-040 hanya berlaku dalam batas AUTHORIZATION_CORE_PROTOTYPE.md. Persetujuan tersebut tidak memulai Phase 1 — Core Prototype implementation. Implementasi tetap HOLD sampai instruksi eksplisit terpisah dari Project Owner.
 
 1. Project Owner memegang keputusan akhir.
 2. ChatGPT bertindak sebagai Chief Architect.
