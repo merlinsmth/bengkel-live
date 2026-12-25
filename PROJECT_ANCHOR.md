@@ -87,12 +87,12 @@ Status teknologi dan arah teknis mengikuti DECISION_LOG.md. Keputusan APPROVED m
 |---|---|---|
 | Perangkat dan workflow pengembangan utama | Android-first | APPROVED |
 | External tools / CI | Penggunaan terbatas untuk produksi aset dan validasi bila diperlukan | APPROVED |
-| Game Engine | Godot 4 | PROPOSED |
-| Bahasa pemrograman | GDScript | PROPOSED |
+| Game Engine | Godot 4 (Core Prototype only) | APPROVED — limited scope |
+| Bahasa pemrograman | GDScript (Core Prototype only) | APPROVED — limited scope |
 | Renderer baseline pengujian Android | Godot Compatibility Renderer | APPROVED |
 | Renderer pembanding | Godot Mobile Renderer | APPROVED |
 | Renderer final | Menunggu hasil pengujian perangkat nyata | PENDING |
-| Format aset 3D | GLB | PROPOSED |
+| Format pertukaran aset 3D | GLB (Core Prototype only) | APPROVED — limited scope |
 
 Ketentuan:
 
@@ -100,9 +100,14 @@ Ketentuan:
 - Penggunaan external tools atau CI secara terbatas tidak membatalkan prinsip Android-first.
 - Compatibility Renderer adalah baseline pengujian awal, bukan keputusan renderer final.
 - Mobile Renderer tetap menjadi pembanding.
-- Godot 4, GDScript, dan GLB tetap PROPOSED.
+- Godot 4 dan GDScript disetujui khusus Core Prototype berdasarkan BL-037 dan BL-038.
+- GLB disetujui sebagai format pertukaran aset khusus Core Prototype berdasarkan BL-039.
+- Persetujuan tersebut tidak menetapkan teknologi produksi/final atau pipeline aset produksi.
 - Keputusan final renderer menunggu hasil pengujian pada perangkat Android nyata.
-- Integrasi TikTok LIVE, backend, AI, dan TTS memerlukan verifikasi serta persetujuan terpisah.
+- Integrasi TikTok LIVE dan AI/TTS produksi memerlukan verifikasi serta persetujuan terpisah.
+- Core Prototype menggunakan local event simulation dan local stubs/simulation untuk AI/TTS/connector.
+- Scope Core Prototype tercatat dalam AUTHORIZATION_CORE_PROTOTYPE.md dan BL-040.
+- Otorisasi scope tidak berarti implementasi sudah dimulai: Phase 1 implementation tetap HOLD sampai instruksi eksplisit terpisah dari Project Owner.
 - Detail teknis dan status lengkap mengikuti TECHNICAL_DESIGN.md, EVENT_CONTRACT.md, dan DECISION_LOG.md.
 
 ## 10. Struktur Tim dan Wewenang
@@ -147,7 +152,8 @@ Status berikut mencerminkan rekonsiliasi dokumentasi terakhir:
 
 - README.md: Created.
 - PROJECT_ANCHOR.md: Reconciled project summary.
-- DECISION_LOG.md: Reconciled decision record, termasuk BL-033 sampai BL-036.
+- DECISION_LOG.md: Reconciled decision record, termasuk BL-033 sampai BL-040.
+- AUTHORIZATION_CORE_PROTOTYPE.md: Batas scope Core Prototype dan gerbang Phase 1.
 - TECHNICAL_DESIGN.md: Reconciled technical architecture; implementation details remain subject to their stated status.
 - EVENT_CONTRACT.md: Reconciled canonical event contract, version 0.2.
 
@@ -157,7 +163,9 @@ Catatan rekonsiliasi:
 - Rekomendasi Mobile Renderer pada versi historis tidak menetapkan renderer final. Compatibility Renderer menjadi baseline pengujian dan Mobile Renderer menjadi pembanding sesuai BL-034.
 - Status TECHNICAL_DESIGN.md: Pending pada versi historis sudah tidak berlaku. Dokumen teknis telah direkonsiliasi; rincian implementasi yang belum disetujui tetap PROPOSED atau PENDING.
 - Sistem simulasi event lokal harus dibangun dan diuji sebelum konektor TikTok LIVE sesuai BL-035.
-- Pemrosesan AI/TTS menggunakan backend proxy, dialogue queue, cache audio, fallback, dan pemisahan dari simulasi game sesuai BL-036.
+- Pemrosesan AI/TTS produksi dirancang menggunakan backend proxy, dialogue queue, cache audio, fallback, dan pemisahan dari simulasi game sesuai BL-036; integrasi produksi belum diizinkan.
+- Godot 4, GDScript, dan GLB hanya disetujui untuk Core Prototype sesuai BL-037 sampai BL-039.
+- BL-040 menyetujui scope, bukan memulai implementasi. Phase 1 memerlukan instruksi mulai yang eksplisit.
 
 **PROJECT_ANCHOR.md merangkum identitas, visi, dan batasan proyek. DECISION_LOG.md merupakan acuan otoritatif untuk status keputusan. Jika terdapat perbedaan, keputusan APPROVED di DECISION_LOG.md yang berlaku.**
 
