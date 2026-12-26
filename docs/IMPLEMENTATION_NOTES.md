@@ -40,17 +40,17 @@ GitHub Actions workflow: `.github/workflows/godot-validation.yml`.
 
 The workflow installs Godot 4.3.0 and records the exact runtime version. Desktop validation evidence:
 - Run [#51892728833](https://github.com/merlinsmth/bengkel-live/actions/runs/51892728833), SUCCESS, on commit `f17e3fd05f5675ea927c8f5c39c868b02773a549`.
-- Final combined validation and Android export run [#51895385444](https://github.com/merlinsmth/bengkel-live/actions/runs/51895385444), SUCCESS, on commit `b193e47b2f91381e98f313e0887960b872fa7f32`.
+- Final combined validation and Android export run [#51895643100](https://github.com/merlinsmth/bengkel-live/actions/runs/51895643100), SUCCESS, on commit `8c3d34f2c7cda44ef250783a6e4a6a41946781a1`.
 - Godot runtime: `4.3.stable.official.77dcf97d8`.
-- Project parse/import, main-scene launch, headless core/lifecycle tests, and route-frame capture all completed successfully in run #51895385444.
+- Project parse/import, main-scene launch, headless core/lifecycle tests, and route-frame capture all completed successfully in run #51895643100.
 
-The Android debug export job in run #51895385444 completed successfully:
+The Android debug export job in run #51895643100 completed successfully:
 - JDK: Eclipse Temurin OpenJDK 17.
 - Matching Godot 4.3 stable Android export templates.
 - Android SDK Platform 34, Build-Tools 34.0.0, Platform-Tools, NDK 23.2.8568313, CMake 3.10.2.4988404, and Android Command-line Tools.
 - Debug APK export exit code: `0`; APK signature verification completed.
-- APK SHA-256: `cb4282748a26800023feeafa801f3f32796a6a5a6bf948d68412f0ef1ab0009c`.
-- Artifact: `bengkel-live-android-debug-apk`, ID `17891084685`, available until 2027-01-09 04:16 UTC.
+- APK SHA-256: `55d85233c9396c3d7bb8323d7cff3cc8e04093c0ab1bfdf9a8a73b39e08010e8`.
+- Artifact: `bengkel-live-android-debug-apk`, ID `17891477885`, available until 2027-01-09 04:19 UTC.
 
 The APK is a debug-only Core Prototype build. Its signing key is generated ephemerally in CI; it is not a release signing identity. Physical vivo Y19s installation/trial remains NOT DONE. Compatibility-vs-Mobile renderer comparison remains NOT DONE.
 
