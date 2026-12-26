@@ -402,6 +402,19 @@ API credentials must not be embedded in the Android application or committed to 
 - Approved by: Project Owner
 - Date: 2026-12-25
 
+
+
+### BL-046 — Phase 1 Core Prototype Implementation Start
+- Status: APPROVED
+- Keputusan: Project Owner secara eksplisit mengangkat HOLD dan mengizinkan dimulainya implementasi Phase 1 — Core Prototype secara bertahap.
+- Target awal: trial fungsional secepatnya, dengan karakter dan aset visual boleh menggunakan placeholder.
+- Prioritas implementasi: fondasi project Godot 4/GDScript, scene bengkel 3D sederhana, local event simulator, vehicle lifecycle/state machine, cleanup, dan validasi Android.
+- Batasan: tetap berada dalam scope AUTHORIZATION_CORE_PROTOTYPE.md dan BL-037 sampai BL-045. Tidak mengizinkan integrasi TikTok LIVE produksi, AI/TTS produksi, paid API, deployment, full gift processing, atau kebijakan runtime/produksi yang masih PENDING.
+- Renderer Compatibility tetap baseline awal; Mobile Renderer tetap pembanding. Tidak ada keputusan renderer final.
+- Target trial hari ini adalah sasaran kerja, bukan jaminan build berhasil pada hari yang sama.
+- Approved by: Project Owner
+- Date: 2026-12-26
+
 ## 12. Riwayat Perubahan
 
 | Tanggal | Perubahan |
@@ -414,6 +427,7 @@ API credentials must not be embedded in the Android application or committed to 
 | 2026-12-25 | Rekonsiliasi status keputusan dan klarifikasi BL-023 serta BL-026 |
 | 2026-12-25 | BL-037 sampai BL-040: persetujuan teknologi terbatas Core Prototype dan gerbang otorisasi implementasi |
 | 2026-12-25 | BL-041 sampai BL-045: struktur tim, FIFO/lifecycle, fixture TEST-ONLY, geometri sementara, perangkat validasi |
+| 2026-12-26 | BL-046: Project Owner mengangkat HOLD dan mengizinkan implementasi Phase 1 bertahap |
 
 ---
 
