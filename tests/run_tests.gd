@@ -90,7 +90,12 @@ func _test_straight_route_heading_and_clearance() -> void:
 		_check(direction.dot(forward) > 0.999, "vehicle +Z front faces travel direction on segment %d" % index)
 		_check(absf(wrapf(heading - reference_heading, -PI, PI)) < 0.002, "route has no unnecessary heading change at segment %d" % index)
 	_check(_crossing_x_at_z(points[0], points[1], GarageLayout.REAR_WALL_Z) > GarageLayout.REAR_ENTRY_X_MIN, "entry crosses rear wall only within its opening")
+	var entry_crossing := _crossing_x_at_z(points[0], points[1], GarageLayout.REAR_WALL_Z)
+	var projected_half_extent := (3.25 + 1.75) * 0.5 * sin(PI / 4.0)
+	_check(entry_crossing - GarageLayout.REAR_ENTRY_X_MIN > projected_half_extent and GarageLayout.REAR_ENTRY_X_MAX - entry_crossing > projected_half_extent, "vehicle body clears both sides of rear entry opening")
 	_check(_crossing_z_at_x(points[3], points[4], GarageLayout.LEFT_WALL_X) > GarageLayout.LEFT_EXIT_Z_MIN, "exit crosses left wall only within its opening")
+	var exit_crossing := _crossing_z_at_x(points[3], points[4], GarageLayout.LEFT_WALL_X)
+	_check(exit_crossing - GarageLayout.LEFT_EXIT_Z_MIN > projected_half_extent and GarageLayout.LEFT_EXIT_Z_MAX - exit_crossing > projected_half_extent, "vehicle body clears both sides of left exit opening")
 	_check(absf(points[0].x + points[0].z + 6.0) < 0.001 and absf(points[4].x + points[4].z + 6.0) < 0.001, "route is one continuous straight circulation axis")
 
 func _crossing_x_at_z(start: Vector3, finish: Vector3, z_plane: float) -> float:

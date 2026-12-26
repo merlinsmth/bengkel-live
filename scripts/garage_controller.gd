@@ -58,7 +58,7 @@ func _build_environment() -> void:
 
 	# Right side remains mostly open; the left wall has a separate exit opening at z=12.
 	_add_box(self, "RightWallRear", Vector3(17.85, 2.75, -7.0), Vector3(0.3, 5.5, 16.0), Color(0.58, 0.60, 0.56), true)
-	_add_box(self, "RightWallFront", Vector3(17.85, 2.75, 11.5), Vector3(0.3, 5.5, 7.0), Color(0.58, 0.60, 0.56), true)
+	_add_box(self, "RightWallFront", Vector3(17.85, 2.75, 8.0), Vector3(0.3, 5.5, 14.0), Color(0.58, 0.60, 0.56), true)
 	_add_box(self, "LeftWallRear", Vector3(-17.85, 2.75, -3.5), Vector3(0.3, 5.5, 23.0), Color(0.58, 0.60, 0.56), true)
 
 	# Perimeter supports are kept away from both the diagonal vehicle corridor and openings.

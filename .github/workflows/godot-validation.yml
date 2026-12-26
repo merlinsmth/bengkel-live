@@ -79,6 +79,31 @@ jobs:
           if grep -E "SCRIPT ERROR|ERROR:" /tmp/route-capture.log; then exit 1; fi
           exit "$result"
 
+      - name: Verify distinct portrait screenshots
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import hashlib
+          import pathlib
+          import struct
+          files = sorted(pathlib.Path("artifacts").glob("*.png"))
+          expected = 6
+          if len(files) != expected:
+              raise SystemExit(f"Expected {expected} screenshots, found {len(files)}")
+          hashes = {}
+          for path in files:
+              data = path.read_bytes()
+              digest = hashlib.sha256(data).hexdigest()
+              hashes[path.name] = digest
+              width, height = struct.unpack(">II", data[16:24])
+              if (width, height) != (720, 1280):
+                  raise SystemExit(f"{path.name}: expected 720x1280, got {width}x{height}")
+          if len(set(hashes.values())) != expected:
+              raise SystemExit("Screenshot hashes are not unique; capture states may have been reused")
+          for name, digest in hashes.items():
+              print(f"{name} SHA256={digest}")
+          print("SCREENSHOT_COUNT=6 UNIQUE_HASHES=6 RESOLUTION=720x1280")
+
       - name: Upload route inspection image
         uses: actions/upload-artifact@v4
         with:
