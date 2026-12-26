@@ -171,7 +171,7 @@ Ketentuan:
 - **Phase 1 implementation telah diotorisasi pada 2026-12-26 berdasarkan BL-046**; pekerjaan dimulai bertahap dalam batas Core Prototype.
 
 
-Dokumen UI/UX & Viewer Experience Design telah dibuat sebagai WORKING DRAFT untuk memetakan alur penonton, prioritas informasi, kebutuhan wireframe, dan batas keterbacaan mobile. Dokumen ini bukan desain final dan tidak mengubah status HOLD.
+Dokumen UI/UX & Viewer Experience Design telah dibuat sebagai WORKING DRAFT untuk memetakan alur penonton, prioritas informasi, kebutuhan wireframe, dan batas keterbacaan mobile. Dokumen ini bukan desain final dan tidak memperluas otorisasi implementasi Core Prototype.
 
 Status berikut mencerminkan rekonsiliasi dokumentasi terakhir:
 
