@@ -34,7 +34,7 @@ func _build_environment() -> void:
 	_add_box(self, "GarageApron", Vector3(0, -0.06, 0), Vector3(13.5, 0.18, 10), Color(0.43, 0.45, 0.43))
 	_add_box(self, "RearPublicRoad", Vector3(0, -0.08, -12.0), Vector3(21, 0.12, 3.8), Color(0.10, 0.12, 0.14))
 	_add_box(self, "RoadEdgeLeft", Vector3(0, 0.0, -14.05), Vector3(21, 0.08, 0.12), Color(0.78, 0.72, 0.55))
-	_add_box(self, "RoadEdgeRight", Vector3(0, 0.0, -9.95), Vector3(27, 0.08, 0.12), Color(0.78, 0.72, 0.55))
+	_add_box(self, "RoadEdgeRight", Vector3(0, 0.0, -9.95), Vector3(21, 0.08, 0.12), Color(0.78, 0.72, 0.55))
 	for x in [-8.0, -4.0, 0.0, 4.0, 8.0]:
 		_add_box(self, "RoadDash", Vector3(x, 0.01, -12.0), Vector3(1.8, 0.025, 0.09), Color(0.88, 0.84, 0.69))
 
@@ -68,7 +68,7 @@ func _build_environment() -> void:
 func _build_camera_and_lighting() -> void:
 	var camera := Camera3D.new()
 	camera.name = "ElevatedThreeQuarterCamera"
-	camera.position = Vector3(10.5, 12.5, 23.0)
+	camera.position = Vector3(10.5, 17.5, 23.0)
 	camera.fov = 42.0
 	camera.current = true
 	add_child(camera)
