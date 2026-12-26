@@ -10,6 +10,9 @@ const GARAGE_HALF_WIDTH := GARAGE_WIDTH * 0.5
 const GARAGE_HALF_DEPTH := GARAGE_DEPTH * 0.5
 const ROOF_UNDERSIDE_Y := 7.05
 const ROOF_TOP_Y := 7.3
+const CAMERA_POSITION := Vector3(8.5, 5.7, 7.8)
+const CAMERA_TARGET := Vector3(0.0, 1.35, -1.0)
+const SOLID_STRUCTURE_COUNT := 13
 
 # Route order is continuous and forward-facing: rear/right road -> bay -> left-side road.
 const ENTRY_POINT := Vector3(16.0, 0.12, -14.0)
@@ -105,11 +108,11 @@ func _build_environment() -> void:
 func _build_camera_and_lighting() -> void:
 	var camera := Camera3D.new()
 	camera.name = "InteriorThreeQuarterCamera"
-	camera.position = Vector3(8.5, 5.7, 7.8)
+	camera.position = CAMERA_POSITION
 	camera.fov = 54.0
 	camera.current = true
 	add_child(camera)
-	camera.look_at(Vector3(0.0, 1.35, -1.0), Vector3.UP)
+	camera.look_at(CAMERA_TARGET, Vector3.UP)
 
 	var sun := DirectionalLight3D.new()
 	sun.name = "WarmLateAfternoonLight"

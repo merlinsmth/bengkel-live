@@ -17,6 +17,14 @@ func _capture() -> void:
 		quit(1)
 		return
 	garage.get_node("LocalSimulatorUI").visible = false
+	var collision_count := 0
+	for child in garage.get_children():
+		if child is StaticBody3D:
+			collision_count += 1
+	if collision_count < GarageController.SOLID_STRUCTURE_COUNT:
+		push_error("Expected %d structural collision bodies; found %d." % [GarageController.SOLID_STRUCTURE_COUNT, collision_count])
+		quit(1)
+		return
 	var full_result := _save_frame("01-full-interior-garage.png")
 	if full_result != OK:
 		push_error("Failed to save full garage screenshot: %d" % full_result)

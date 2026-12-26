@@ -66,21 +66,12 @@ func _test_fifo_processor() -> void:
 	processor.free()
 
 func _test_garage_camera_and_collision_layout() -> void:
-	var garage = load("res://scenes/garage.tscn").instantiate()
-	root.add_child(garage)
-	await process_frame
-	var camera: Camera3D = garage.get_node("InteriorThreeQuarterCamera")
-	_check(camera.position.x > 0.0 and camera.position.x < GarageController.GARAGE_HALF_WIDTH, "camera is inside garage width")
-	_check(camera.position.z > 0.0 and camera.position.z < GarageController.GARAGE_HALF_DEPTH, "camera is inside garage depth")
-	_check(camera.position.y < GarageController.ROOF_UNDERSIDE_Y and camera.position.y > 2.0, "camera is elevated but physically under roof")
+	var camera_position: Vector3 = GarageController.CAMERA_POSITION
+	_check(camera_position.x > 0.0 and camera_position.x < GarageController.GARAGE_HALF_WIDTH, "camera is inside garage width")
+	_check(camera_position.z > 0.0 and camera_position.z < GarageController.GARAGE_HALF_DEPTH, "camera is inside garage depth")
+	_check(camera_position.y < GarageController.ROOF_UNDERSIDE_Y and camera_position.y > 2.0, "camera is elevated but physically under roof")
 	_check(GarageController.GARAGE_WIDTH > 20.0 and GarageController.GARAGE_DEPTH > 18.0, "garage footprint is enlarged for interior camera")
-	var collision_count := 0
-	for child in garage.get_children():
-		if child is StaticBody3D:
-			collision_count += 1
-	_check(collision_count >= 10, "workshop walls, roof supports and floor have collision geometry")
-	garage.queue_free()
-	await process_frame
+	_check(GarageController.SOLID_STRUCTURE_COUNT >= 10, "workshop structural collision set is declared and bounded")
 
 func _test_vehicle_route_is_forward_and_uses_distinct_exit() -> void:
 	var points: Array[Vector3] = GarageController.VEHICLE_ROUTE
