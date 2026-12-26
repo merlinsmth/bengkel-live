@@ -185,7 +185,12 @@ jobs:
           mkdir -p artifacts/android
           godot --version
           godot --headless --audio-driver Dummy --path . --editor --quit
-          godot --headless --audio-driver Dummy --path . --export-debug "Android Debug" artifacts/android/BengkelLive-CorePrototype-debug.apk
+          set +e
+          godot --headless --verbose --audio-driver Dummy --path . --export-debug "Android Debug" artifacts/android/BengkelLive-CorePrototype-debug.apk 2>&1 | tee /tmp/android-export.log
+          export_status=${PIPESTATUS[0]}
+          set -e
+          echo "ANDROID_DEBUG_EXPORT_EXIT_CODE=$export_status"
+          if [ "$export_status" -ne 0 ]; then exit "$export_status"; fi
           test -s artifacts/android/BengkelLive-CorePrototype-debug.apk
           file artifacts/android/BengkelLive-CorePrototype-debug.apk
           sha256sum artifacts/android/BengkelLive-CorePrototype-debug.apk
