@@ -11,7 +11,7 @@ func _capture() -> void:
 	garage._on_arrival_pressed()
 	await create_timer(2.4).timeout
 	var service_result := _save_frame("garage-route-service-bay.png")
-	await create_timer(3.2).timeout
+	await create_timer(4.3).timeout
 	var exit_result := _save_frame("garage-route-exit.png")
 	if service_result == OK and exit_result == OK:
 		print("GARAGE_ROUTE_SCREENSHOTS=artifacts/garage-route-service-bay.png, artifacts/garage-route-exit.png")
