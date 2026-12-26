@@ -8,9 +8,9 @@ const GARAGE_HALF_WIDTH := GARAGE_WIDTH * 0.5
 const GARAGE_HALF_DEPTH := GARAGE_DEPTH * 0.5
 const ROOF_UNDERSIDE_Y := 11.25
 const ROOF_TOP_Y := 11.5
-const CAMERA_POSITION := Vector3(13.0, 8.5, 11.0)
-const CAMERA_TARGET := Vector3(4.0, 1.4, -10.0)
-const CAMERA_FOV := 52.0
+const CAMERA_POSITION := Vector3(11.0, 8.5, 9.0)
+const CAMERA_TARGET := Vector3(3.5, 1.4, -9.5)
+const CAMERA_FOV := 50.0
 const SOLID_STRUCTURE_COUNT := 12
 
 const REAR_WALL_Z := -14.85

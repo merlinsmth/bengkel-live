@@ -88,6 +88,14 @@ func _build_environment() -> void:
 		_add_box(self, "BayLongLine", line_position, Vector3(25.0, 0.025, 0.08), Color(0.94, 0.68, 0.24), false, PI / 4.0)
 	_add_box(self, "ServiceWorkZoneFront", Vector3(-3.0, 0.075, -2.0), Vector3(5.0, 0.025, 2.2), Color(0.22, 0.31, 0.32))
 	_add_box(self, "ServiceWorkZoneRear", Vector3(3.0, 0.075, -10.0), Vector3(5.0, 0.025, 2.2), Color(0.22, 0.31, 0.32))
+	_add_box(self, "ServiceWorkZoneThird", Vector3(-3.0, 0.075, -10.0), Vector3(4.0, 0.025, 2.0), Color(0.22, 0.31, 0.32))
+
+	# Low-poly workshop equipment defines useful perimeter zones without narrowing the vehicle lane.
+	_add_box(self, "ToolCabinetRearLeft", Vector3(-14.0, 0.9, -11.0), Vector3(2.2, 1.8, 1.0), Color(0.68, 0.24, 0.16))
+	_add_box(self, "WorkbenchFrontLeft", Vector3(-13.0, 0.65, 11.0), Vector3(3.4, 1.3, 1.4), Color(0.30, 0.34, 0.37))
+	_add_box(self, "PartsCabinetFrontRight", Vector3(14.0, 0.9, 9.0), Vector3(2.2, 1.8, 1.0), Color(0.18, 0.34, 0.48))
+	_add_box(self, "OverheadLightFront", Vector3(0.0, 10.85, 8.0), Vector3(8.0, 0.18, 0.55), Color(1.0, 0.82, 0.48))
+	_add_box(self, "OverheadLightRear", Vector3(0.0, 10.85, -8.0), Vector3(8.0, 0.18, 0.55), Color(1.0, 0.82, 0.48))
 
 	# Clear visual markers for the two distinct openings.
 	_add_box(self, "EntryThreshold", Vector3(9.0, 0.055, -14.2), Vector3(8.0, 0.025, 0.12), Color(0.32, 0.75, 0.58))
