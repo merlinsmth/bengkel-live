@@ -2,9 +2,8 @@ extends Node3D
 
 const EventProcessorScript = preload("res://scripts/core/event_processor.gd")
 const VehicleActorScript = preload("res://scripts/vehicles/vehicle_actor.gd")
-
-# The workshop is one coordinated footprint; the camera sits beneath this roof.
 const Layout = preload("res://scripts/garage_layout.gd")
+
 const GARAGE_WIDTH = Layout.GARAGE_WIDTH
 const GARAGE_DEPTH = Layout.GARAGE_DEPTH
 const GARAGE_HALF_WIDTH = Layout.GARAGE_HALF_WIDTH
@@ -15,6 +14,8 @@ const CAMERA_POSITION = Layout.CAMERA_POSITION
 const CAMERA_TARGET = Layout.CAMERA_TARGET
 const SOLID_STRUCTURE_COUNT = Layout.SOLID_STRUCTURE_COUNT
 const VEHICLE_ROUTE = Layout.VEHICLE_ROUTE
+
+@export var show_route_debug := false
 
 var _event_processor
 var _active_vehicle
@@ -33,84 +34,82 @@ func _ready() -> void:
 	add_child(_event_processor)
 	_event_processor.event_ready.connect(_on_event_ready)
 	_event_processor.event_result.connect(_on_event_result)
+	if show_route_debug:
+		_build_route_debug()
 	_set_status("Ready. Submit a local vehicle_arrival event.")
 	_update_queue_label()
 
 func _build_environment() -> void:
-	_add_box(self, "Ground", Vector3(0, -0.30, -1.0), Vector3(42, 0.4, 42), Color(0.29, 0.34, 0.32))
+	_add_box(self, "Ground", Vector3(0, -0.30, -1.0), Vector3(52, 0.4, 52), Color(0.29, 0.34, 0.32))
 	_add_box(self, "GarageFloor", Vector3(0, -0.06, 0), Vector3(GARAGE_WIDTH, 0.18, GARAGE_DEPTH), Color(0.43, 0.45, 0.43), true)
-	_add_box(self, "GarageApron", Vector3(0, -0.035, 0), Vector3(24.8, 0.10, 20.8), Color(0.47, 0.48, 0.44))
 
-	# Public circulation is behind and along the left side only; no road in front.
-	_add_box(self, "RearPublicRoad", Vector3(0, -0.08, -15.5), Vector3(39, 0.12, 4.2), Color(0.10, 0.12, 0.14))
-	_add_box(self, "LeftSidePublicRoad", Vector3(-16.5, -0.08, -1.0), Vector3(4.2, 0.12, 29.0), Color(0.10, 0.12, 0.14))
-	_add_box(self, "RearRoadEdge", Vector3(0, 0.0, -17.7), Vector3(39, 0.08, 0.12), Color(0.78, 0.72, 0.55))
-	_add_box(self, "SideRoadEdgeOuter", Vector3(-18.7, 0.0, -1.0), Vector3(0.12, 29.0, 0.08), Color(0.78, 0.72, 0.55))
-	for x in [-15.0, -10.0, -5.0, 0.0, 5.0, 10.0, 15.0]:
-		_add_box(self, "RearRoadDash", Vector3(x, 0.01, -15.5), Vector3(2.0, 0.025, 0.09), Color(0.88, 0.84, 0.69))
+	# Rear and left-side circulation only. No public road across the camera-facing front.
+	_add_box(self, "RearPublicRoad", Vector3(0, -0.08, -22.0), Vector3(43, 0.12, 4.0), Color(0.10, 0.12, 0.14))
+	_add_box(self, "LeftSidePublicRoad", Vector3(-22.0, -0.08, 0), Vector3(4.0, 0.12, 39.0), Color(0.10, 0.12, 0.14))
+	_add_box(self, "RearRoadEdge", Vector3(0, 0.0, -24.1), Vector3(43, 0.08, 0.12), Color(0.78, 0.72, 0.55))
+	_add_box(self, "SideRoadEdge", Vector3(-24.1, 0.0, 0), Vector3(0.12, 39.0, 0.08), Color(0.78, 0.72, 0.55))
 
-	# Large semi-outdoor canopy. Open camera-facing side keeps the service activity readable.
+	# High, broad canopy; the camera is inside its footprint and below its underside.
 	_add_box(self, "CanopyRoof", Vector3(0, ROOF_TOP_Y, 0), Vector3(GARAGE_WIDTH, 0.5, GARAGE_DEPTH), Color(0.18, 0.25, 0.28), true)
-	_add_box(self, "RearWallLeft", Vector3(-7.0, 2.0, -10.85), Vector3(12.0, 4.0, 0.3), Color(0.67, 0.62, 0.53), true)
-	_add_box(self, "RearWallCenter", Vector3(3.0, 2.0, -10.85), Vector3(7.0, 4.0, 0.3), Color(0.67, 0.62, 0.53), true)
-	# Rear/right corner remains open for the vehicle entrance.
-	_add_box(self, "RightWallRear", Vector3(12.85, 2.0, -10.0), Vector3(0.3, 2.0, 4.0), Color(0.58, 0.60, 0.56), true)
-	_add_box(self, "RightWallFront", Vector3(12.85, 2.0, 3.0), Vector3(0.3, 4.0, 16.0), Color(0.58, 0.60, 0.56), true)
-	# Left-side opening at the forward end is the distinct exit.
-	_add_box(self, "LeftWallRear", Vector3(-12.85, 2.0, -10.0), Vector3(0.3, 4.0, 2.0), Color(0.58, 0.60, 0.56), true)
-	_add_box(self, "LeftWallFront", Vector3(-12.85, 2.0, 3.5), Vector3(0.3, 4.0, 15.0), Color(0.58, 0.60, 0.56), true)
 
-	# Four perimeter supports are kept outside the vehicle corridor.
+	# Rear wall is split around the rear/right entrance (x=9 at z=-15).
+	_add_box(self, "RearWallLeft", Vector3(-6.5, 2.75, REAR_WALL_Z), Vector3(23.0, 5.5, 0.3), Color(0.67, 0.62, 0.53), true)
+	_add_box(self, "RearWallRight", Vector3(15.5, 2.75, REAR_WALL_Z), Vector3(5.0, 5.5, 0.3), Color(0.67, 0.62, 0.53), true)
+
+	# Right side remains mostly open; the left wall has a separate exit opening at z=12.
+	_add_box(self, "RightWallRear", Vector3(17.85, 2.75, -7.0), Vector3(0.3, 5.5, 16.0), Color(0.58, 0.60, 0.56), true)
+	_add_box(self, "RightWallFront", Vector3(17.85, 2.75, 11.5), Vector3(0.3, 5.5, 7.0), Color(0.58, 0.60, 0.56), true)
+	_add_box(self, "LeftWallRear", Vector3(-17.85, 2.75, -3.5), Vector3(0.3, 5.5, 23.0), Color(0.58, 0.60, 0.56), true)
+
+	# Perimeter supports are kept away from both the diagonal vehicle corridor and openings.
 	for support_position in [
-		Vector3(-12.0, 3.5, -10.0),
-		Vector3(12.0, 3.5, 10.0),
-		Vector3(-12.0, 3.5, 10.0)
+		Vector3(-17.0, 4.5, -13.0),
+		Vector3(17.0, 4.5, -13.0),
+		Vector3(17.0, 4.5, 13.0),
+		Vector3(-17.0, 4.5, 4.0)
 	]:
-		_add_box(self, "PerimeterCanopyPost", support_position, Vector3(0.38, 7.0, 0.38), Color(0.23, 0.29, 0.31), true)
-	_add_box(self, "RearCanopyBeam", Vector3(0, 6.8, -10.0), Vector3(24.0, 0.42, 0.42), Color(0.23, 0.29, 0.31), true)
-	_add_box(self, "LeftCanopyBeam", Vector3(-12.0, 6.8, 0), Vector3(0.42, 0.42, 20.0), Color(0.23, 0.29, 0.31), true)
-	_add_box(self, "RightCanopyBeam", Vector3(12.0, 6.8, 0), Vector3(0.42, 0.42, 20.0), Color(0.23, 0.29, 0.31), true)
+		_add_box(self, "PerimeterCanopyPost", support_position, Vector3(0.42, 9.0, 0.42), Color(0.23, 0.29, 0.31), true)
+	_add_box(self, "RearCanopyBeam", Vector3(0, 9.0, -14.0), Vector3(35.0, 0.45, 0.45), Color(0.23, 0.29, 0.31), true)
+	_add_box(self, "LeftCanopyBeam", Vector3(-17.0, 9.0, 0), Vector3(0.45, 0.45, 29.0), Color(0.23, 0.29, 0.31), true)
+	_add_box(self, "RightCanopyBeam", Vector3(17.0, 9.0, 0), Vector3(0.45, 0.45, 29.0), Color(0.23, 0.29, 0.31), true)
 
-	# Large, open service bay with clear space around the vehicle.
-	_add_box(self, "ServiceBay", Vector3(0, 0.045, 0), Vector3(8.4, 0.035, 11.0), Color(0.31, 0.35, 0.36))
-	for x in [-4.1, 4.1]:
-		_add_box(self, "BayLine", Vector3(x, 0.08, 0), Vector3(0.09, 0.025, 10.8), Color(0.94, 0.68, 0.24))
-	for z in [-5.35, 5.35]:
-		_add_box(self, "BayEndLine", Vector3(0, 0.08, z), Vector3(8.2, 0.025, 0.09), Color(0.94, 0.68, 0.24))
-	_add_box(self, "ServicePitMarker", Vector3(0, 0.085, -3.6), Vector3(5.8, 0.025, 0.08), Color(0.93, 0.85, 0.65))
+	# Diagonal service bay aligned to the straight circulation axis (local +Z faces southwest).
+	_add_box(self, "ServiceBay", Vector3(0, 0.045, -6.0), Vector3(25.0, 0.035, 11.0), Color(0.31, 0.35, 0.36), false, -PI / 4.0)
+	for offset in [-5.2, 5.2]:
+		_add_box(self, "BayLongLine", Vector3(0, 0.08, -6.0), Vector3(25.0, 0.025, 0.08), Color(0.94, 0.68, 0.24), false, -PI / 4.0)
+	_add_box(self, "ServiceWorkZoneFront", Vector3(-3.0, 0.075, -2.0), Vector3(5.0, 0.025, 2.2), Color(0.22, 0.31, 0.32))
+	_add_box(self, "ServiceWorkZoneRear", Vector3(3.0, 0.075, -10.0), Vector3(5.0, 0.025, 2.2), Color(0.22, 0.31, 0.32))
 
-	# Lane markings clarify the distinct right/rear entrance and left/side exit.
-	_add_box(self, "EntryLane", Vector3(13.8, -0.005, -10.5), Vector3(3.4, 0.08, 8.0), Color(0.20, 0.23, 0.24))
-	_add_box(self, "ExitLane", Vector3(-14.2, -0.005, -10.8), Vector3(3.4, 0.08, 8.0), Color(0.20, 0.23, 0.24))
-	_add_box(self, "EntryArrow", Vector3(12.0, 0.055, -8.7), Vector3(0.14, 0.025, 1.3), Color(0.32, 0.75, 0.58))
-	_add_box(self, "ExitArrow", Vector3(-12.0, 0.055, -7.0), Vector3(0.14, 0.025, 1.3), Color(0.95, 0.66, 0.28))
+	# Clear visual markers for the two distinct openings.
+	_add_box(self, "EntryThreshold", Vector3(9.0, 0.055, -14.2), Vector3(8.0, 0.025, 0.12), Color(0.32, 0.75, 0.58))
+	_add_box(self, "ExitThreshold", Vector3(-17.2, 0.055, 12.0), Vector3(0.12, 8.0, 0.025), Color(0.95, 0.66, 0.28))
 
-	# Reserved host/comment staging remains modest and outside the service-bay footprint.
-	_add_box(self, "HostPlaceholderPlatform", Vector3(8.2, 0.28, 4.0), Vector3(2.5, 0.55, 2.0), Color(0.31, 0.35, 0.39))
-	_add_box(self, "CommentAreaPlaceholder", Vector3(-8.2, 0.18, 4.2), Vector3(2.5, 0.28, 2.0), Color(0.25, 0.30, 0.34))
+	# Reserved host/comment zones remain outside the diagonal service corridor.
+	_add_box(self, "HostPlaceholderPlatform", Vector3(9.0, 0.28, 6.0), Vector3(3.0, 0.55, 2.5), Color(0.31, 0.35, 0.39))
+	_add_box(self, "CommentAreaPlaceholder", Vector3(-8.0, 0.18, 8.0), Vector3(3.0, 0.28, 2.5), Color(0.25, 0.30, 0.34))
 
 func _build_camera_and_lighting() -> void:
 	var camera := Camera3D.new()
 	camera.name = "InteriorThreeQuarterCamera"
 	camera.position = CAMERA_POSITION
-	camera.fov = 54.0
+	camera.fov = Layout.CAMERA_FOV
 	camera.current = true
 	add_child(camera)
 	camera.look_at(CAMERA_TARGET, Vector3.UP)
 
 	var sun := DirectionalLight3D.new()
 	sun.name = "WarmLateAfternoonLight"
-	sun.rotation_degrees = Vector3(-48, -32, 0)
+	sun.rotation_degrees = Vector3(-42, -32, 0)
 	sun.light_energy = 1.15
 	sun.light_color = Color(1.0, 0.78, 0.57)
 	add_child(sun)
 
 	var canopy_light := OmniLight3D.new()
 	canopy_light.name = "GaragePracticalLight"
-	canopy_light.position = Vector3(0, 5.8, 0.5)
+	canopy_light.position = Vector3(0, 7.7, -4.0)
 	canopy_light.light_color = Color(1.0, 0.78, 0.52)
-	canopy_light.light_energy = 1.3
-	canopy_light.omni_range = 17.0
+	canopy_light.light_energy = 1.5
+	canopy_light.omni_range = 22.0
 	add_child(canopy_light)
 
 	var environment := WorldEnvironment.new()
@@ -122,6 +121,45 @@ func _build_camera_and_lighting() -> void:
 	world.ambient_light_energy = 0.7
 	environment.environment = world
 	add_child(environment)
+
+func _build_route_debug() -> void:
+	# Explicitly opt-in debug-only path visualization; absent from normal presentation.
+	for index in range(Layout.VEHICLE_ROUTE.size()):
+		var marker := MeshInstance3D.new()
+		marker.name = "RouteDebugWaypoint_%02d" % index
+		var sphere := SphereMesh.new()
+		sphere.radius = 0.22
+		sphere.height = 0.44
+		marker.mesh = sphere
+		marker.position = Layout.VEHICLE_ROUTE[index] + Vector3.UP * 0.25
+		marker.material_override = _debug_material(Color(0.15, 0.95, 0.55))
+		add_child(marker)
+		if index > 0:
+			var start: Vector3 = Layout.VEHICLE_ROUTE[index - 1] + Vector3.UP * 0.18
+			var finish: Vector3 = Layout.VEHICLE_ROUTE[index] + Vector3.UP * 0.18
+			var delta := finish - start
+			var line := MeshInstance3D.new()
+			line.name = "RouteDebugSegment_%02d" % index
+			var cylinder := CylinderMesh.new()
+			cylinder.top_radius = 0.07
+			cylinder.bottom_radius = 0.07
+			cylinder.height = delta.length()
+			line.mesh = cylinder
+			line.position = (start + finish) * 0.5
+			line.look_at(finish, Vector3.UP)
+			line.rotate_object_local(Vector3.RIGHT, PI / 2.0)
+			line.material_override = _debug_material(Color(1.0, 0.82, 0.12))
+			add_child(line)
+
+func _debug_material(color: Color) -> StandardMaterial3D:
+	var material := StandardMaterial3D.new()
+	material.albedo_color = color
+	emission_enabled(material, color)
+	return material
+
+func emission_enabled(material: StandardMaterial3D, color: Color) -> void:
+	material.emission_enabled = true
+	material.emission = color
 
 func _build_operator_ui() -> void:
 	var canvas := CanvasLayer.new()
@@ -158,7 +196,7 @@ func _build_operator_ui() -> void:
 	invalid_button.pressed.connect(_on_invalid_pressed)
 	layout.add_child(invalid_button)
 	var hint := Label.new()
-	hint.text = "Rear/right entrance → service bay → left-side exit."
+	hint.text = "Rear/right entry → straight service lane → separate left-side exit."
 	hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	layout.add_child(hint)
 
@@ -209,7 +247,7 @@ func _on_event_ready(event: Dictionary) -> void:
 	_active_vehicle = vehicle
 	vehicle.lifecycle_finished.connect(_on_vehicle_finished)
 	vehicle.start_route(VEHICLE_ROUTE.duplicate())
-	_set_status("Accepted %s — entering from rear/right, exiting forward at left side." % String(event["event_id"]))
+	_set_status("Accepted %s — straight diagonal route, separate forward exit." % String(event["event_id"]))
 	_update_queue_label()
 
 func _on_vehicle_finished(instance_id: String, final_state: String) -> void:
@@ -232,13 +270,14 @@ func _set_status(message: String) -> void:
 	if is_instance_valid(_status_label):
 		_status_label.text = message
 
-func _add_box(parent: Node3D, node_name: String, position: Vector3, size: Vector3, color: Color, solid: bool = false) -> MeshInstance3D:
+func _add_box(parent: Node3D, node_name: String, position: Vector3, size: Vector3, color: Color, solid: bool = false, yaw: float = 0.0) -> MeshInstance3D:
 	var mesh_instance := MeshInstance3D.new()
 	mesh_instance.name = node_name
 	var box := BoxMesh.new()
 	box.size = size
 	mesh_instance.mesh = box
 	mesh_instance.position = position
+	mesh_instance.rotation.y = yaw
 	var material := StandardMaterial3D.new()
 	material.albedo_color = color
 	material.roughness = 0.88
@@ -248,6 +287,7 @@ func _add_box(parent: Node3D, node_name: String, position: Vector3, size: Vector
 		var static_body := StaticBody3D.new()
 		static_body.name = "%sCollision" % node_name
 		static_body.position = position
+		static_body.rotation.y = yaw
 		var collision := CollisionShape3D.new()
 		var collision_box := BoxShape3D.new()
 		collision_box.size = size

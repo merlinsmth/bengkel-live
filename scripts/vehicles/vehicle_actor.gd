@@ -1,4 +1,3 @@
-class_name VehicleActor
 extends Node3D
 
 signal lifecycle_finished(vehicle_instance_id: String, final_state: String)
@@ -9,8 +8,9 @@ const STATE_SERVICING := "servicing"
 const STATE_LEAVING := "leaving"
 const STATE_COMPLETED := "completed"
 const STATE_FAILED := "failed"
-const SERVICE_ROUTE_INDEX := 3
-const LOCAL_FORWARD_AXIS := Vector3(0.0, 0.0, 1.0) # Placeholder vehicle nose points along local +Z.
+const GarageLayout = preload("res://scripts/garage_layout.gd")
+const SERVICE_ROUTE_INDEX := GarageLayout.SERVICE_ROUTE_INDEX
+const LOCAL_FORWARD_AXIS := Vector3(0.0, 0.0, 1.0)
 
 var vehicle_instance_id := ""
 var state := STATE_WAITING
@@ -19,6 +19,11 @@ var route_segment_index := 0
 var _route_points: Array = []
 var _cleanup_done := false
 var _movement_tween: Tween
+
+static func heading_for_segment(start: Vector3, finish: Vector3) -> float:
+	var direction := finish - start
+	direction.y = 0.0
+	return atan2(direction.x, direction.z)
 
 func configure(instance_id: String) -> void:
 	vehicle_instance_id = instance_id
@@ -30,6 +35,8 @@ func start_route(route_points: Array) -> void:
 	_route_points = route_points.duplicate()
 	global_position = _route_points[0]
 	route_segment_index = 1
+	# Set the initial nose direction before movement; never rotate in place at spawn.
+	rotation.y = heading_for_segment(_route_points[0], _route_points[1])
 	if not _transition(STATE_ENTERING):
 		fail_lifecycle()
 		return
@@ -46,10 +53,11 @@ func _move_to_next_route_point() -> void:
 	if direction.length_squared() < 0.0001:
 		_on_route_segment_completed()
 		return
-	var target_yaw := atan2(direction.x, direction.z)
-	var duration := clampf(direction.length() / 5.0, 0.65, 1.5)
+	var target_yaw := heading_for_segment(global_position, target)
+	var duration := clampf(direction.length() / 5.0, 0.65, 3.0)
 	_movement_tween = create_tween()
-	_movement_tween.tween_property(self, "rotation:y", target_yaw, 0.38).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	if absf(wrapf(target_yaw - rotation.y, -PI, PI)) > 0.015:
+		_movement_tween.tween_property(self, "rotation:y", target_yaw, 0.32).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	_movement_tween.tween_property(self, "global_position", target, duration).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	_movement_tween.tween_callback(_on_route_segment_completed)
 
@@ -83,7 +91,6 @@ func fail_lifecycle() -> void:
 		_cleanup()
 		return
 	if state == STATE_WAITING:
-		# Waiting-state withdrawal is explicitly unresolved in P1-06.
 		return
 	_transition(STATE_FAILED)
 	_invalidate_session()
@@ -123,7 +130,7 @@ func _cleanup() -> void:
 	queue_free()
 
 func _build_placeholder_vehicle() -> void:
-	# Explicit visual nose at local +Z removes ambiguity in the forward-axis convention.
+	# Visual nose is local +Z; headlights/hood are front, tail lamps are rear.
 	var body := MeshInstance3D.new()
 	body.name = "PlaceholderCarBody"
 	var body_mesh := BoxMesh.new()

@@ -20,54 +20,61 @@ func _capture() -> void:
 	for child in garage.get_children():
 		if child is StaticBody3D:
 			collision_count += 1
-	if collision_count < GarageLayout.SOLID_STRUCTURE_COUNT:
+	if collision_count != GarageLayout.SOLID_STRUCTURE_COUNT:
 		push_error("Expected %d structural collision bodies; found %d." % [GarageLayout.SOLID_STRUCTURE_COUNT, collision_count])
 		quit(1)
 		return
-
+	var full_result := _save_frame("01-full-workshop-interior.png")
 	garage._on_arrival_pressed()
 	garage.get_node("LocalSimulatorUI").visible = false
-	var actor = await _wait_for_vehicle(garage, func(vehicle): return vehicle.state == VehicleActor.STATE_ENTERING and vehicle.route_segment_index >= 3 and vehicle.global_position.x < 1.5, 600)
+
+	var actor = await _wait_for_vehicle(garage, func(vehicle): return vehicle.state == VehicleActor.STATE_ENTERING and vehicle.global_position.x > 11.0, 600)
 	if actor == null:
-		push_error("Timed out waiting for visible vehicle approach; no approach screenshot submitted.")
+		push_error("Timed out waiting for rear/right approach; screenshot omitted.")
 		quit(1)
 		return
-	var approach_result := _save_frame("02-vehicle-approach-entry.png")
+	var approach_result := _save_frame("02-rear-right-approach.png")
+
+	actor = await _wait_for_vehicle(garage, func(vehicle): return vehicle.state == VehicleActor.STATE_ENTERING and vehicle.global_position.x < 7.0 and vehicle.global_position.x > 1.0, 600)
+	if actor == null:
+		push_error("Timed out waiting for vehicle inside entry corridor; screenshot omitted.")
+		quit(1)
+		return
+	var entering_result := _save_frame("03-entering-workshop.png")
 
 	actor = await _wait_for_vehicle(garage, func(vehicle): return vehicle.state == VehicleActor.STATE_SERVICING, 600)
 	if actor == null:
-		push_error("Timed out waiting for service stage; no service screenshot submitted.")
+		push_error("Timed out waiting for service stage; screenshot omitted.")
 		quit(1)
 		return
-	var full_result := _save_frame("01-full-interior-garage-with-vehicle.png")
-	var service_result := _save_frame("03-vehicle-at-service-bay.png")
+	var service_result := _save_frame("04-correct-service-bay-position.png")
 
-	actor = await _wait_for_vehicle(garage, func(vehicle): return vehicle.state == VehicleActor.STATE_LEAVING and vehicle.route_segment_index >= 5, 600)
+	actor = await _wait_for_vehicle(garage, func(vehicle): return vehicle.state == VehicleActor.STATE_LEAVING and vehicle.global_position.x < -7.0 and vehicle.global_position.x > -16.0, 600)
 	if actor == null:
-		push_error("Timed out waiting for forward departure stage; no departure screenshot submitted.")
+		push_error("Timed out waiting for forward departure stage; screenshot omitted.")
 		quit(1)
 		return
-	var departure_result := _save_frame("04-vehicle-forward-departure.png")
+	var departure_result := _save_frame("05-forward-departure.png")
 
-	actor = await _wait_for_vehicle(garage, func(vehicle): return vehicle.state == VehicleActor.STATE_LEAVING and vehicle.route_segment_index >= 6 and vehicle.global_position.x < -9.0, 600)
+	actor = await _wait_for_vehicle(garage, func(vehicle): return vehicle.state == VehicleActor.STATE_LEAVING and vehicle.global_position.x < -19.0, 600)
 	if actor == null:
-		push_error("Timed out waiting for separate side-exit stage; no exit screenshot submitted.")
+		push_error("Timed out waiting for separate left-side exit; screenshot omitted.")
 		quit(1)
 		return
-	var exit_result := _save_frame("05-vehicle-separate-side-exit.png")
-	if [full_result, approach_result, service_result, departure_result, exit_result].has(FAILED):
+	var exit_result := _save_frame("06-separate-left-side-exit.png")
+
+	var results := [full_result, approach_result, entering_result, service_result, departure_result, exit_result]
+	if results.has(FAILED):
 		push_error("One or more route-stage screenshots could not be saved.")
 		quit(1)
 		return
-	print("GARAGE_CAMERA_INTERIOR_ASSERTION=PASS")
+	print("GARAGE_CAMERA_INSIDE_UNDER_CANOPY=PASS")
 	print("GARAGE_STRUCTURAL_COLLISION_BODIES=%d" % collision_count)
-	print("PORTRAIT_GARAGE_SCREENSHOTS=full_with_vehicle,approach,service,forward_departure,separate_exit")
+	print("PORTRAIT_GARAGE_SCREENSHOTS=full,approach,entering,service,departure,separate_exit")
 	quit(0)
 
 func _camera_is_inside_garage(camera: Camera3D) -> bool:
-	return camera.position.x > 0.0 and camera.position.x < GarageLayout.GARAGE_HALF_WIDTH \
-		and camera.position.z > 0.0 and camera.position.z < GarageLayout.GARAGE_HALF_DEPTH \
-		and camera.position.y < GarageLayout.ROOF_UNDERSIDE_Y
+	return camera.position.x > 0.0 and camera.position.x < GarageLayout.GARAGE_HALF_WIDTH 		and camera.position.z > 0.0 and camera.position.z < GarageLayout.GARAGE_HALF_DEPTH 		and camera.position.y < GarageLayout.ROOF_UNDERSIDE_Y and camera.position.y > 4.0
 
 func _wait_for_vehicle(garage: Node, predicate: Callable, max_frames: int):
 	for _frame in range(max_frames):

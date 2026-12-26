@@ -17,12 +17,12 @@ func _run_tests() -> void:
 	_test_disallowed_source()
 	_test_fifo_processor()
 	_test_garage_camera_and_collision_layout()
-	_test_vehicle_route_is_forward_and_uses_distinct_exit()
+	_test_straight_route_heading_and_clearance()
 	await _test_normal_vehicle_completion()
 	await _test_failure_from_each_active_state()
 	await _test_next_queued_vehicle_after_failure()
 	if _failures == 0:
-		print("PASS: all BENGKEL LIVE core, lifecycle, garage layout and route tests")
+		print("PASS: all BENGKEL LIVE core, lifecycle, spatial layout and route tests")
 		quit(0)
 	else:
 		push_error("FAIL: %d test(s) failed" % _failures)
@@ -69,26 +69,33 @@ func _test_garage_camera_and_collision_layout() -> void:
 	var camera_position: Vector3 = GarageLayout.CAMERA_POSITION
 	_check(camera_position.x > 0.0 and camera_position.x < GarageLayout.GARAGE_HALF_WIDTH, "camera is inside garage width")
 	_check(camera_position.z > 0.0 and camera_position.z < GarageLayout.GARAGE_HALF_DEPTH, "camera is inside garage depth")
-	_check(camera_position.y < GarageLayout.ROOF_UNDERSIDE_Y and camera_position.y > 2.0, "camera is elevated but physically under roof")
-	_check(GarageLayout.GARAGE_WIDTH > 20.0 and GarageLayout.GARAGE_DEPTH > 18.0, "garage footprint is enlarged for interior camera")
-	_check(GarageLayout.SOLID_STRUCTURE_COUNT >= 10, "workshop structural collision set is declared and bounded")
+	_check(camera_position.y < GarageLayout.ROOF_UNDERSIDE_Y and camera_position.y > 4.0, "camera is elevated and physically beneath canopy")
+	_check(GarageLayout.GARAGE_WIDTH >= 34.0 and GarageLayout.GARAGE_DEPTH >= 28.0, "workshop footprint provides expanded interior clearance")
+	_check(GarageLayout.CAMERA_FOV <= 55.0, "portrait framing does not rely on an extreme wide FOV")
+	_check(GarageLayout.SOLID_STRUCTURE_COUNT == 14, "expected structural collision count is explicit")
 
-func _test_vehicle_route_is_forward_and_uses_distinct_exit() -> void:
+func _test_straight_route_heading_and_clearance() -> void:
 	var points: Array[Vector3] = GarageLayout.VEHICLE_ROUTE
-	_check(points.size() == 7, "route includes separate entry, bay approach and exit waypoints")
-	_check(points[1].x > 0.0 and points[1].z < 0.0, "entrance approaches from rear/right")
-	_check(points[3].distance_to(GarageLayout.SERVICE_POINT) < 0.001, "vehicle stops at service bay")
-	_check(points[5].x < 0.0 and points[5].z < 0.0, "exit approaches the separate left-side opening")
-	_check(points[6].x < -GarageLayout.GARAGE_HALF_WIDTH and points[6].z < 0.0, "vehicle leaves through the left-side exit")
-	var entry_crossing_z := _crossing_z_at_x(points[0], points[1], GarageLayout.RIGHT_WALL_X)
-	var exit_crossing_z := _crossing_z_at_x(points[5], points[6], GarageLayout.LEFT_WALL_X)
-	_check(entry_crossing_z > GarageLayout.ENTRY_OPENING_Z_MIN and entry_crossing_z < GarageLayout.ENTRY_OPENING_Z_MAX, "entry route crosses the right wall only through its opening")
-	_check(exit_crossing_z > GarageLayout.EXIT_OPENING_Z_MIN and exit_crossing_z < GarageLayout.EXIT_OPENING_Z_MAX, "exit route crosses the left wall only through its separate opening")
+	_check(points.size() == 5, "route is reduced to five essential points")
+	_check(points[0].x > GarageLayout.GARAGE_HALF_WIDTH and points[0].z < -GarageLayout.GARAGE_HALF_DEPTH, "vehicle approaches from rear/right circulation")
+	_check(points[1].z > GarageLayout.REAR_WALL_Z and points[1].x > GarageLayout.REAR_ENTRY_X_MIN and points[1].x < GarageLayout.REAR_ENTRY_X_MAX, "entry waypoint is inside the designated rear/right opening")
+	_check(points[2].distance_to(GarageLayout.SERVICE_POINT) < 0.001, "vehicle stops at the service bay center")
+	_check(points[3].x == -18.0 and points[3].z > GarageLayout.LEFT_EXIT_Z_MIN and points[3].z < GarageLayout.LEFT_EXIT_Z_MAX, "exit waypoint aligns with separate left-side opening")
+	_check(points[4].x < -GarageLayout.GARAGE_HALF_WIDTH and points[4].z > GarageLayout.GARAGE_HALF_DEPTH, "vehicle leaves through left-side circulation")
+	var reference_heading := VehicleActor.heading_for_segment(points[0], points[1])
 	for index in range(1, points.size()):
 		var direction := (points[index] - points[index - 1]).normalized()
-		var yaw := atan2(direction.x, direction.z)
-		var forward := Vector3(sin(yaw), 0.0, cos(yaw))
-		_check(direction.dot(forward) > 0.999, "route segment %d aligns with vehicle local +Z forward" % index)
+		var heading := VehicleActor.heading_for_segment(points[index - 1], points[index])
+		var forward := Vector3(sin(heading), 0.0, cos(heading))
+		_check(direction.dot(forward) > 0.999, "vehicle +Z front faces travel direction on segment %d" % index)
+		_check(absf(wrapf(heading - reference_heading, -PI, PI)) < 0.002, "route has no unnecessary heading change at segment %d" % index)
+	_check(_crossing_x_at_z(points[0], points[1], GarageLayout.REAR_WALL_Z) > GarageLayout.REAR_ENTRY_X_MIN, "entry crosses rear wall only within its opening")
+	_check(_crossing_z_at_x(points[3], points[4], GarageLayout.LEFT_WALL_X) > GarageLayout.LEFT_EXIT_Z_MIN, "exit crosses left wall only within its opening")
+	_check(absf(points[0].x + points[0].z + 6.0) < 0.001 and absf(points[4].x + points[4].z + 6.0) < 0.001, "route is one continuous straight circulation axis")
+
+func _crossing_x_at_z(start: Vector3, finish: Vector3, z_plane: float) -> float:
+	var amount := (z_plane - start.z) / (finish.z - start.z)
+	return lerpf(start.x, finish.x, amount)
 
 func _crossing_z_at_x(start: Vector3, finish: Vector3, x_plane: float) -> float:
 	var amount := (x_plane - start.x) / (finish.x - start.x)
@@ -108,7 +115,7 @@ func _test_normal_vehicle_completion() -> void:
 	actor.start_route(GarageLayout.VEHICLE_ROUTE.duplicate())
 	await create_timer(1.2, true, false, true).timeout
 	Engine.time_scale = previous_time_scale
-	_check(finished.size() == 1 and finished[0] == VehicleActor.STATE_COMPLETED, "forward route tween and service timer reach completed state")
+	_check(finished.size() == 1 and finished[0] == VehicleActor.STATE_COMPLETED, "straight route and service timer reach completed state")
 	_check(session_active_at_finish.size() == 1 and not session_active_at_finish[0], "normal completion invalidates service session")
 	_check(finished.size() == 1, "normal completion emits lifecycle_finished exactly once")
 
