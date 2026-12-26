@@ -39,11 +39,11 @@ jobs:
           echo "PROJECT_PARSE_EXIT_CODE=$result"
           exit "$result"
 
-      - name: Launch configured main scene headlessly
+      - name: Launch configured main scene with software display
         shell: bash
         run: |
           set +e
-          godot --headless --path . --quit-after 10
+          xvfb-run -a godot --path . --quit-after 10
           result=$?
           echo "MAIN_SCENE_LAUNCH_EXIT_CODE=$result"
           exit "$result"

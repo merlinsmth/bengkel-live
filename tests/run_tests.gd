@@ -62,7 +62,6 @@ func _test_fifo_processor() -> void:
 func _test_normal_vehicle_completion() -> void:
 	var actor = VehicleActor.new()
 	root.add_child(actor)
-	actor.configure("vehicle_normal")
 	var finished: Array[String] = []
 	actor.lifecycle_finished.connect(func(_id: String, final_state: String): finished.append(final_state))
 	var transitions_ok := actor._transition(VehicleActor.STATE_ENTERING)
@@ -78,7 +77,6 @@ func _test_failure_from_each_active_state() -> void:
 	for active_state in [VehicleActor.STATE_ENTERING, VehicleActor.STATE_SERVICING, VehicleActor.STATE_LEAVING]:
 		var actor = VehicleActor.new()
 		root.add_child(actor)
-		actor.configure("vehicle_failure_%s" % active_state)
 		actor.state = active_state
 		var finished: Array[String] = []
 		actor.lifecycle_finished.connect(func(_id: String, final_state: String): finished.append(final_state))
@@ -97,7 +95,6 @@ func _test_next_queued_vehicle_after_failure() -> void:
 	processor.submit(_event("evt_failure_next"))
 	var actor = VehicleActor.new()
 	root.add_child(actor)
-	actor.configure("vehicle_queue_failure")
 	actor.state = VehicleActor.STATE_ENTERING
 	actor.lifecycle_finished.connect(func(_id: String, _state: String): processor.finish_current())
 	actor.fail_lifecycle()

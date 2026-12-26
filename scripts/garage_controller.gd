@@ -66,10 +66,10 @@ func _build_camera_and_lighting() -> void:
 	var camera := Camera3D.new()
 	camera.name = "ElevatedThreeQuarterCamera"
 	camera.position = Vector3(13.0, 11.5, 17.0)
-	camera.look_at(Vector3(0, 1.0, -1.8), Vector3.UP)
 	camera.fov = 48.0
 	camera.current = true
 	add_child(camera)
+	camera.look_at(Vector3(0, 1.0, -1.8), Vector3.UP)
 
 	var sun := DirectionalLight3D.new()
 	sun.name = "WarmLateAfternoonLight"

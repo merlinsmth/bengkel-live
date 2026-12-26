@@ -6,9 +6,9 @@ func _initialize() -> void:
 func _capture() -> void:
 	var garage = load("res://scenes/garage.tscn").instantiate()
 	root.add_child(garage)
-	for _frame in range(5):
+	for _frame in range(8):
 		await process_frame
-	var viewport_image := root.get_viewport().get_texture().get_image()
+	var viewport_image := root.get_texture().get_image()
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path("res://artifacts"))
 	var result := viewport_image.save_png("res://artifacts/garage-route-inspection.png")
 	if result == OK:
