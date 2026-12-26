@@ -36,7 +36,7 @@ func _capture() -> void:
 		quit(1)
 		return
 	garage.get_node("LocalSimulatorUI").visible = false
-	var full_result := _save_frame("01-full-workshop-interior.png")
+	var full_result := await _save_frame("01-full-workshop-interior.png")
 	garage._on_arrival_pressed()
 
 	var actor = await _wait_for_vehicle(garage, func(vehicle): return vehicle.state == VehicleActor.STATE_ENTERING and vehicle.global_position.x > 11.0, 600)
@@ -44,35 +44,35 @@ func _capture() -> void:
 		push_error("Timed out waiting for rear/right approach; screenshot omitted.")
 		quit(1)
 		return
-	var approach_result := _save_frame("02-rear-right-approach.png")
+	var approach_result := await _save_frame("02-rear-right-approach.png")
 
 	actor = await _wait_for_vehicle(garage, func(vehicle): return vehicle.state == VehicleActor.STATE_ENTERING and vehicle.global_position.x < 7.0 and vehicle.global_position.x > 1.0, 600)
 	if actor == null:
 		push_error("Timed out waiting for vehicle inside entry corridor; screenshot omitted.")
 		quit(1)
 		return
-	var entering_result := _save_frame("03-entering-workshop.png")
+	var entering_result := await _save_frame("03-entering-workshop.png")
 
 	actor = await _wait_for_vehicle(garage, func(vehicle): return vehicle.state == VehicleActor.STATE_SERVICING, 600)
 	if actor == null:
 		push_error("Timed out waiting for service stage; screenshot omitted.")
 		quit(1)
 		return
-	var service_result := _save_frame("04-correct-service-bay-position.png")
+	var service_result := await _save_frame("04-correct-service-bay-position.png")
 
 	actor = await _wait_for_vehicle(garage, func(vehicle): return vehicle.state == VehicleActor.STATE_LEAVING and vehicle.global_position.x < -7.0 and vehicle.global_position.x > -16.0, 600)
 	if actor == null:
 		push_error("Timed out waiting for forward departure stage; screenshot omitted.")
 		quit(1)
 		return
-	var departure_result := _save_frame("05-forward-departure.png")
+	var departure_result := await _save_frame("05-forward-departure.png")
 
 	actor = await _wait_for_vehicle(garage, func(vehicle): return vehicle.state == VehicleActor.STATE_LEAVING and vehicle.global_position.x < -19.0, 600)
 	if actor == null:
 		push_error("Timed out waiting for separate left-side exit; screenshot omitted.")
 		quit(1)
 		return
-	var exit_result := _save_frame("06-separate-left-side-exit.png")
+	var exit_result := await _save_frame("06-separate-left-side-exit.png")
 
 	var results := [full_result, approach_result, entering_result, service_result, departure_result, exit_result]
 	if results.has(FAILED):
@@ -100,6 +100,7 @@ func _wait_for_vehicle(garage: Node, predicate: Callable, max_frames: int):
 	return null
 
 func _save_frame(file_name: String) -> int:
+	await RenderingServer.frame_post_draw
 	var viewport_image := root.get_texture().get_image()
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path("res://artifacts"))
 	return viewport_image.save_png("res://artifacts/%s" % file_name)
