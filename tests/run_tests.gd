@@ -72,7 +72,7 @@ func _test_garage_camera_and_collision_layout() -> void:
 	_check(camera_position.y < GarageLayout.ROOF_UNDERSIDE_Y and camera_position.y > 4.0, "camera is elevated and physically beneath canopy")
 	_check(GarageLayout.GARAGE_WIDTH >= 34.0 and GarageLayout.GARAGE_DEPTH >= 28.0, "workshop footprint provides expanded interior clearance")
 	_check(GarageLayout.CAMERA_FOV <= 55.0, "portrait framing does not rely on an extreme wide FOV")
-	_check(GarageLayout.SOLID_STRUCTURE_COUNT == 14, "expected structural collision count is explicit")
+	_check(GarageLayout.SOLID_STRUCTURE_COUNT == 12, "expected structural collision count is explicit")
 
 func _test_straight_route_heading_and_clearance() -> void:
 	var points: Array[Vector3] = GarageLayout.VEHICLE_ROUTE

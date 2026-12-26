@@ -39,7 +39,7 @@ func _capture() -> void:
 	var full_result := await _save_frame("01-full-workshop-interior.png")
 	garage._on_arrival_pressed()
 
-	var actor = await _wait_for_vehicle(garage, func(vehicle): return vehicle.state == VehicleActor.STATE_ENTERING and vehicle.global_position.x > 11.0, 600)
+	var actor = await _wait_for_vehicle(garage, func(vehicle): return vehicle.state == VehicleActor.STATE_ENTERING and vehicle.global_position.x < 13.0 and vehicle.global_position.x > 9.0, 600)
 	if actor == null:
 		push_error("Timed out waiting for rear/right approach; screenshot omitted.")
 		quit(1)

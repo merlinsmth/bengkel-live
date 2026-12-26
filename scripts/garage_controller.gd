@@ -33,8 +33,8 @@ func _process(delta: float) -> void:
 	var desired_focus := CAMERA_TARGET
 	if is_instance_valid(_active_vehicle):
 		# Fixed interior camera position with a gentle pan; bias keeps the service bay in context.
-		desired_focus = _active_vehicle.global_position.lerp(Layout.SERVICE_POINT, 0.32) + Vector3.UP * 1.1
-	_camera_focus = _camera_focus.lerp(desired_focus, 1.0 - exp(-delta * 3.8))
+		desired_focus = _active_vehicle.global_position.lerp(Layout.SERVICE_POINT, 0.05) + Vector3.UP * 1.1
+	_camera_focus = _camera_focus.lerp(desired_focus, 1.0 - exp(-delta * 7.0))
 	_garage_camera.look_at(_camera_focus, Vector3.UP)
 
 func _ready() -> void:
@@ -65,26 +65,21 @@ func _build_environment() -> void:
 	# High, broad canopy; the camera is inside its footprint and below its underside.
 	_add_box(self, "CanopyRoof", Vector3(0, ROOF_TOP_Y, 0), Vector3(GARAGE_WIDTH, 0.5, GARAGE_DEPTH), Color(0.18, 0.25, 0.28), true)
 
-	# Rear wall is split around the rear/right entrance (x=9 at z=-15).
-	_add_box(self, "RearWallLeft", Vector3(-6.5, 2.75, Layout.REAR_WALL_Z), Vector3(23.0, 5.5, 0.3), Color(0.67, 0.62, 0.53), true)
-	_add_box(self, "RearWallRight", Vector3(15.5, 2.75, Layout.REAR_WALL_Z), Vector3(5.0, 5.5, 0.3), Color(0.67, 0.62, 0.53), true)
-
-	# Right side remains mostly open; the left wall has a separate exit opening at z=12.
-	_add_box(self, "RightWallRear", Vector3(17.85, 2.75, -7.0), Vector3(0.3, 5.5, 16.0), Color(0.58, 0.60, 0.56), true)
-	_add_box(self, "RightWallFront", Vector3(17.85, 2.75, 8.0), Vector3(0.3, 5.5, 14.0), Color(0.58, 0.60, 0.56), true)
-	_add_box(self, "LeftWallRear", Vector3(-17.85, 2.75, -3.5), Vector3(0.3, 5.5, 23.0), Color(0.58, 0.60, 0.56), true)
-
-	# Perimeter supports are kept away from both the diagonal vehicle corridor and openings.
+	# Open-sided canopy: gate posts identify the rear/right entrance and separate left exit.
+	# No tall perimeter walls are placed in the camera's line of sight.
 	for support_position in [
-		Vector3(-17.0, 4.5, -13.0),
-		Vector3(17.0, 4.5, -13.0),
-		Vector3(17.0, 4.5, 13.0),
-		Vector3(-17.0, 4.5, 4.0)
+		Vector3(6.0, 5.5, -14.0),
+		Vector3(13.0, 5.5, -14.0),
+		Vector3(-17.0, 5.5, 8.0),
+		Vector3(-17.0, 5.5, 16.0),
+		Vector3(17.0, 5.5, 13.0),
+		Vector3(-17.0, 5.5, -13.0)
 	]:
-		_add_box(self, "PerimeterCanopyPost", support_position, Vector3(0.42, 9.0, 0.42), Color(0.23, 0.29, 0.31), true)
-	_add_box(self, "RearCanopyBeam", Vector3(0, 9.0, -14.0), Vector3(35.0, 0.45, 0.45), Color(0.23, 0.29, 0.31), true)
-	_add_box(self, "LeftCanopyBeam", Vector3(-17.0, 9.0, 0), Vector3(0.45, 0.45, 29.0), Color(0.23, 0.29, 0.31), true)
-	_add_box(self, "RightCanopyBeam", Vector3(17.0, 9.0, 0), Vector3(0.45, 0.45, 29.0), Color(0.23, 0.29, 0.31), true)
+		_add_box(self, "CanopySupportPost", support_position, Vector3(0.42, 11.0, 0.42), Color(0.23, 0.29, 0.31), true)
+	_add_box(self, "RearCanopyBeam", Vector3(0, 11.0, -14.0), Vector3(35.0, 0.45, 0.45), Color(0.23, 0.29, 0.31), true)
+	_add_box(self, "LeftCanopyBeam", Vector3(-17.0, 11.0, 0), Vector3(0.45, 0.45, 29.0), Color(0.23, 0.29, 0.31), true)
+	_add_box(self, "RightCanopyBeam", Vector3(17.0, 11.0, 0), Vector3(0.45, 0.45, 29.0), Color(0.23, 0.29, 0.31), true)
+	_add_box(self, "FrontCanopyBeam", Vector3(0, 11.0, 14.0), Vector3(35.0, 0.45, 0.45), Color(0.23, 0.29, 0.31), true)
 
 	# Diagonal service bay aligned to the straight circulation axis (local +Z faces southwest).
 	_add_box(self, "ServiceBay", Vector3(0, 0.045, -6.0), Vector3(25.0, 0.035, 11.0), Color(0.31, 0.35, 0.36), false, PI / 4.0)
