@@ -3,7 +3,7 @@ extends SceneTree
 const Validator = preload("res://scripts/core/event_validator.gd")
 const Processor = preload("res://scripts/core/event_processor.gd")
 const VehicleActor = preload("res://scripts/vehicles/vehicle_actor.gd")
-const GarageController = preload("res://scripts/garage_controller.gd")
+const GarageLayout = preload("res://scripts/garage_layout.gd")
 
 var _failures := 0
 
@@ -66,20 +66,20 @@ func _test_fifo_processor() -> void:
 	processor.free()
 
 func _test_garage_camera_and_collision_layout() -> void:
-	var camera_position: Vector3 = GarageController.CAMERA_POSITION
-	_check(camera_position.x > 0.0 and camera_position.x < GarageController.GARAGE_HALF_WIDTH, "camera is inside garage width")
-	_check(camera_position.z > 0.0 and camera_position.z < GarageController.GARAGE_HALF_DEPTH, "camera is inside garage depth")
-	_check(camera_position.y < GarageController.ROOF_UNDERSIDE_Y and camera_position.y > 2.0, "camera is elevated but physically under roof")
-	_check(GarageController.GARAGE_WIDTH > 20.0 and GarageController.GARAGE_DEPTH > 18.0, "garage footprint is enlarged for interior camera")
-	_check(GarageController.SOLID_STRUCTURE_COUNT >= 10, "workshop structural collision set is declared and bounded")
+	var camera_position: Vector3 = GarageLayout.CAMERA_POSITION
+	_check(camera_position.x > 0.0 and camera_position.x < GarageLayout.GARAGE_HALF_WIDTH, "camera is inside garage width")
+	_check(camera_position.z > 0.0 and camera_position.z < GarageLayout.GARAGE_HALF_DEPTH, "camera is inside garage depth")
+	_check(camera_position.y < GarageLayout.ROOF_UNDERSIDE_Y and camera_position.y > 2.0, "camera is elevated but physically under roof")
+	_check(GarageLayout.GARAGE_WIDTH > 20.0 and GarageLayout.GARAGE_DEPTH > 18.0, "garage footprint is enlarged for interior camera")
+	_check(GarageLayout.SOLID_STRUCTURE_COUNT >= 10, "workshop structural collision set is declared and bounded")
 
 func _test_vehicle_route_is_forward_and_uses_distinct_exit() -> void:
-	var points: Array[Vector3] = GarageController.VEHICLE_ROUTE
+	var points: Array[Vector3] = GarageLayout.VEHICLE_ROUTE
 	_check(points.size() == 7, "route includes separate entry, bay approach and exit waypoints")
 	_check(points[1].x > 0.0 and points[1].z < 0.0, "entrance approaches from rear/right")
-	_check(points[3].distance_to(GarageController.SERVICE_POINT) < 0.001, "vehicle stops at service bay")
+	_check(points[3].distance_to(GarageLayout.SERVICE_POINT) < 0.001, "vehicle stops at service bay")
 	_check(points[5].x < 0.0 and points[5].z > 0.0, "exit approaches the separate left-side opening")
-	_check(points[6].x < -GarageController.GARAGE_HALF_WIDTH and points[6].z > 0.0, "vehicle leaves through the left-side exit")
+	_check(points[6].x < -GarageLayout.GARAGE_HALF_WIDTH and points[6].z > 0.0, "vehicle leaves through the left-side exit")
 	for index in range(1, points.size()):
 		var direction := (points[index] - points[index - 1]).normalized()
 		var yaw := atan2(direction.x, direction.z)
@@ -97,7 +97,7 @@ func _test_normal_vehicle_completion() -> void:
 	)
 	var previous_time_scale := Engine.time_scale
 	Engine.time_scale = 20.0
-	actor.start_route(GarageController.VEHICLE_ROUTE.duplicate())
+	actor.start_route(GarageLayout.VEHICLE_ROUTE.duplicate())
 	await create_timer(1.2, true, false, true).timeout
 	Engine.time_scale = previous_time_scale
 	_check(finished.size() == 1 and finished[0] == VehicleActor.STATE_COMPLETED, "forward route tween and service timer reach completed state")

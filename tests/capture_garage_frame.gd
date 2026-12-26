@@ -1,6 +1,6 @@
 extends SceneTree
 
-const GarageController = preload("res://scripts/garage_controller.gd")
+const GarageLayout = preload("res://scripts/garage_layout.gd")
 const VehicleActor = preload("res://scripts/vehicles/vehicle_actor.gd")
 
 func _initialize() -> void:
@@ -21,8 +21,8 @@ func _capture() -> void:
 	for child in garage.get_children():
 		if child is StaticBody3D:
 			collision_count += 1
-	if collision_count < GarageController.SOLID_STRUCTURE_COUNT:
-		push_error("Expected %d structural collision bodies; found %d." % [GarageController.SOLID_STRUCTURE_COUNT, collision_count])
+	if collision_count < GarageLayout.SOLID_STRUCTURE_COUNT:
+		push_error("Expected %d structural collision bodies; found %d." % [GarageLayout.SOLID_STRUCTURE_COUNT, collision_count])
 		quit(1)
 		return
 	var full_result := _save_frame("01-full-interior-garage.png")
@@ -68,9 +68,9 @@ func _capture() -> void:
 	quit(0)
 
 func _camera_is_inside_garage(camera: Camera3D) -> bool:
-	return camera.position.x > 0.0 and camera.position.x < GarageController.GARAGE_HALF_WIDTH \
-		and camera.position.z > 0.0 and camera.position.z < GarageController.GARAGE_HALF_DEPTH \
-		and camera.position.y < GarageController.ROOF_UNDERSIDE_Y
+	return camera.position.x > 0.0 and camera.position.x < GarageLayout.GARAGE_HALF_WIDTH \
+		and camera.position.z > 0.0 and camera.position.z < GarageLayout.GARAGE_HALF_DEPTH \
+		and camera.position.y < GarageLayout.ROOF_UNDERSIDE_Y
 
 func _wait_for_vehicle(garage: Node, predicate: Callable, max_frames: int):
 	for _frame in range(max_frames):

@@ -1,0 +1,28 @@
+extends RefCounted
+
+const GARAGE_WIDTH := 26.0
+const GARAGE_DEPTH := 22.0
+const GARAGE_HALF_WIDTH := GARAGE_WIDTH * 0.5
+const GARAGE_HALF_DEPTH := GARAGE_DEPTH * 0.5
+const ROOF_UNDERSIDE_Y := 7.05
+const ROOF_TOP_Y := 7.3
+const CAMERA_POSITION := Vector3(8.5, 5.7, 7.8)
+const CAMERA_TARGET := Vector3(0.0, 1.35, -1.0)
+const SOLID_STRUCTURE_COUNT := 13
+
+const ENTRY_POINT := Vector3(16.0, 0.12, -14.0)
+const ENTRY_APPROACH_POINT := Vector3(12.0, 0.12, -7.5)
+const ENTRY_BEND_POINT := Vector3(7.0, 0.12, -3.5)
+const SERVICE_POINT := Vector3(0.0, 0.12, 0.0)
+const EXIT_BEND_POINT := Vector3(-6.0, 0.12, 3.5)
+const EXIT_APPROACH_POINT := Vector3(-12.0, 0.12, 7.5)
+const EXIT_POINT := Vector3(-16.0, 0.12, 11.5)
+const VEHICLE_ROUTE: Array[Vector3] = [
+	ENTRY_POINT,
+	ENTRY_APPROACH_POINT,
+	ENTRY_BEND_POINT,
+	SERVICE_POINT,
+	EXIT_BEND_POINT,
+	EXIT_APPROACH_POINT,
+	EXIT_POINT
+]
