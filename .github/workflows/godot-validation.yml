@@ -1,0 +1,58 @@
+name: Godot 4 Core Prototype Validation
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "project.godot"
+      - "scenes/**"
+      - "scripts/**"
+      - "tests/**"
+      - ".github/workflows/godot-validation.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  godot-validation:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Godot 4.3.0
+        uses: chickensoft-games/setup-godot@v1
+        with:
+          version: 4.3.0
+          use-dotnet: false
+
+      - name: Record Godot version
+        run: godot --version
+
+      - name: Parse and import project
+        shell: bash
+        run: |
+          set +e
+          godot --headless --path . --editor --quit
+          result=$?
+          echo "PROJECT_PARSE_EXIT_CODE=$result"
+          exit "$result"
+
+      - name: Launch configured main scene headlessly
+        shell: bash
+        run: |
+          set +e
+          godot --headless --path . --quit-after 10
+          result=$?
+          echo "MAIN_SCENE_LAUNCH_EXIT_CODE=$result"
+          exit "$result"
+
+      - name: Run core and lifecycle tests
+        shell: bash
+        run: |
+          set +e
+          godot --headless --path . --script res://tests/run_tests.gd
+          result=$?
+          echo "HEADLESS_TEST_EXIT_CODE=$result"
+          exit "$result"

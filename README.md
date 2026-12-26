@@ -1,4 +1,3 @@
-
 # BENGKEL LIVE
 
 **MASUK RUSAK, KELUAR NGAKAK!**
@@ -114,7 +113,7 @@ Target pengembangan:
 - Kapasitas antrean TEST-ONLY hanya untuk fixture pengujian terkontrol; kebijakan produksi tetap PENDING.
 - Scene awal boleh memakai geometri 3D primitif sementara, bukan aset final.
 - Perangkat validasi Android utama: vivo Y19s (RAM 8 GB / storage 256 GB, sesuai informasi yang dilaporkan).
-- Scope Core Prototype disetujui melalui BL-040, tetapi Phase 1 Core Prototype implementation tetap HOLD sampai instruksi eksplisit terpisah dari Project Owner.
+- Scope Core Prototype disetujui melalui BL-040. BL-046 (2026-12-26) secara eksplisit mengangkat HOLD Phase 1 dan mengizinkan implementasi incremental dalam batas Core Prototype yang telah disetujui.
 
 ## Struktur Tim
 
@@ -160,24 +159,19 @@ P1-05A sampai P1-08 telah disetujui untuk dokumentasi saja. P1-01 sampai P1-04 d
 
 ## Status Proyek
 
-**Pre-Implementation — Project Foundation**
+**Phase 1 — Core Prototype & Local Simulator (INCREMENTAL IMPLEMENTATION AUTHORIZED; BL-046)**
 
-- [x] Repository GitHub dibuat dan terhubung.
-- [x] Dokumentasi utama direkonsiliasi dengan BL-033 sampai BL-045.
-- [x] Scope Core Prototype didokumentasikan dalam AUTHORIZATION_CORE_PROTOTYPE.md.
-- [x] Persetujuan terbatas Godot 4, GDScript, dan GLB dicatat.
-- [x] Audit dokumentasi independen oleh Gemini: ACCEPT, 19/19 dokumen terverifikasi (2026-12-25); lihat PHASE1_DOCUMENTATION_AUDIT_REPORT.md.
-- [ ] Instruksi eksplisit Project Owner untuk memulai Phase 1 — Core Prototype & Local Simulator (HOLD tetap berlaku).
+- [x] Scope Core Prototype dan batas otorisasi didokumentasikan.
+- [x] BL-046 mengangkat HOLD pada 2026-12-26 dan mengizinkan implementasi incremental.
+- [x] First Playable Garage awal tersedia pada feature branch untuk review.
+- [ ] Validasi Godot runtime, lifecycle regression tests, dan inspeksi visual harus lulus sebelum milestone dinyatakan selesai.
+- [ ] Validasi Android fisik pada vivo Y19s dan renderer comparison tetap merupakan pekerjaan validasi tersendiri.
 
-**Phase 1 — Core Prototype & Local Simulator (SCOPE APPROVED; IMPLEMENTATION ON HOLD)**
-
-- [ ] Menyiapkan struktur folder sesuai kebutuhan setelah Phase 1 dimulai.
-- [ ] Memulai implementasi hanya setelah gerbang Phase 1 dibuka secara eksplisit.
+Implementasi tetap dibatasi pada Core Prototype yang telah disetujui. BL-046 tidak mengesahkan integrasi TikTok LIVE produksi, AI/TTS produksi, pemrosesan gift penuh, backend/hosting produksi, API berbayar, keputusan renderer final, kebijakan kapasitas/overflow antrean produksi, atau kebijakan produksi lain yang masih PENDING.
 
 ---
 
 **BENGKEL LIVE — MASUK RUSAK, KELUAR NGAKAK!**
-
 
 ## Dokumen Otoritatif
 
@@ -187,8 +181,7 @@ P1-05A sampai P1-08 telah disetujui untuk dokumentasi saja. P1-01 sampai P1-04 d
 - [Event Contract](EVENT_CONTRACT.md)
 - [Core Prototype Authorization](AUTHORIZATION_CORE_PROTOTYPE.md)
 
-**Catatan penting:** Persetujuan scope Core Prototype bukan perintah untuk mulai coding. Phase 1 — Core Prototype & Local Simulator masih menunggu instruksi eksplisit terpisah dari Project Owner.
-
+**Catatan penting:** BL-040 mencatat persetujuan scope; BL-046 adalah keputusan berikutnya yang secara eksplisit mengangkat HOLD untuk implementasi incremental. Catatan historis BL-040 tetap dipertahankan di DECISION_LOG.md.
 
 ---
 
@@ -209,4 +202,4 @@ This incremental prototype milestone is implemented on the feature branch `featu
 godot --headless --path . --script res://tests/run_tests.gd
 ```
 
-Godot runtime tests and physical Android validation are not yet executed in the authoring environment. See `docs/IMPLEMENTATION_NOTES.md` for scope boundaries, limitations, and exact test status.
+The PR's GitHub Actions workflow records Godot version, project parse, main-scene launch, and headless test results. Physical Android validation remains separate and is not claimed by desktop CI. See `docs/IMPLEMENTATION_NOTES.md` for exact scope boundaries and validation evidence.

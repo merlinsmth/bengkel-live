@@ -38,7 +38,7 @@ func _build_environment() -> void:
 
 	# Garage canopy and supports; front remains open toward the camera.
 	_add_box(self, "CanopyRoof", Vector3(0, 4.0, -0.15), Vector3(15.5, 0.42, 8.2), Color(0.18, 0.23, 0.26))
-	_add_box(self, "BackWallCenter", Vector3(0, 2.0, -4.0), Vector3(4.5, 4.0, 0.28), Color(0.65, 0.61, 0.53))
+	_add_box(self, "BackWallCenter", Vector3(0, 2.0, -4.0), Vector3(3.0, 4.0, 0.28), Color(0.65, 0.61, 0.53))
 	_add_box(self, "BackWallLeft", Vector3(-6.2, 2.0, -4.0), Vector3(3.0, 4.0, 0.28), Color(0.65, 0.61, 0.53))
 	_add_box(self, "BackWallRight", Vector3(6.2, 2.0, -4.0), Vector3(3.0, 4.0, 0.28), Color(0.65, 0.61, 0.53))
 	_add_box(self, "LeftWall", Vector3(-7.55, 1.9, -0.1), Vector3(0.28, 3.8, 7.9), Color(0.55, 0.57, 0.54))

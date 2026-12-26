@@ -1,8 +1,8 @@
 extends SceneTree
 
 const Validator = preload("res://scripts/core/event_validator.gd")
-const Deduplicator = preload("res://scripts/core/event_deduplicator.gd")
 const Processor = preload("res://scripts/core/event_processor.gd")
+const VehicleActor = preload("res://scripts/vehicles/vehicle_actor.gd")
 
 var _failures := 0
 
@@ -12,8 +12,11 @@ func _initialize() -> void:
 	_test_duplicate_submission()
 	_test_disallowed_source()
 	_test_fifo_processor()
+	_test_normal_vehicle_completion()
+	_test_failure_from_each_active_state()
+	_test_next_queued_vehicle_after_failure()
 	if _failures == 0:
-		print("PASS: all BENGKEL LIVE core tests")
+		print("PASS: all BENGKEL LIVE core and lifecycle tests")
 		quit(0)
 	else:
 		push_error("FAIL: %d test(s) failed" % _failures)
@@ -55,6 +58,54 @@ func _test_fifo_processor() -> void:
 	processor.finish_current()
 	_check(received == ["evt_A", "evt_B"], "FIFO follows acceptance order, not timestamp")
 	processor.free()
+
+func _test_normal_vehicle_completion() -> void:
+	var actor = VehicleActor.new()
+	root.add_child(actor)
+	actor.configure("vehicle_normal")
+	var finished: Array[String] = []
+	actor.lifecycle_finished.connect(func(_id: String, final_state: String): finished.append(final_state))
+	var transitions_ok := actor._transition(VehicleActor.STATE_ENTERING)
+	transitions_ok = actor._transition(VehicleActor.STATE_SERVICING) and transitions_ok
+	transitions_ok = actor._transition(VehicleActor.STATE_LEAVING) and transitions_ok
+	actor._complete_lifecycle()
+	actor._cleanup()
+	_check(transitions_ok and actor.state == VehicleActor.STATE_COMPLETED, "normal vehicle follows entering → servicing → leaving → completed")
+	_check(not actor.service_session_active, "normal completion invalidates service session")
+	_check(finished.size() == 1 and finished[0] == VehicleActor.STATE_COMPLETED, "normal completion emits lifecycle_finished exactly once")
+	await process_frame
+
+func _test_failure_from_each_active_state() -> void:
+	for active_state in [VehicleActor.STATE_ENTERING, VehicleActor.STATE_SERVICING, VehicleActor.STATE_LEAVING]:
+		var actor = VehicleActor.new()
+		root.add_child(actor)
+		actor.configure("vehicle_failure_%s" % active_state)
+		actor.state = active_state
+		var finished: Array[String] = []
+		actor.lifecycle_finished.connect(func(_id: String, final_state: String): finished.append(final_state))
+		actor.fail_lifecycle()
+		actor.fail_lifecycle()
+		_check(actor.state == VehicleActor.STATE_FAILED, "failure from %s reaches failed terminal state" % active_state)
+		_check(not actor.service_session_active, "failure from %s invalidates session" % active_state)
+		_check(finished.size() == 1 and finished[0] == VehicleActor.STATE_FAILED, "cleanup from %s is idempotent" % active_state)
+	await process_frame
+
+func _test_next_queued_vehicle_after_failure() -> void:
+	var processor = Processor.new()
+	root.add_child(processor)
+	var received: Array[String] = []
+	processor.event_ready.connect(func(event: Dictionary): received.append(String(event.event_id)))
+	processor.submit(_event("evt_failure_current"))
+	processor.submit(_event("evt_failure_next"))
+	var actor = VehicleActor.new()
+	root.add_child(actor)
+	actor.configure("vehicle_queue_failure")
+	actor.state = VehicleActor.STATE_ENTERING
+	actor.lifecycle_finished.connect(func(_id: String, _state: String): processor.finish_current())
+	actor.fail_lifecycle()
+	_check(received == ["evt_failure_current", "evt_failure_next"], "next FIFO vehicle dispatches after active lifecycle failure cleanup")
+	processor.free()
+	await process_frame
 
 func _event(event_id: String, timestamp: int = 1000) -> Dictionary:
 	return {

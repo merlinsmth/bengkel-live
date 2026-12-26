@@ -11,21 +11,50 @@
 - Invalid and duplicate submissions do not create a vehicle or alter the scene.
 - Direct active-lifecycle failure path, session invalidation, idempotent cleanup, and terminal-state protection.
 
-## Explicit boundaries
+## Authorization and scope boundaries
+
+BL-046 (2026-12-26) explicitly lifted the Phase 1 HOLD and authorized incremental implementation of the approved Core Prototype. Historical BL-040 remains preserved in `DECISION_LOG.md`; BL-046 does not expand the approved scope.
 
 - Waiting-state cancellation is not implemented because P1-06 leaves it PENDING.
 - No queue capacity, overflow policy, priority, TTL, dedup eviction, retry, timeout, persistence, or cross-session replay policy is introduced.
 - Duplicate IDs are tracked only for the lifetime of the running prototype process. No cross-session guarantee is claimed.
 - The local simulator accepts only `vehicle_arrival` from `simulation` for this milestone.
 - No TikTok LIVE, gifts, chat moderation, supporter features, production AI/TTS, backend, paid service, or deployment code is present.
-- Android export/device testing and renderer comparison remain unperformed until an actual Godot toolchain and physical device run are available.
+- Android export/device testing and renderer comparison are separate validations; desktop CI does not claim them.
 
-## Test status
+## Lifecycle test coverage
 
-A headless test script is included at `tests/run_tests.gd`. It is intended to run with:
+`tests/run_tests.gd` covers:
+- Normal state progression through entering, servicing, leaving, and completed.
+- Failure from each active state: entering, servicing, and leaving.
+- Session invalidation and exactly-once lifecycle cleanup on normal completion and failure.
+- Dispatch of the next accepted FIFO event after active lifecycle failure cleanup.
+- Existing envelope validation, duplicate protection, reserved-source rejection, and FIFO ordering.
 
-```sh
-godot --headless --path . --script res://tests/run_tests.gd
-```
+Waiting-state cancellation is intentionally not tested or implemented because its policy remains PENDING.
 
-The authoring environment used for this change did not have the Godot executable available, and network access was unavailable to install it. Therefore no Godot parse, scene-launch, or headless runtime test is claimed as passed. The test script and project must be run in Godot 4 before the milestone can be marked complete.
+## Godot runtime validation
+
+GitHub Actions workflow: `.github/workflows/godot-validation.yml`.
+
+The workflow installs Godot 4.3.0 and records:
+- Exact `godot --version` output.
+- Project parse/import command and exit code.
+- Configured main-scene headless launch command and exit code.
+- Headless core/lifecycle test command and exit code.
+
+The workflow has been added to the PR branch. Until a GitHub Actions run completes successfully, no Godot runtime result is claimed as passed. Physical vivo Y19s testing remains unperformed.
+
+## Route and geometry inspection — source-level only
+
+The scene code defines:
+- Rear/right entry lane centered at `x=5.1`, with entry point `(5.1, 0.12, -9.0)`.
+- Service bay centered at `(0, 0.12, 0)`.
+- Separate left exit lane centered at `x=-5.1`, with exit point `(-5.1, 0.12, -9.0)`.
+- Rear public road centered at `z=-12.0`; there is no public-road mesh in front of the garage.
+
+The rear-wall center segment was narrowed to preserve a clear route opening around the vehicle as it crosses the wall line. This is a coordinate/geometry review, not a visual inspection. No rendered screenshot has yet been reviewed; camera occlusion, perceived route clarity, and final visual confirmation remain open until a Godot frame is captured and inspected.
+
+## Current validation status
+
+The workflow is the available Godot 4 validation path. The prior authoring environment did not have a Godot executable and could not access the network to install one. No CI run result is asserted in this document until GitHub Actions reports it. Android/device validation and renderer comparison are not claimed.
