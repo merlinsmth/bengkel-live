@@ -93,3 +93,48 @@ Exact code commit validated: `369bfb9031d63c1fba061a4b2ccfaba5ecec2b59`.
 - Portrait screenshot artifact [garage-route-inspection](https://github.com/merlinsmth/bengkel-live/actions/runs/51900201401/artifacts/17893626581), ID `17893626581`, includes four route frames; expires 2027-01-09 05:02 UTC.
 - CI screenshot uses Mesa llvmpipe software rendering. It validates the desktop CI capture path, not Android GPU appearance or physical device orientation.
 - vivo Y19s physical validation, actual device resolution, touch/safe-area behavior and Compatibility-vs-Mobile renderer comparison remain NOT DONE.
+
+## Interior camera and coordinated garage layout redesign — 2026-12-26
+
+Latest validated source commit: 405f45c78d364996512781f909e6d67b07d492aa.
+
+### Building and camera
+- Garage footprint: 26 × 22 world units (x = -13..+13, z = -11..+11).
+- Canopy: 26 × 22 units; roof top y = 7.30; underside y = 7.05.
+- Camera position: (8.5, 5.7, 7.8); target: (0.0, 1.35, -1.0); vertical FOV 54°.
+- Camera is inside the building footprint and below the canopy underside. Elevated three-quarter interior view, not exterior or CCTV.
+- Open camera-facing side and segmented side walls preserve a semi-outdoor workshop. Perimeter supports keep the vehicle corridor clear.
+- Public circulation remains behind and along the left/rear side. No public road directly in front.
+
+### Vehicle route and orientation
+- Entry from rear/right circulation: (16.0, 0.12, -14.0).
+- Entry opening approach: (12.0, 0.12, -5.5).
+- Entry bend: (7.0, 0.12, -2.5).
+- Service bay stop: (0.0, 0.12, 0.0).
+- Forward exit bend: (-5.0, 0.12, -3.5).
+- Left/rear exit opening approach: (-12.0, 0.12, -7.5).
+- Exit to side/rear circulation: (-16.0, 0.12, -13.0).
+- Placeholder vehicle local +Z is the explicit forward axis. Hood/headlights are at +Z; rear lamps at -Z. Heading uses atan2(direction.x, direction.z), with eased yaw before each movement segment.
+- After servicing, the vehicle continues forward through a smooth leftward bend; no reverse, U-turn, or entrance reuse.
+
+### Collision and route checks
+- 14 static structural collision bodies: floor, canopy, wall segments, perimeter posts and beams.
+- Route tests calculate crossing points at right/left wall planes and assert each route crosses only through its designated opening.
+- Vehicle remains tween-driven: structural collision geometry and route-clearance validation are covered, not physics-driven vehicle collision simulation.
+- Event contract, FIFO, deduplication, vehicle lifecycle, service beat, failure cleanup, session invalidation and idempotent cleanup remain unchanged.
+
+### Validation — exact source commit
+GitHub Actions run #51902873206: SUCCESS on source commit 405f45c78d364996512781f909e6d67b07d492aa.
+Godot runtime: 4.3.stable.official.77dcf97d8.
+- godot --headless --audio-driver Dummy --path . --editor --quit — parse/import exit 0.
+- xvfb-run -a godot --audio-driver Dummy --path . --quit-after 10 — main-scene launch exit 0.
+- godot --headless --audio-driver Dummy --path . --script res://tests/run_tests.gd — exit 0; event, FIFO, deduplication, lifecycle, route, wall-opening and camera-layout assertions passed.
+- xvfb-run -a godot --audio-driver Dummy --path . --script res://tests/capture_garage_frame.gd — exit 0; interior-camera assertion passed; 14 collision bodies found; five route-stage screenshots saved.
+- Android export: ANDROID_DEBUG_EXPORT_EXIT_CODE=0; APK identified as Android package; apksigner verified v1, v2 and v3 signatures.
+
+### Build and visual evidence
+- Android Debug APK artifact ID 17894432489: https://github.com/merlinsmth/bengkel-live/actions/runs/51902873206/artifacts/17894432489
+- APK file: BengkelLive-CorePrototype-debug.apk; SHA-256 f6b95f9c23c97ab63456d9d7c1782246e23927fec31c17867919e0d6e067f19f; expires 2027-01-09 05:29 UTC.
+- Screenshot artifact ID 17893633495: https://github.com/merlinsmth/bengkel-live/actions/runs/51902873206/artifacts/17893633495. Contains full interior with vehicle, approach, service, forward departure and separate side exit.
+- Screenshots use Mesa llvmpipe desktop CI rendering. They validate scene capture, not Android GPU appearance or physical-device orientation.
+- Physical vivo Y19s installation, orientation, safe-area/touch behavior and renderer comparison remain NOT DONE. Compatibility Renderer remains baseline; no final renderer selected.

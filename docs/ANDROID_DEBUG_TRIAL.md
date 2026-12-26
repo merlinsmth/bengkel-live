@@ -2,10 +2,16 @@
 
 ## Build identity
 
-This is an internal, debug-signed Core Prototype APK, not a release build. It uses the Godot 4.3 Compatibility Renderer baseline and the temporary primitive garage/vehicle. The APK was built successfully in [GitHub Actions run #51895643100](https://github.com/merlinsmth/bengkel-live/actions/runs/51895643100) from commit `8c3d34f2c7cda44ef250783a6e4a6a41946781a1`. Download the `bengkel-live-android-debug-apk` artifact (ID `17891477885`, 14-day retention; expires 2027-01-09 04:19 UTC). It contains `BengkelLive-CorePrototype-debug.apk`. APK SHA-256: `55d85233c9396c3d7bb8323d7cff3cc8e04093c0ab1bfdf9a8a73b39e08010e8`.
+This is an internal, debug-signed Core Prototype APK, not a release build. It uses Godot 4.3 and the Compatibility Renderer baseline.
 
-No production signing key, credential, TikTok LIVE connection, backend, AI/TTS provider, or paid service is required. The CI signing keystore is generated ephemerally for that run; a later build may not update-install over an APK signed by a different run.
+Latest source commit: 405f45c78d364996512781f909e6d67b07d492aa.
+Successful build: https://github.com/merlinsmth/bengkel-live/actions/runs/51902873206
+- APK artifact: bengkel-live-android-debug-apk, ID 17894432489.
+- APK file: BengkelLive-CorePrototype-debug.apk.
+- SHA-256: f6b95f9c23c97ab63456d9d7c1782246e23927fec31c17867919e0d6e067f19f.
+- Artifact expiry: 2027-01-09 05:29 UTC.
 
+The CI signing key is generated ephemerally for each run. A later build may not update-install over an APK signed by a different run. No production signing key, credential, TikTok LIVE connection, backend, AI/TTS provider, or paid service is required.
 ## Download and install
 
 1. Open [workflow run #51895643100](https://github.com/merlinsmth/bengkel-live/actions/runs/51895643100) for PR #2.
@@ -30,19 +36,18 @@ adb install BengkelLive-CorePrototype-debug.apk
 
 The build requests portrait orientation in both project settings and Android export preset. The intended viewport is 720 × 1280 (9:16). This is configuration evidence, not physical-device proof; verify that the vivo Y19s launches in portrait, rotates as expected, and keeps the garage, simulator controls and vehicle route visible. Record the actual display resolution and Android version rather than assuming them.
 
-## Latest portrait APK
+## Latest interior-layout build and screenshots
 
-Use the build from [GitHub Actions run #51900201401](https://github.com/merlinsmth/bengkel-live/actions/runs/51900201401), validated from code commit `369bfb9031d63c1fba061a4b2ccfaba5ecec2b59`. Download artifact ID `17893104122` (`bengkel-live-android-debug-apk)); it contains `BengkelLive-CorePrototype-debug.apk`. APK SHA-256: `c8eb553c76376516baaeae930f8ee8a1f2e6f63b652c904734481dc5278ac956`.
+Use the APK from Actions run #51902873206, source commit 405f45c78d364996512781f909e6d67b07d492aa. Download artifact ID 17894432489 and extract BengkelLive-CorePrototype-debug.apk.
 
-Portrait route screenshots: [artifact ID `17893626581`](https://github.com/merlinsmth/bengkel-live/actions/runs/51900201401/artifacts/17893626581), containing approach, service, departure and exit frames. CI screenshots do not replace a physical-device trial.
-
+Matching portrait inspection screenshots are in artifact ID 17893633495: full interior with vehicle, vehicle approach, service bay, forward departure, and separate left/rear side exit.
 ## Trial sequence
 
 1. Launch the app and wait for the garage scene and **BENGKEL LIVE | LOCAL SIMULATOR** panel.
 2. Press **Simulate vehicle arrival** once.
-3. Observe the entire lifecycle: vehicle enters from the rear/right route, reaches and stops at the service bay, performs the service beat, then leaves through the separate left/rear exit.
+3. Observe the entire lifecycle: vehicle enters from the rear/right entrance, reaches and stops at the service bay, performs the service beat, then continues forward through the separate left/rear exit to the side/rear circulation lane.
 4. Confirm that the rear/right entrance, service bay, and separate left/rear exit are readable from the camera. Confirm that there is no public road directly in front of the garage.
-5. Watch whether the camera or canopy hides the vehicle, especially while it passes the rear wall during exit. The known limitation is that the vehicle's lower silhouette is partly screened by the rear wall at the mid-exit camera angle.
+5. Check that the vehicle remains readable while approaching, servicing and departing. CI screenshots show the revised route through the separate left/rear opening; verify the same visibility on the physical device.
 6. Optionally press **Simulate vehicle arrival** again after the first vehicle completes to observe another lifecycle. The duplicate and invalid-event buttons are optional local tests; they do not connect to any external service.
 7. Observe crashes, freezes, unexpected exits, touch/input problems, heat buildup, fanless-device warmth, and perceived responsiveness during repeated trials. Record the device condition and observations; do not apply invented FPS, memory, temperature, or pass/fail thresholds.
 
