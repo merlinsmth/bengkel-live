@@ -53,8 +53,8 @@ func _build_environment() -> void:
 	_add_box(self, "CanopyRoof", Vector3(0, ROOF_TOP_Y, 0), Vector3(GARAGE_WIDTH, 0.5, GARAGE_DEPTH), Color(0.18, 0.25, 0.28), true)
 
 	# Rear wall is split around the rear/right entrance (x=9 at z=-15).
-	_add_box(self, "RearWallLeft", Vector3(-6.5, 2.75, REAR_WALL_Z), Vector3(23.0, 5.5, 0.3), Color(0.67, 0.62, 0.53), true)
-	_add_box(self, "RearWallRight", Vector3(15.5, 2.75, REAR_WALL_Z), Vector3(5.0, 5.5, 0.3), Color(0.67, 0.62, 0.53), true)
+	_add_box(self, "RearWallLeft", Vector3(-6.5, 2.75, Layout.REAR_WALL_Z), Vector3(23.0, 5.5, 0.3), Color(0.67, 0.62, 0.53), true)
+	_add_box(self, "RearWallRight", Vector3(15.5, 2.75, Layout.REAR_WALL_Z), Vector3(5.0, 5.5, 0.3), Color(0.67, 0.62, 0.53), true)
 
 	# Right side remains mostly open; the left wall has a separate exit opening at z=12.
 	_add_box(self, "RightWallRear", Vector3(17.85, 2.75, -7.0), Vector3(0.3, 5.5, 16.0), Color(0.58, 0.60, 0.56), true)
