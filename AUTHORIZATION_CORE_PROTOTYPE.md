@@ -2,7 +2,7 @@
 
 **Project:** BENGKEL LIVE  
 **Authorization date:** 2026-12-25  
-**Status:** APPROVED — scope authorization only
+**Status:** APPROVED — scope authorization and Phase 1 implementation start (BL-046)
 
 ## Purpose
 
@@ -49,9 +49,9 @@ This authorization does not approve:
 
 This authorization covers **Phase 1 — Core Prototype & Local Simulator** only. Documentation and project-foundation work is the pre-implementation stage, not a numbered implementation phase.
 
-Approval of this document authorizes the scope only. **Phase 1 Core Prototype implementation remains on hold until the Project Owner gives a separate, explicit instruction to start Phase 1.**
+Approval of this document authorizes the bounded scope. By BL-046 (2026-12-26), the Project Owner has explicitly lifted the implementation hold and authorized Phase 1 Core Prototype implementation to begin incrementally.
 
-Until that instruction is given, work may be limited to planning, documentation, review, and preparation within the approved scope.
+Implementation must remain within this document's approved scope and exclusions. Character and visual assets may use temporary placeholders for the first functional trial. This authorization does not approve production integrations, paid services, deployment, or any pending production policy.
 
 ## Security and cost constraints
 
