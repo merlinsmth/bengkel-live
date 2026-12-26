@@ -65,7 +65,7 @@ func _build_environment() -> void:
 func _build_camera_and_lighting() -> void:
 	var camera := Camera3D.new()
 	camera.name = "ElevatedThreeQuarterCamera"
-	camera.position = Vector3(13.0, 11.5, 17.0)
+	camera.position = Vector3(13.0, 9.0, 17.0)
 	camera.fov = 48.0
 	camera.current = true
 	add_child(camera)
