@@ -32,7 +32,9 @@ The build requests portrait orientation in both project settings and Android exp
 
 ## Latest portrait APK
 
-Use the portrait build from [GitHub Actions run #51899916119](https://github.com/merlinsmth/bengkel-live/actions/runs/51899916119). Download artifact ID `17893486384` (`bengkel-live-android-debug-apk`); it contains `BengkelLive-CorePrototype-debug.apk`. APK SHA-256: `3f3c9c5416a2d4356a6ac99c0d9fb797a9889726e09a168ac752686dc59c4765`. The separate [portrait route screenshots](https://github.com/merlinsmth/bengkel-live/actions/runs/51899916119/artifacts/17892408981) are artifact ID `17892408981`.
+Use the build from [GitHub Actions run #51900201401](https://github.com/merlinsmth/bengkel-live/actions/runs/51900201401), validated from code commit `369bfb9031d63c1fba061a4b2ccfaba5ecec2b59`. Download artifact ID `17893104122` (`bengkel-live-android-debug-apk)); it contains `BengkelLive-CorePrototype-debug.apk`. APK SHA-256: `c8eb553c76376516baaeae930f8ee8a1f2e6f63b652c904734481dc5278ac956`.
+
+Portrait route screenshots: [artifact ID `17893626581`](https://github.com/merlinsmth/bengkel-live/actions/runs/51900201401/artifacts/17893626581), containing approach, service, departure and exit frames. CI screenshots do not replace a physical-device trial.
 
 ## Trial sequence
 

@@ -78,18 +78,18 @@ Android export/device validation on the physical vivo Y19s remains NOT DONE unti
 
 ## Latest portrait validation evidence
 
-Exact code commit validated: `96e53b907dd4a3d76b4126341a32f8d28d887974`.
+Exact code commit validated: `369bfb9031d63c1fba061a4b2ccfaba5ecec2b59`.
 
+- GitHub Actions run [#51900201401](https://github.com/merlinsmth/bengkel-live/actions/runs/51900201401): SUCCESS on the exact code commit. Desktop validation and Android debug export jobs both succeeded.
 - Godot runtime: `4.3.stable.official.77dcf97d8`.
-- GitHub Actions push run [#51899916119](https://github.com/merlinsmth/bengkel-live/actions/runs/51899916119): SUCCESS. Desktop validation and Android debug export jobs both succeeded.
-- Exact commands:
-  - `godot --headless --audio-driver Dummy --path . --editor --quit` — exit 0.
-  - `xvfb-run -a godot --audio-driver Dummy --path . --quit-after 10` — exit 0.
+- Exact commands and results:
+  - `godot --headless --audio-driver Dummy --path . --editor --quit` — parse/import exit 0.
+  - `xvfb-run -a godot --audio-driver Dummy --path . --quit-after 10` — main scene launch exit 0.
   - `godot --headless --audio-driver Dummy --path . --script res://tests/run_tests.gd` — exit 0; all core/lifecycle tests passed.
-  - `xvfb-run -a godot --audio-driver Dummy --path . --script res://tests/capture_garage_frame.gd` — exit 0; four portrait route frames captured.
-- Android debug export: `ANDROID_DEBUG_EXPORT_EXIT_CODE=0`; APK identified as Android package. `apksigner verify --verbose` confirmed v1, v2 and v3 signature schemes.
-- APK SHA-256: `3f3c9c5416a2d4356a6ac99c0d9fb797a9889726e09a168ac752686dc59c4765`.
-- APK artifact [bengkel-live-android-debug-apk](https://github.com/merlinsmth/bengkel-live/actions/runs/51899916119/artifacts/17893486384), ID `17893486384`, expires 2027-01-09 05:00 UTC.
-- Portrait screenshot artifact [garage-route-inspection](https://github.com/merlinsmth/bengkel-live/actions/runs/51899916119/artifacts/17892408981), ID `17892408981`, includes approach, service, departure and exit frames; expires 2027-01-09 04:59 UTC.
-- CI uses Mesa llvmpipe software rendering. These screenshots verify the desktop CI scene/capture path, not Android GPU appearance or physical device orientation.
-- vivo Y19s physical validation, actual device resolution, safe-area/touch behavior and renderer comparison remain NOT DONE.
+  - `xvfb-run -a godot --audio-driver Dummy --path . --script res://tests/capture_garage_frame.gd` — exit 0; portrait approach, service, departure and exit frames captured.
+- Android export: `ANDROID_DEBUG_EXPORT_EXIT_CODE=0`; APK identified as Android package. `apksigner verify --verbose` confirmed v1, v2 and v3 signature schemes.
+- APK SHA-256: `c8eb553c76376516baaeae930f8ee8a1f2e6f63b652c904734481dc5278ac956`.
+- APK artifact [bengkel-live-android-debug-apk](https://github.com/merlinsmth/bengkel-live/actions/runs/51900201401/artifacts/17893104122), ID `17893104122`, expires 2027-01-09 05:02 UTC.
+- Portrait screenshot artifact [garage-route-inspection](https://github.com/merlinsmth/bengkel-live/actions/runs/51900201401/artifacts/17893626581), ID `17893626581`, includes four route frames; expires 2027-01-09 05:02 UTC.
+- CI screenshot uses Mesa llvmpipe software rendering. It validates the desktop CI capture path, not Android GPU appearance or physical device orientation.
+- vivo Y19s physical validation, actual device resolution, touch/safe-area behavior and Compatibility-vs-Mobile renderer comparison remain NOT DONE.
