@@ -27,7 +27,7 @@ func _capture() -> void:
 
 	garage._on_arrival_pressed()
 	garage.get_node("LocalSimulatorUI").visible = false
-	var actor = await _wait_for_vehicle(garage, func(vehicle): return vehicle.state == VehicleActor.STATE_ENTERING and vehicle.route_segment_index >= 3 and vehicle.global_position.x < 3.0, 600)
+	var actor = await _wait_for_vehicle(garage, func(vehicle): return vehicle.state == VehicleActor.STATE_ENTERING and vehicle.route_segment_index >= 3 and vehicle.global_position.x < 1.5, 600)
 	if actor == null:
 		push_error("Timed out waiting for visible vehicle approach; no approach screenshot submitted.")
 		quit(1)
