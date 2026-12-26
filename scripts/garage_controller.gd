@@ -57,8 +57,8 @@ func _build_environment() -> void:
 	_add_box(self, "RightWallRear", Vector3(12.85, 2.0, -10.0), Vector3(0.3, 2.0, 4.0), Color(0.58, 0.60, 0.56), true)
 	_add_box(self, "RightWallFront", Vector3(12.85, 2.0, 3.0), Vector3(0.3, 4.0, 16.0), Color(0.58, 0.60, 0.56), true)
 	# Left-side opening at the forward end is the distinct exit.
-	_add_box(self, "LeftWallRear", Vector3(-12.85, 2.0, -3.0), Vector3(0.3, 4.0, 16.0), Color(0.58, 0.60, 0.56), true)
-	_add_box(self, "LeftWallFront", Vector3(-12.85, 2.0, 10.0), Vector3(0.3, 2.0, 2.0), Color(0.58, 0.60, 0.56), true)
+	_add_box(self, "LeftWallRear", Vector3(-12.85, 2.0, -10.0), Vector3(0.3, 4.0, 2.0), Color(0.58, 0.60, 0.56), true)
+	_add_box(self, "LeftWallFront", Vector3(-12.85, 2.0, 3.5), Vector3(0.3, 4.0, 15.0), Color(0.58, 0.60, 0.56), true)
 
 	# Four perimeter supports are kept outside the vehicle corridor.
 	for support_position in [
@@ -80,10 +80,10 @@ func _build_environment() -> void:
 	_add_box(self, "ServicePitMarker", Vector3(0, 0.085, -3.6), Vector3(5.8, 0.025, 0.08), Color(0.93, 0.85, 0.65))
 
 	# Lane markings clarify the distinct right/rear entrance and left/side exit.
-	_add_box(self, "EntryLane", Vector3(13.8, -0.005, -11.2), Vector3(3.4, 0.08, 7.0), Color(0.20, 0.23, 0.24))
-	_add_box(self, "ExitLane", Vector3(-14.2, -0.005, 10.8), Vector3(3.4, 0.08, 7.0), Color(0.20, 0.23, 0.24))
+	_add_box(self, "EntryLane", Vector3(13.8, -0.005, -10.5), Vector3(3.4, 0.08, 8.0), Color(0.20, 0.23, 0.24))
+	_add_box(self, "ExitLane", Vector3(-14.2, -0.005, -10.8), Vector3(3.4, 0.08, 8.0), Color(0.20, 0.23, 0.24))
 	_add_box(self, "EntryArrow", Vector3(12.0, 0.055, -8.7), Vector3(0.14, 0.025, 1.3), Color(0.32, 0.75, 0.58))
-	_add_box(self, "ExitArrow", Vector3(-12.0, 0.055, 8.8), Vector3(0.14, 0.025, 1.3), Color(0.95, 0.66, 0.28))
+	_add_box(self, "ExitArrow", Vector3(-12.0, 0.055, -7.0), Vector3(0.14, 0.025, 1.3), Color(0.95, 0.66, 0.28))
 
 	# Reserved host/comment staging remains modest and outside the service-bay footprint.
 	_add_box(self, "HostPlaceholderPlatform", Vector3(8.2, 0.28, 4.0), Vector3(2.5, 0.55, 2.0), Color(0.31, 0.35, 0.39))

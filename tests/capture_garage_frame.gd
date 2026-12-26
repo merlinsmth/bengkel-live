@@ -16,7 +16,6 @@ func _capture() -> void:
 		push_error("Camera is not inside the garage footprint and beneath the canopy.")
 		quit(1)
 		return
-	garage.get_node("LocalSimulatorUI").visible = false
 	var collision_count := 0
 	for child in garage.get_children():
 		if child is StaticBody3D:
@@ -25,16 +24,12 @@ func _capture() -> void:
 		push_error("Expected %d structural collision bodies; found %d." % [GarageLayout.SOLID_STRUCTURE_COUNT, collision_count])
 		quit(1)
 		return
-	var full_result := _save_frame("01-full-interior-garage.png")
-	if full_result != OK:
-		push_error("Failed to save full garage screenshot: %d" % full_result)
-		quit(1)
-		return
 
 	garage._on_arrival_pressed()
-	var actor = await _wait_for_vehicle(garage, func(vehicle): return vehicle.state == VehicleActor.STATE_ENTERING and vehicle.route_segment_index >= 2, 600)
+	garage.get_node("LocalSimulatorUI").visible = false
+	var actor = await _wait_for_vehicle(garage, func(vehicle): return vehicle.state == VehicleActor.STATE_ENTERING and vehicle.route_segment_index >= 3, 600)
 	if actor == null:
-		push_error("Timed out waiting for vehicle approach stage; no approach screenshot submitted.")
+		push_error("Timed out waiting for visible vehicle approach; no approach screenshot submitted.")
 		quit(1)
 		return
 	var approach_result := _save_frame("02-vehicle-approach-entry.png")
@@ -44,6 +39,7 @@ func _capture() -> void:
 		push_error("Timed out waiting for service stage; no service screenshot submitted.")
 		quit(1)
 		return
+	var full_result := _save_frame("01-full-interior-garage-with-vehicle.png")
 	var service_result := _save_frame("03-vehicle-at-service-bay.png")
 
 	actor = await _wait_for_vehicle(garage, func(vehicle): return vehicle.state == VehicleActor.STATE_LEAVING and vehicle.route_segment_index >= 5, 600)
@@ -59,12 +55,13 @@ func _capture() -> void:
 		quit(1)
 		return
 	var exit_result := _save_frame("05-vehicle-separate-side-exit.png")
-	if [approach_result, service_result, departure_result, exit_result].has(FAILED):
+	if [full_result, approach_result, service_result, departure_result, exit_result].has(FAILED):
 		push_error("One or more route-stage screenshots could not be saved.")
 		quit(1)
 		return
 	print("GARAGE_CAMERA_INTERIOR_ASSERTION=PASS")
-	print("PORTRAIT_GARAGE_SCREENSHOTS=full,approach,service,forward_departure,separate_exit")
+	print("GARAGE_STRUCTURAL_COLLISION_BODIES=%d" % collision_count)
+	print("PORTRAIT_GARAGE_SCREENSHOTS=full_with_vehicle,approach,service,forward_departure,separate_exit")
 	quit(0)
 
 func _camera_is_inside_garage(camera: Camera3D) -> bool:

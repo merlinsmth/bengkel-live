@@ -11,12 +11,12 @@ const CAMERA_TARGET := Vector3(0.0, 1.35, -1.0)
 const SOLID_STRUCTURE_COUNT := 13
 
 const ENTRY_POINT := Vector3(16.0, 0.12, -14.0)
-const ENTRY_APPROACH_POINT := Vector3(12.0, 0.12, -7.5)
-const ENTRY_BEND_POINT := Vector3(7.0, 0.12, -3.5)
+const ENTRY_APPROACH_POINT := Vector3(12.0, 0.12, -5.5)
+const ENTRY_BEND_POINT := Vector3(7.0, 0.12, -2.5)
 const SERVICE_POINT := Vector3(0.0, 0.12, 0.0)
-const EXIT_BEND_POINT := Vector3(-6.0, 0.12, 3.5)
-const EXIT_APPROACH_POINT := Vector3(-12.0, 0.12, 7.5)
-const EXIT_POINT := Vector3(-16.0, 0.12, 11.5)
+const EXIT_BEND_POINT := Vector3(-5.0, 0.12, -3.5)
+const EXIT_APPROACH_POINT := Vector3(-12.0, 0.12, -7.5)
+const EXIT_POINT := Vector3(-16.0, 0.12, -13.0)
 const VEHICLE_ROUTE: Array[Vector3] = [
 	ENTRY_POINT,
 	ENTRY_APPROACH_POINT,
