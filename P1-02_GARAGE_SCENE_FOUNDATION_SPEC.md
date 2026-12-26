@@ -1,25 +1,27 @@
 # BENGKEL LIVE — P1-02 GARAGE SCENE FOUNDATION SPECIFICATION
 
 **Document ID:** P1-02  
-**Status:** REVIEW DRAFT — NOT APPROVED  
+**Status:** IMPLEMENTATION BASELINE — REVIEW DRAFT  
 **Scope:** Core Prototype presentation only  
-**Implementation:** HOLD — no coding authorization  
+**Implementation:** AUTHORIZED under BL-046; placeholders only  
 **Governing decisions:** BL-040, BL-044, BL-045
 
 ## 1. Purpose
 
 Define the minimum observable garage scene required to validate the Core Prototype vehicle flow. The scene is a functional presentation baseline, not final art direction or a complete character behavior/animation specification.
 
-## 2. Approved visual reference
+## 2. Current owner visual direction
 
-Preserve the approved composition:
-- Bright, colorful roadside garage.
-- RONNN at the host desk in the left foreground, with screen/chat presentation.
-- One vehicle clearly visible in the central service area, primarily from the side.
-- Up to three temporary donor-backed mechanic positions around the vehicle; positions are occupied only when eligible donor-backed characters are active and may remain empty. Do not imply permanent background mechanic NPCs.
-- LIVE-style comment, supporter, and event panels may be represented as local visual placeholders only.
-- Vehicle entry is from the right side of the screen.
-- Character style is semi-chibi 3D.
+For the functional Core Prototype, use simple geometry while preserving this current layout direction:
+- Modern semi-outdoor pit-garage aesthetic beside an ordinary public road; this is not a racing circuit, pit lane, paddock, or grandstand environment.
+- Warm late-afternoon/sunset lighting, with garage lights beginning to turn on; colorful stylized presentation.
+- Elevated three-quarter game camera, slightly above character height, looking diagonally into the garage. Do not use a pure side view, top-down view, bird's-eye view, or CCTV framing.
+- Main service bay and vehicle remain the visual focus.
+- RONNN/host region is at the bottom-right; reserve bottom-left for TikTok-style comments. In the prototype these may be simple local placeholders.
+- No public road directly in front of the garage. Vehicle access uses the rear/side access road: enter through the designated rear/right-side entrance, move into the service bay, then leave through the separate exit route toward the public road (preferred building-side separation: entrance right, exit left). Keep traffic and staging out of the foreground; do not show a long visible queue.
+- Up to three temporary donor-backed mechanic positions may be represented, but remain empty unless explicitly simulated as occupied. Do not imply permanent background mechanic NPCs.
+- Character style is semi-chibi 3D; placeholder geometry is acceptable for the first trial.
+- These visual directions guide scene composition only and do not approve final art assets, production rendering, or a final UI.
 
 ## 3. Functional scene requirements
 
@@ -67,7 +69,7 @@ Final art assets, detailed character behavior, animation choreography, camera po
 
 ## 8. Review and implementation gate
 
-This is a review draft for the later full documentation audit. It does not authorize scene coding or asset production. Phase 1 remains HOLD until a separate explicit Project Owner instruction.
+Phase 1 Core Prototype implementation is authorized under BL-046. The first implementation may use primitive geometry and minimal placeholder UI to validate the garage scene and vehicle path. This does not authorize final asset production, complete character animation, production rendering, or production UI.
 
-**Status:** REVIEW DRAFT — NOT APPROVED.  
-**Implementation:** HOLD — no coding authorization.
+**Status:** IMPLEMENTATION BASELINE — REVIEW DRAFT.  
+**Implementation:** AUTHORIZED under BL-046, within the bounded Core Prototype scope.
