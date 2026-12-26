@@ -9,15 +9,17 @@ func _capture() -> void:
 	for _frame in range(8):
 		await process_frame
 	garage._on_arrival_pressed()
-	await create_timer(2.4).timeout
+	await create_timer(1.4).timeout
+	var entry_result := _save_frame("garage-route-entry.png")
+	await create_timer(1.0).timeout
 	var service_result := _save_frame("garage-route-service-bay.png")
 	await create_timer(4.3).timeout
 	var exit_result := _save_frame("garage-route-exit.png")
-	if service_result == OK and exit_result == OK:
-		print("GARAGE_ROUTE_SCREENSHOTS=artifacts/garage-route-service-bay.png, artifacts/garage-route-exit.png")
+	if entry_result == OK and service_result == OK and exit_result == OK:
+		print("GARAGE_ROUTE_SCREENSHOTS=entry, service-bay, exit")
 		quit(0)
 	else:
-		push_error("Could not save garage route screenshots. Service=%d Exit=%d" % [service_result, exit_result])
+		push_error("Could not save route screenshots. Entry=%d Service=%d Exit=%d" % [entry_result, service_result, exit_result])
 		quit(1)
 
 func _save_frame(file_name: String) -> int:
