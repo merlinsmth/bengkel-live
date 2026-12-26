@@ -16,8 +16,8 @@ func _run_tests() -> void:
 	_test_disallowed_source()
 	_test_fifo_processor()
 	await _test_normal_vehicle_completion()
-	_test_failure_from_each_active_state()
-	_test_next_queued_vehicle_after_failure()
+	await _test_failure_from_each_active_state()
+	await _test_next_queued_vehicle_after_failure()
 	if _failures == 0:
 		print("PASS: all BENGKEL LIVE core and lifecycle tests")
 		quit(0)
@@ -66,7 +66,11 @@ func _test_normal_vehicle_completion() -> void:
 	var actor = VehicleActor.new()
 	root.add_child(actor)
 	var finished: Array[String] = []
-	actor.lifecycle_finished.connect(func(_id: String, final_state: String): finished.append(final_state))
+	var session_active_at_finish: Array[bool] = []
+	actor.lifecycle_finished.connect(func(_id: String, final_state: String):
+		finished.append(final_state)
+		session_active_at_finish.append(actor.service_session_active)
+	)
 
 	# Test-only time scaling shortens the real wait while exercising the actual
 	# route tween, service timer, departure tween, completion, and cleanup callbacks.
@@ -76,11 +80,9 @@ func _test_normal_vehicle_completion() -> void:
 	await create_timer(0.7, true, false, true).timeout
 	Engine.time_scale = previous_time_scale
 
-	_check(actor.state == VehicleActor.STATE_COMPLETED, "normal route tween and service timer reach completed state")
-	_check(not actor.service_session_active, "normal completion invalidates service session")
-	_check(finished.size() == 1 and finished[0] == VehicleActor.STATE_COMPLETED, "normal completion emits lifecycle_finished exactly once")
-	actor._cleanup()
-	await process_frame
+	_check(finished.size() == 1 and finished[0] == VehicleActor.STATE_COMPLETED, "normal route tween and service timer reach completed state")
+	_check(session_active_at_finish.size() == 1 and not session_active_at_finish[0], "normal completion invalidates service session")
+	_check(finished.size() == 1, "normal completion emits lifecycle_finished exactly once")
 
 func _test_failure_from_each_active_state() -> void:
 	for active_state in [VehicleActor.STATE_ENTERING, VehicleActor.STATE_SERVICING, VehicleActor.STATE_LEAVING]:

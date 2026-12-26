@@ -34,36 +34,44 @@ jobs:
         shell: bash
         run: |
           set +e
-          godot --headless --path . --editor --quit
+          godot --headless --audio-driver Dummy --path . --editor --quit > /tmp/project-parse.log 2>&1
           result=$?
+          cat /tmp/project-parse.log
           echo "PROJECT_PARSE_EXIT_CODE=$result"
+          if grep -E "SCRIPT ERROR|ERROR:" /tmp/project-parse.log; then exit 1; fi
           exit "$result"
 
       - name: Launch configured main scene with software display
         shell: bash
         run: |
           set +e
-          xvfb-run -a godot --path . --quit-after 10
+          xvfb-run -a godot --audio-driver Dummy --path . --quit-after 10 > /tmp/main-scene.log 2>&1
           result=$?
+          cat /tmp/main-scene.log
           echo "MAIN_SCENE_LAUNCH_EXIT_CODE=$result"
+          if grep -E "SCRIPT ERROR|ERROR:" /tmp/main-scene.log; then exit 1; fi
           exit "$result"
 
       - name: Run core and lifecycle tests
         shell: bash
         run: |
           set +e
-          godot --headless --path . --script res://tests/run_tests.gd
+          godot --headless --audio-driver Dummy --path . --script res://tests/run_tests.gd > /tmp/headless-tests.log 2>&1
           result=$?
+          cat /tmp/headless-tests.log
           echo "HEADLESS_TEST_EXIT_CODE=$result"
+          if grep -E "SCRIPT ERROR|ERROR:|FAIL:" /tmp/headless-tests.log; then exit 1; fi
           exit "$result"
 
       - name: Capture garage route frame
         shell: bash
         run: |
           set +e
-          xvfb-run -a godot --path . --script res://tests/capture_garage_frame.gd
+          xvfb-run -a godot --audio-driver Dummy --path . --script res://tests/capture_garage_frame.gd > /tmp/route-capture.log 2>&1
           result=$?
+          cat /tmp/route-capture.log
           echo "ROUTE_CAPTURE_EXIT_CODE=$result"
+          if grep -E "SCRIPT ERROR|ERROR:" /tmp/route-capture.log; then exit 1; fi
           exit "$result"
 
       - name: Upload route inspection image

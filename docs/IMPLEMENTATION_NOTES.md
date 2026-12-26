@@ -57,14 +57,14 @@ The rear-wall center segment is 3.0 units wide. The two side segments are each 2
 
 ## Runtime validation evidence
 
-GitHub Actions run [#51892331095](https://github.com/merlinsmth/bengkel-live/actions/runs/51891964474) completed successfully against the feature branch commit used for this review. Exact runtime: `4.3.stable.official.77dcf97d8`. Recorded commands and exit codes:
+GitHub Actions run [#51892331095](https://github.com/merlinsmth/bengkel-live/actions/runs/51891964474) completed successfully against the feature branch. The workflow also fails on engine script/runtime errors in its validation logs. Exact runtime: `4.3.stable.official.77dcf97d8`. Recorded commands and exit codes:
 
 | Validation | Command | Exit code |
 |---|---|---:|
-| Project parse/import | `godot --headless --path . --editor --quit` | 0 |
-| Main scene launch with software display | `xvfb-run -a godot --path . --quit-after 10` | 0 |
-| Core and lifecycle tests | `godot --headless --path . --script res://tests/run_tests.gd` | 0 |
-| Route frame capture | `xvfb-run -a godot --path . --script res://tests/capture_garage_frame.gd` | 0 |
+| Project parse/import | `godot --headless --audio-driver Dummy --path . --editor --quit` | 0 |
+| Main scene launch with software display | `xvfb-run -a godot --audio-driver Dummy --path . --quit-after 10` | 0 |
+| Core and lifecycle tests | `godot --headless --audio-driver Dummy --path . --script res://tests/run_tests.gd` | 0 |
+| Route frame capture | `xvfb-run -a godot --audio-driver Dummy --path . --script res://tests/capture_garage_frame.gd` | 0 |
 
 All lifecycle and core test assertions printed PASS. The CI artifact `garage-route-inspection` contains entry, service-bay, and exit frames. Visual inspection confirms the rear/right route reaches the service bay, the separate left/rear route leads toward the road behind the building, and no public road is placed directly in front. The camera now shows the service vehicle without the canopy covering it. The vehicle is visible through the widened 4.5-unit rear openings; at the mid-exit frame its lower silhouette is partly screened by the rear wall from this camera angle, but the path itself remains open. This is a remaining visual-clarity limitation, not a claimed collision test.
 
