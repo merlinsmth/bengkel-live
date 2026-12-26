@@ -21,11 +21,24 @@ var _event_processor
 var _active_vehicle
 var _arrival_counter := 0
 var _last_event: Dictionary = {}
+var _garage_camera: Camera3D
+var _camera_focus: Vector3
 var _status_label: Label
 var _queue_label: Label
 var _arrival_button: Button
 
+func _process(delta: float) -> void:
+	if not is_instance_valid(_garage_camera):
+		return
+	var desired_focus := CAMERA_TARGET
+	if is_instance_valid(_active_vehicle):
+		# Fixed interior camera position with a gentle pan; bias keeps the service bay in context.
+		desired_focus = _active_vehicle.global_position.lerp(Layout.SERVICE_POINT, 0.32) + Vector3.UP * 1.1
+	_camera_focus = _camera_focus.lerp(desired_focus, 1.0 - exp(-delta * 3.8))
+	_garage_camera.look_at(_camera_focus, Vector3.UP)
+
 func _ready() -> void:
+	_camera_focus = CAMERA_TARGET
 	_build_environment()
 	_build_camera_and_lighting()
 	_build_operator_ui()
@@ -90,13 +103,13 @@ func _build_environment() -> void:
 	_add_box(self, "CommentAreaPlaceholder", Vector3(-8.0, 0.18, 8.0), Vector3(3.0, 0.28, 2.5), Color(0.25, 0.30, 0.34))
 
 func _build_camera_and_lighting() -> void:
-	var camera := Camera3D.new()
-	camera.name = "InteriorThreeQuarterCamera"
-	camera.position = CAMERA_POSITION
-	camera.fov = Layout.CAMERA_FOV
-	camera.current = true
-	add_child(camera)
-	camera.look_at(CAMERA_TARGET, Vector3.UP)
+	_garage_camera = Camera3D.new()
+	_garage_camera.name = "InteriorThreeQuarterCamera"
+	_garage_camera.position = CAMERA_POSITION
+	_garage_camera.fov = Layout.CAMERA_FOV
+	_garage_camera.current = true
+	add_child(_garage_camera)
+	_garage_camera.look_at(CAMERA_TARGET, Vector3.UP)
 
 	var sun := DirectionalLight3D.new()
 	sun.name = "WarmLateAfternoonLight"
