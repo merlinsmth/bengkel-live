@@ -43,7 +43,7 @@ The workflow installs Godot 4.3.0 and records:
 - Configured main-scene headless launch command and exit code.
 - Headless core/lifecycle test command and exit code.
 
-The workflow has been added to the PR branch. Until a GitHub Actions run completes successfully, no Godot runtime result is claimed as passed. Physical vivo Y19s testing remains unperformed.
+Successful validation evidence for the exact pre-Android-build commit f17e3fd05f5675ea927c8f5c39c868b02773a549: [GitHub Actions run #51892728833](https://github.com/merlinsmth/bengkel-live/actions/runs/51892728833), conclusion SUCCESS. Godot runtime: 4.3.stable.official.77dcf97d8. The run validated project parse/import, main-scene launch, headless core/lifecycle tests, and route-frame capture. This evidence applies to commit f17e3fd05f5675ea927c8f5c39c868b02773a549; the Android export job added in this update is validated separately by its own run. Physical vivo Y19s testing remains NOT DONE.
 
 ## Route and geometry inspection — source-level only
 
@@ -68,4 +68,4 @@ GitHub Actions run [#51892647740](https://github.com/merlinsmth/bengkel-live/act
 
 All lifecycle and core test assertions printed PASS. The CI artifact `garage-route-inspection` contains entry, service-bay, and exit frames. Visual inspection confirms the rear/right route reaches the service bay, the separate left/rear route leads toward the road behind the building, and no public road is placed directly in front. The camera now shows the service vehicle without the canopy covering it. The vehicle is visible through the widened 4.5-unit rear openings; at the mid-exit frame its lower silhouette is partly screened by the rear wall from this camera angle, but the path itself remains open. This is a remaining visual-clarity limitation, not a claimed collision test.
 
-Android export/device validation on the physical vivo Y19s and Compatibility-vs-Mobile renderer comparison remain unperformed and are not claimed.
+Android export/device validation on the physical vivo Y19s remains NOT DONE until an APK is installed and exercised on that device. Compatibility-vs-Mobile renderer comparison also remains NOT DONE and no final renderer is selected.
