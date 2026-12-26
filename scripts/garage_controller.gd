@@ -50,7 +50,7 @@ func _build_environment() -> void:
 		_add_box(self, "RearRoadDash", Vector3(x, 0.01, -15.5), Vector3(2.0, 0.025, 0.09), Color(0.88, 0.84, 0.69))
 
 	# Large semi-outdoor canopy. Open camera-facing side keeps the service activity readable.
-	_add_box(self, "CanopyRoof", Vector3(0, ROOF_TOP_Y, 0), Vector3(GARAGE_WIDTH, 0.5, GARAGE_DEPTH), Color(0.18, 0.25, 0.28))
+	_add_box(self, "CanopyRoof", Vector3(0, ROOF_TOP_Y, 0), Vector3(GARAGE_WIDTH, 0.5, GARAGE_DEPTH), Color(0.18, 0.25, 0.28), true)
 	_add_box(self, "RearWallLeft", Vector3(-7.0, 2.0, -10.85), Vector3(12.0, 4.0, 0.3), Color(0.67, 0.62, 0.53), true)
 	_add_box(self, "RearWallCenter", Vector3(3.0, 2.0, -10.85), Vector3(7.0, 4.0, 0.3), Color(0.67, 0.62, 0.53), true)
 	# Rear/right corner remains open for the vehicle entrance.

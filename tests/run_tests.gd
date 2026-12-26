@@ -80,11 +80,19 @@ func _test_vehicle_route_is_forward_and_uses_distinct_exit() -> void:
 	_check(points[3].distance_to(GarageLayout.SERVICE_POINT) < 0.001, "vehicle stops at service bay")
 	_check(points[5].x < 0.0 and points[5].z < 0.0, "exit approaches the separate left-side opening")
 	_check(points[6].x < -GarageLayout.GARAGE_HALF_WIDTH and points[6].z < 0.0, "vehicle leaves through the left-side exit")
+	var entry_crossing_z := _crossing_z_at_x(points[0], points[1], GarageLayout.RIGHT_WALL_X)
+	var exit_crossing_z := _crossing_z_at_x(points[5], points[6], GarageLayout.LEFT_WALL_X)
+	_check(entry_crossing_z > GarageLayout.ENTRY_OPENING_Z_MIN and entry_crossing_z < GarageLayout.ENTRY_OPENING_Z_MAX, "entry route crosses the right wall only through its opening")
+	_check(exit_crossing_z > GarageLayout.EXIT_OPENING_Z_MIN and exit_crossing_z < GarageLayout.EXIT_OPENING_Z_MAX, "exit route crosses the left wall only through its separate opening")
 	for index in range(1, points.size()):
 		var direction := (points[index] - points[index - 1]).normalized()
 		var yaw := atan2(direction.x, direction.z)
 		var forward := Vector3(sin(yaw), 0.0, cos(yaw))
 		_check(direction.dot(forward) > 0.999, "route segment %d aligns with vehicle local +Z forward" % index)
+
+func _crossing_z_at_x(start: Vector3, finish: Vector3, x_plane: float) -> float:
+	var amount := (x_plane - start.x) / (finish.x - start.x)
+	return lerpf(start.z, finish.z, amount)
 
 func _test_normal_vehicle_completion() -> void:
 	var actor = VehicleActor.new()

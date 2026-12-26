@@ -8,7 +8,13 @@ const ROOF_UNDERSIDE_Y := 7.05
 const ROOF_TOP_Y := 7.3
 const CAMERA_POSITION := Vector3(8.5, 5.7, 7.8)
 const CAMERA_TARGET := Vector3(0.0, 1.35, -1.0)
-const SOLID_STRUCTURE_COUNT := 13
+const SOLID_STRUCTURE_COUNT := 14
+const RIGHT_WALL_X := 12.85
+const ENTRY_OPENING_Z_MIN := -8.0
+const ENTRY_OPENING_Z_MAX := -5.0
+const LEFT_WALL_X := -12.85
+const EXIT_OPENING_Z_MIN := -9.0
+const EXIT_OPENING_Z_MAX := -4.0
 
 const ENTRY_POINT := Vector3(16.0, 0.12, -14.0)
 const ENTRY_APPROACH_POINT := Vector3(12.0, 0.12, -5.5)
