@@ -1,9 +1,9 @@
 # BENGKEL LIVE — P1-03 EVENT ENVELOPE & BASIC VALIDATION SPECIFICATION
 
 **Document ID:** P1-03  
-**Status:** REVIEW DRAFT — NOT APPROVED  
+**Status:** IMPLEMENTATION BASELINE — REVIEW DRAFT  
 **Scope:** Core Prototype local event path only  
-**Implementation:** HOLD — no coding authorization  
+**Implementation:** AUTHORIZED under BL-046; local simulation only  
 **Governing documents:** EVENT_CONTRACT.md, BL-035, BL-040, BL-042
 
 ## 1. Purpose
@@ -87,7 +87,7 @@ Production-grade validation, field length/range limits not established in the ca
 
 ## 9. Review and implementation gate
 
-This is a review draft for the later full documentation audit. EVENT_CONTRACT.md and approved decisions take precedence. No code or implementation is authorized. Phase 1 remains HOLD until a separate explicit Project Owner instruction.
+Phase 1 Core Prototype implementation is authorized under BL-046. EVENT_CONTRACT.md and approved decisions take precedence. This authorization covers only the local prototype path; it does not authorize production validation, live connectors, or new operational policies.
 
-**Status:** REVIEW DRAFT — NOT APPROVED.  
-**Implementation:** HOLD — no coding authorization.
+**Status:** IMPLEMENTATION BASELINE — REVIEW DRAFT.  
+**Implementation:** AUTHORIZED under BL-046, within the bounded Core Prototype scope.
