@@ -78,8 +78,8 @@ func _test_vehicle_route_is_forward_and_uses_distinct_exit() -> void:
 	_check(points.size() == 7, "route includes separate entry, bay approach and exit waypoints")
 	_check(points[1].x > 0.0 and points[1].z < 0.0, "entrance approaches from rear/right")
 	_check(points[3].distance_to(GarageLayout.SERVICE_POINT) < 0.001, "vehicle stops at service bay")
-	_check(points[5].x < 0.0 and points[5].z > 0.0, "exit approaches the separate left-side opening")
-	_check(points[6].x < -GarageLayout.GARAGE_HALF_WIDTH and points[6].z > 0.0, "vehicle leaves through the left-side exit")
+	_check(points[5].x < 0.0 and points[5].z < 0.0, "exit approaches the separate left-side opening")
+	_check(points[6].x < -GarageLayout.GARAGE_HALF_WIDTH and points[6].z < 0.0, "vehicle leaves through the left-side exit")
 	for index in range(1, points.size()):
 		var direction := (points[index] - points[index - 1]).normalized()
 		var yaw := atan2(direction.x, direction.z)
