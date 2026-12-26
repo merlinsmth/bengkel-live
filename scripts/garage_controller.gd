@@ -13,12 +13,12 @@ const ROOF_TOP_Y := 7.3
 
 # Route order is continuous and forward-facing: rear/right road -> bay -> left-side road.
 const ENTRY_POINT := Vector3(16.0, 0.12, -14.0)
-const ENTRY_APPROACH_POINT := Vector3(12.0, 0.12, -9.0)
-const ENTRY_BEND_POINT := Vector3(7.0, 0.12, -5.0)
+const ENTRY_APPROACH_POINT := Vector3(12.0, 0.12, -7.5)
+const ENTRY_BEND_POINT := Vector3(7.0, 0.12, -3.5)
 const SERVICE_POINT := Vector3(0.0, 0.12, 0.0)
-const EXIT_BEND_POINT := Vector3(-6.0, 0.12, 5.0)
-const EXIT_APPROACH_POINT := Vector3(-12.0, 0.12, 9.0)
-const EXIT_POINT := Vector3(-16.0, 0.12, 13.0)
+const EXIT_BEND_POINT := Vector3(-6.0, 0.12, 3.5)
+const EXIT_APPROACH_POINT := Vector3(-12.0, 0.12, 7.5)
+const EXIT_POINT := Vector3(-16.0, 0.12, 11.5)
 const VEHICLE_ROUTE: Array[Vector3] = [
 	ENTRY_POINT,
 	ENTRY_APPROACH_POINT,

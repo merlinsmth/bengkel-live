@@ -16,6 +16,7 @@ func _capture() -> void:
 		push_error("Camera is not inside the garage footprint and beneath the canopy.")
 		quit(1)
 		return
+	garage.get_node("LocalSimulatorUI").visible = false
 	var full_result := _save_frame("01-full-interior-garage.png")
 	if full_result != OK:
 		push_error("Failed to save full garage screenshot: %d" % full_result)
