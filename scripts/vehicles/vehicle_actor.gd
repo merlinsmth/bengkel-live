@@ -9,10 +9,14 @@ const STATE_SERVICING := "servicing"
 const STATE_LEAVING := "leaving"
 const STATE_COMPLETED := "completed"
 const STATE_FAILED := "failed"
+const SERVICE_ROUTE_INDEX := 3
+const LOCAL_FORWARD_AXIS := Vector3(0.0, 0.0, 1.0) # Placeholder vehicle nose points along local +Z.
 
 var vehicle_instance_id := ""
 var state := STATE_WAITING
 var service_session_active := true
+var route_segment_index := 0
+var _route_points: Array = []
 var _cleanup_done := false
 var _movement_tween: Tween
 
@@ -20,23 +24,59 @@ func configure(instance_id: String) -> void:
 	vehicle_instance_id = instance_id
 	_build_placeholder_vehicle()
 
-func start_route(entry_point: Vector3, entry_bend_point: Vector3, service_point: Vector3, exit_bend_point: Vector3, exit_point: Vector3) -> void:
-	if state != STATE_WAITING: return
-	global_position = entry_point
+func start_route(route_points: Array) -> void:
+	if state != STATE_WAITING or route_points.size() < SERVICE_ROUTE_INDEX + 2:
+		return
+	_route_points = route_points.duplicate()
+	global_position = _route_points[0]
+	route_segment_index = 1
 	if not _transition(STATE_ENTERING):
 		fail_lifecycle()
 		return
-	_face_toward(entry_bend_point)
-	_movement_tween = create_tween()
-	_movement_tween.tween_property(self, "global_position", entry_bend_point, 1.0).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-	_movement_tween.tween_callback(_move_to_service.bind(service_point, exit_bend_point, exit_point))
+	_move_to_next_route_point()
 
-func _move_to_service(service_point: Vector3, exit_bend_point: Vector3, exit_point: Vector3) -> void:
-	if state != STATE_ENTERING: return
-	_face_toward(service_point)
+func _move_to_next_route_point() -> void:
+	if route_segment_index >= _route_points.size():
+		if state == STATE_LEAVING:
+			_complete_lifecycle()
+		return
+	var target: Vector3 = _route_points[route_segment_index]
+	var direction := target - global_position
+	direction.y = 0.0
+	if direction.length_squared() < 0.0001:
+		_on_route_segment_completed()
+		return
+	var target_yaw := atan2(direction.x, direction.z)
+	var duration := clampf(direction.length() / 5.0, 0.65, 1.5)
 	_movement_tween = create_tween()
-	_movement_tween.tween_property(self, "global_position", service_point, 1.25).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-	_movement_tween.tween_callback(_begin_service.bind(exit_bend_point, exit_point))
+	_movement_tween.tween_property(self, "rotation:y", target_yaw, 0.38).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	_movement_tween.tween_property(self, "global_position", target, duration).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	_movement_tween.tween_callback(_on_route_segment_completed)
+
+func _on_route_segment_completed() -> void:
+	if state != STATE_ENTERING and state != STATE_LEAVING:
+		return
+	if state == STATE_ENTERING and route_segment_index == SERVICE_ROUTE_INDEX:
+		_begin_service()
+		return
+	route_segment_index += 1
+	_move_to_next_route_point()
+
+func _begin_service() -> void:
+	if not _transition(STATE_SERVICING):
+		fail_lifecycle()
+		return
+	var service_timer := get_tree().create_timer(3.0)
+	service_timer.timeout.connect(_begin_departure)
+
+func _begin_departure() -> void:
+	if state != STATE_SERVICING:
+		return
+	if not _transition(STATE_LEAVING):
+		fail_lifecycle()
+		return
+	route_segment_index += 1
+	_move_to_next_route_point()
 
 func fail_lifecycle() -> void:
 	if state == STATE_COMPLETED or state == STATE_FAILED:
@@ -50,41 +90,6 @@ func fail_lifecycle() -> void:
 	if _movement_tween and _movement_tween.is_running():
 		_movement_tween.kill()
 	_cleanup()
-
-func _begin_service(exit_bend_point: Vector3, exit_point: Vector3) -> void:
-	if state != STATE_ENTERING:
-		return
-	if not _transition(STATE_SERVICING):
-		fail_lifecycle()
-		return
-	# Placeholder visual service beat; this is not an AI/TTS timeout.
-	var service_timer := get_tree().create_timer(3.0)
-	service_timer.timeout.connect(_begin_departure.bind(exit_bend_point, exit_point))
-
-func _begin_departure(exit_bend_point: Vector3, exit_point: Vector3) -> void:
-	if state != STATE_SERVICING: return
-	if not _transition(STATE_LEAVING):
-		fail_lifecycle()
-		return
-	_face_toward(exit_bend_point)
-	_movement_tween = create_tween()
-	_movement_tween.tween_property(self, "global_position", exit_bend_point, 1.0).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-	_movement_tween.tween_callback(_move_to_exit.bind(exit_point))
-
-func _move_to_exit(exit_point: Vector3) -> void:
-	if state != STATE_LEAVING: return
-	_face_toward(exit_point)
-	_movement_tween = create_tween()
-	_movement_tween.tween_property(self, "global_position", exit_point, 1.25).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-	_movement_tween.tween_callback(_complete_lifecycle)
-
-func _face_toward(target: Vector3) -> void:
-	var direction := target - global_position
-	direction.y = 0.0
-	if direction.length_squared() < 0.0001: return
-	var target_yaw := atan2(-direction.x, -direction.z)
-	var rotation_tween := create_tween()
-	rotation_tween.tween_property(self, "rotation:y", target_yaw, 0.45).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 
 func _complete_lifecycle() -> void:
 	if state != STATE_LEAVING:
@@ -118,26 +123,63 @@ func _cleanup() -> void:
 	queue_free()
 
 func _build_placeholder_vehicle() -> void:
+	# Explicit visual nose at local +Z removes ambiguity in the forward-axis convention.
 	var body := MeshInstance3D.new()
 	body.name = "PlaceholderCarBody"
 	var body_mesh := BoxMesh.new()
-	body_mesh.size = Vector3(1.55, 0.62, 2.8)
+	body_mesh.size = Vector3(1.75, 0.68, 3.25)
 	body.mesh = body_mesh
 	body.position = Vector3(0, 0.72, 0)
 	body.material_override = _material(Color(0.16, 0.43, 0.66))
 	add_child(body)
 
+	var hood := MeshInstance3D.new()
+	hood.name = "FrontHood"
+	var hood_mesh := BoxMesh.new()
+	hood_mesh.size = Vector3(1.48, 0.16, 0.82)
+	hood.mesh = hood_mesh
+	hood.position = Vector3(0, 1.08, 0.92)
+	hood.material_override = _material(Color(0.20, 0.49, 0.72))
+	add_child(hood)
+
+	var front_bumper := MeshInstance3D.new()
+	front_bumper.name = "FrontBumper"
+	var bumper_mesh := BoxMesh.new()
+	bumper_mesh.size = Vector3(1.72, 0.20, 0.16)
+	front_bumper.mesh = bumper_mesh
+	front_bumper.position = Vector3(0, 0.49, 1.68)
+	front_bumper.material_override = _material(Color(0.12, 0.15, 0.17))
+	add_child(front_bumper)
+
+	for side in [-1.0, 1.0]:
+		var headlight := MeshInstance3D.new()
+		headlight.name = "FrontHeadlight"
+		var light_mesh := BoxMesh.new()
+		light_mesh.size = Vector3(0.28, 0.12, 0.08)
+		headlight.mesh = light_mesh
+		headlight.position = Vector3(side * 0.58, 0.78, 1.66)
+		headlight.material_override = _material(Color(1.0, 0.88, 0.55))
+		add_child(headlight)
+		var taillight := MeshInstance3D.new()
+		taillight.name = "RearTaillight"
+		var tail_mesh := BoxMesh.new()
+		tail_mesh.size = Vector3(0.28, 0.12, 0.08)
+		taillight.mesh = tail_mesh
+		taillight.position = Vector3(side * 0.58, 0.78, -1.66)
+		taillight.material_override = _material(Color(0.82, 0.12, 0.10))
+		add_child(taillight)
+
 	var cabin := MeshInstance3D.new()
 	cabin.name = "Cabin"
 	var cabin_mesh := BoxMesh.new()
-	cabin_mesh.size = Vector3(1.18, 0.58, 1.35)
+	cabin_mesh.size = Vector3(1.28, 0.58, 1.38)
 	cabin.mesh = cabin_mesh
-	cabin.position = Vector3(0, 1.27, -0.12)
+	cabin.position = Vector3(0, 1.28, -0.28)
 	cabin.material_override = _material(Color(0.32, 0.55, 0.66, 0.82))
 	add_child(cabin)
 
 	for side in [-1.0, 1.0]:
-		for axle in [-0.88, 0.88]:
+		for axle in [-0.98, 0.98]:
 			var wheel := MeshInstance3D.new()
 			wheel.name = "Wheel"
 			var wheel_mesh := CylinderMesh.new()
@@ -145,7 +187,7 @@ func _build_placeholder_vehicle() -> void:
 			wheel_mesh.bottom_radius = 0.31
 			wheel_mesh.height = 0.2
 			wheel.mesh = wheel_mesh
-			wheel.position = Vector3(side * 0.79, 0.43, axle)
+			wheel.position = Vector3(side * 0.88, 0.43, axle)
 			wheel.rotation.z = PI / 2.0
 			wheel.material_override = _material(Color(0.045, 0.05, 0.06))
 			add_child(wheel)
@@ -156,7 +198,7 @@ func _build_placeholder_vehicle() -> void:
 	driver_mesh.radius = 0.19
 	driver_mesh.height = 0.38
 	driver.mesh = driver_mesh
-	driver.position = Vector3(-0.28, 1.28, -0.16)
+	driver.position = Vector3(-0.28, 1.28, -0.20)
 	driver.material_override = _material(Color(0.88, 0.69, 0.48))
 	add_child(driver)
 

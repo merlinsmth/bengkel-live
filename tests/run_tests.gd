@@ -3,6 +3,7 @@ extends SceneTree
 const Validator = preload("res://scripts/core/event_validator.gd")
 const Processor = preload("res://scripts/core/event_processor.gd")
 const VehicleActor = preload("res://scripts/vehicles/vehicle_actor.gd")
+const GarageController = preload("res://scripts/garage_controller.gd")
 
 var _failures := 0
 
@@ -15,11 +16,13 @@ func _run_tests() -> void:
 	_test_duplicate_submission()
 	_test_disallowed_source()
 	_test_fifo_processor()
+	_test_garage_camera_and_collision_layout()
+	_test_vehicle_route_is_forward_and_uses_distinct_exit()
 	await _test_normal_vehicle_completion()
 	await _test_failure_from_each_active_state()
 	await _test_next_queued_vehicle_after_failure()
 	if _failures == 0:
-		print("PASS: all BENGKEL LIVE core and lifecycle tests")
+		print("PASS: all BENGKEL LIVE core, lifecycle, garage layout and route tests")
 		quit(0)
 	else:
 		push_error("FAIL: %d test(s) failed" % _failures)
@@ -62,6 +65,36 @@ func _test_fifo_processor() -> void:
 	_check(received == ["evt_A", "evt_B"], "FIFO follows acceptance order, not timestamp")
 	processor.free()
 
+func _test_garage_camera_and_collision_layout() -> void:
+	var garage = load("res://scenes/garage.tscn").instantiate()
+	root.add_child(garage)
+	await process_frame
+	var camera: Camera3D = garage.get_node("InteriorThreeQuarterCamera")
+	_check(camera.position.x > 0.0 and camera.position.x < GarageController.GARAGE_HALF_WIDTH, "camera is inside garage width")
+	_check(camera.position.z > 0.0 and camera.position.z < GarageController.GARAGE_HALF_DEPTH, "camera is inside garage depth")
+	_check(camera.position.y < GarageController.ROOF_UNDERSIDE_Y and camera.position.y > 2.0, "camera is elevated but physically under roof")
+	_check(GarageController.GARAGE_WIDTH > 20.0 and GarageController.GARAGE_DEPTH > 18.0, "garage footprint is enlarged for interior camera")
+	var collision_count := 0
+	for child in garage.get_children():
+		if child is StaticBody3D:
+			collision_count += 1
+	_check(collision_count >= 10, "workshop walls, roof supports and floor have collision geometry")
+	garage.queue_free()
+	await process_frame
+
+func _test_vehicle_route_is_forward_and_uses_distinct_exit() -> void:
+	var points: Array[Vector3] = GarageController.VEHICLE_ROUTE
+	_check(points.size() == 7, "route includes separate entry, bay approach and exit waypoints")
+	_check(points[1].x > 0.0 and points[1].z < 0.0, "entrance approaches from rear/right")
+	_check(points[3].distance_to(GarageController.SERVICE_POINT) < 0.001, "vehicle stops at service bay")
+	_check(points[5].x < 0.0 and points[5].z > 0.0, "exit approaches the separate left-side opening")
+	_check(points[6].x < -GarageController.GARAGE_HALF_WIDTH and points[6].z > 0.0, "vehicle leaves through the left-side exit")
+	for index in range(1, points.size()):
+		var direction := (points[index] - points[index - 1]).normalized()
+		var yaw := atan2(direction.x, direction.z)
+		var forward := Vector3(sin(yaw), 0.0, cos(yaw))
+		_check(direction.dot(forward) > 0.999, "route segment %d aligns with vehicle local +Z forward" % index)
+
 func _test_normal_vehicle_completion() -> void:
 	var actor = VehicleActor.new()
 	root.add_child(actor)
@@ -71,16 +104,12 @@ func _test_normal_vehicle_completion() -> void:
 		finished.append(final_state)
 		session_active_at_finish.append(actor.service_session_active)
 	)
-
-	# Test-only time scaling shortens the real wait while exercising the actual
-	# route tween, service timer, departure tween, completion, and cleanup callbacks.
 	var previous_time_scale := Engine.time_scale
 	Engine.time_scale = 20.0
-	actor.start_route(Vector3(4.0, 0.12, -8.2), Vector3(3.0, 0.12, -4.0), Vector3(0.0, 0.12, 0.0), Vector3(-3.0, 0.12, -4.0), Vector3(-4.0, 0.12, -8.2))
-	await create_timer(0.7, true, false, true).timeout
+	actor.start_route(GarageController.VEHICLE_ROUTE.duplicate())
+	await create_timer(1.2, true, false, true).timeout
 	Engine.time_scale = previous_time_scale
-
-	_check(finished.size() == 1 and finished[0] == VehicleActor.STATE_COMPLETED, "normal route tween and service timer reach completed state")
+	_check(finished.size() == 1 and finished[0] == VehicleActor.STATE_COMPLETED, "forward route tween and service timer reach completed state")
 	_check(session_active_at_finish.size() == 1 and not session_active_at_finish[0], "normal completion invalidates service session")
 	_check(finished.size() == 1, "normal completion emits lifecycle_finished exactly once")
 
