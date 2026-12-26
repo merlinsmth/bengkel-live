@@ -73,7 +73,6 @@ func _test_normal_vehicle_completion() -> void:
 	_check(transitions_ok and actor.state == VehicleActor.STATE_COMPLETED, "normal vehicle follows entering → servicing → leaving → completed")
 	_check(not actor.service_session_active, "normal completion invalidates service session")
 	_check(finished.size() == 1 and finished[0] == VehicleActor.STATE_COMPLETED, "normal completion emits lifecycle_finished exactly once")
-	await process_frame
 
 func _test_failure_from_each_active_state() -> void:
 	for active_state in [VehicleActor.STATE_ENTERING, VehicleActor.STATE_SERVICING, VehicleActor.STATE_LEAVING]:
@@ -88,7 +87,6 @@ func _test_failure_from_each_active_state() -> void:
 		_check(actor.state == VehicleActor.STATE_FAILED, "failure from %s reaches failed terminal state" % active_state)
 		_check(not actor.service_session_active, "failure from %s invalidates session" % active_state)
 		_check(finished.size() == 1 and finished[0] == VehicleActor.STATE_FAILED, "cleanup from %s is idempotent" % active_state)
-	await process_frame
 
 func _test_next_queued_vehicle_after_failure() -> void:
 	var processor = Processor.new()
