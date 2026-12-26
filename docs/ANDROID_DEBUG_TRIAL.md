@@ -26,6 +26,10 @@ adb uninstall com.bengkel.live.prototype
 adb install BengkelLive-CorePrototype-debug.apk
 ```
 
+## Portrait display check
+
+The build requests portrait orientation in both project settings and Android export preset. The intended viewport is 720 × 1280 (9:16). This is configuration evidence, not physical-device proof; verify that the vivo Y19s launches in portrait, rotates as expected, and keeps the garage, simulator controls and vehicle route visible. Record the actual display resolution and Android version rather than assuming them.
+
 ## Trial sequence
 
 1. Launch the app and wait for the garage scene and **BENGKEL LIVE | LOCAL SIMULATOR** panel.

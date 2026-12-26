@@ -76,7 +76,7 @@ func _test_normal_vehicle_completion() -> void:
 	# route tween, service timer, departure tween, completion, and cleanup callbacks.
 	var previous_time_scale := Engine.time_scale
 	Engine.time_scale = 20.0
-	actor.start_route(Vector3(5.1, 0.12, -9.0), Vector3(0.0, 0.12, 0.0), Vector3(-5.1, 0.12, -9.0))
+	actor.start_route(Vector3(4.0, 0.12, -8.2), Vector3(3.0, 0.12, -4.0), Vector3(0.0, 0.12, 0.0), Vector3(-3.0, 0.12, -4.0), Vector3(-4.0, 0.12, -8.2))
 	await create_timer(0.7, true, false, true).timeout
 	Engine.time_scale = previous_time_scale
 

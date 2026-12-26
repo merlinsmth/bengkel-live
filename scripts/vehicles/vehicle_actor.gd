@@ -20,16 +20,23 @@ func configure(instance_id: String) -> void:
 	vehicle_instance_id = instance_id
 	_build_placeholder_vehicle()
 
-func start_route(entry_point: Vector3, service_point: Vector3, exit_point: Vector3) -> void:
-	if state != STATE_WAITING:
-		return
+func start_route(entry_point: Vector3, entry_bend_point: Vector3, service_point: Vector3, exit_bend_point: Vector3, exit_point: Vector3) -> void:
+	if state != STATE_WAITING: return
 	global_position = entry_point
 	if not _transition(STATE_ENTERING):
 		fail_lifecycle()
 		return
+	_face_toward(entry_bend_point)
 	_movement_tween = create_tween()
-	_movement_tween.tween_property(self, "global_position", service_point, 2.2).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-	_movement_tween.tween_callback(_begin_service.bind(exit_point))
+	_movement_tween.tween_property(self, "global_position", entry_bend_point, 1.0).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	_movement_tween.tween_callback(_move_to_service.bind(service_point, exit_bend_point, exit_point))
+
+func _move_to_service(service_point: Vector3, exit_bend_point: Vector3, exit_point: Vector3) -> void:
+	if state != STATE_ENTERING: return
+	_face_toward(service_point)
+	_movement_tween = create_tween()
+	_movement_tween.tween_property(self, "global_position", service_point, 1.25).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	_movement_tween.tween_callback(_begin_service.bind(exit_bend_point, exit_point))
 
 func fail_lifecycle() -> void:
 	if state == STATE_COMPLETED or state == STATE_FAILED:
@@ -44,7 +51,7 @@ func fail_lifecycle() -> void:
 		_movement_tween.kill()
 	_cleanup()
 
-func _begin_service(exit_point: Vector3) -> void:
+func _begin_service(exit_bend_point: Vector3, exit_point: Vector3) -> void:
 	if state != STATE_ENTERING:
 		return
 	if not _transition(STATE_SERVICING):
@@ -52,17 +59,32 @@ func _begin_service(exit_point: Vector3) -> void:
 		return
 	# Placeholder visual service beat; this is not an AI/TTS timeout.
 	var service_timer := get_tree().create_timer(3.0)
-	service_timer.timeout.connect(_begin_departure.bind(exit_point))
+	service_timer.timeout.connect(_begin_departure.bind(exit_bend_point, exit_point))
 
-func _begin_departure(exit_point: Vector3) -> void:
-	if state != STATE_SERVICING:
-		return
+func _begin_departure(exit_bend_point: Vector3, exit_point: Vector3) -> void:
+	if state != STATE_SERVICING: return
 	if not _transition(STATE_LEAVING):
 		fail_lifecycle()
 		return
+	_face_toward(exit_bend_point)
 	_movement_tween = create_tween()
-	_movement_tween.tween_property(self, "global_position", exit_point, 2.2).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	_movement_tween.tween_property(self, "global_position", exit_bend_point, 1.0).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	_movement_tween.tween_callback(_move_to_exit.bind(exit_point))
+
+func _move_to_exit(exit_point: Vector3) -> void:
+	if state != STATE_LEAVING: return
+	_face_toward(exit_point)
+	_movement_tween = create_tween()
+	_movement_tween.tween_property(self, "global_position", exit_point, 1.25).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	_movement_tween.tween_callback(_complete_lifecycle)
+
+func _face_toward(target: Vector3) -> void:
+	var direction := target - global_position
+	direction.y = 0.0
+	if direction.length_squared() < 0.0001: return
+	var target_yaw := atan2(-direction.x, -direction.z)
+	var rotation_tween := create_tween()
+	rotation_tween.tween_property(self, "rotation:y", target_yaw, 0.45).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 
 func _complete_lifecycle() -> void:
 	if state != STATE_LEAVING:
