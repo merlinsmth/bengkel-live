@@ -224,6 +224,13 @@ jobs:
           file artifacts/android/BengkelLive-CorePrototype-debug.apk
           sha256sum artifacts/android/BengkelLive-CorePrototype-debug.apk
 
+      - name: Verify Android debug APK signature
+        shell: bash
+        run: |
+          set -euo pipefail
+          APKSIGNER="$ANDROID_HOME/build-tools/34.0.0/apksigner"
+          "$APKSIGNER" verify --verbose --print-certs artifacts/android/BengkelLive-CorePrototype-debug.apk
+
       - name: Upload Android debug APK
         uses: actions/upload-artifact@v4
         with:
