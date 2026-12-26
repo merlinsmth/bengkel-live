@@ -60,7 +60,7 @@ P1-01 foundation is ready when:
 5. Renderer configuration can be switched for controlled comparison.
 6. Temporary primitive assets can be used without being mistaken for final art.
 7. No production connector, paid service, or secret is required.
-8. Scope and implementation HOLD are visible in project documentation.
+8. The bounded Core Prototype scope and BL-046 implementation authorization are visible in project documentation.
 
 ## 6. Out of scope / PENDING
 
