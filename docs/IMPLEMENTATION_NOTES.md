@@ -21,6 +21,7 @@ BL-046 (2026-12-26) explicitly lifted the Phase 1 HOLD and authorized incrementa
 - The local simulator accepts only `vehicle_arrival` from `simulation` for this milestone.
 - No TikTok LIVE, gifts, chat moderation, supporter features, production AI/TTS, backend, paid service, or deployment code is present.
 - Android export/device testing and renderer comparison are separate validations; desktop CI does not claim them.
+- Android build packaging enables the Godot ETC2/ASTC texture-import variant so the Compatibility Renderer Android target has its required mobile texture format. This is a platform export/import setting, not a final renderer selection.
 
 ## Lifecycle test coverage
 
