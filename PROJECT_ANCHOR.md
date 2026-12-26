@@ -18,14 +18,15 @@ Membangun bengkel virtual 3D interaktif yang menghadirkan hiburan melalui karakt
 
 ## 3. Keputusan Visual yang Disetujui
 
-- Bengkel pinggir jalan dengan suasana cerah dan colorful.
+- Bengkel semi-outdoor modern dengan nuansa pit garage, berada di samping jalan umum biasa; bukan sirkuit balap, pit lane, paddock, atau area grandstand.
 - Gaya karakter semi-chibi 3D.
-- RONNN berada di foreground kiri pada meja host.
-- Mobil berada di tengah area servis.
-- Hingga tiga posisi mekanik sementara tersedia di area servis; hanya diisi donatur yang memenuhi syarat, dan boleh kosong jika tidak ada donatur eligible.
-- Panel LIVE menampilkan komentar, gift, supporter, dan event.
-- Kamera tampilan samping agar kendaraan terlihat jelas.
-- Mobil masuk dari sisi kanan layar.
+- Suasana cahaya sore menjelang senja, hangat, dengan lampu bengkel mulai menyala.
+- Kamera elevated three-quarter, sedikit di atas tinggi karakter dan mengarah diagonal ke dalam bengkel; bukan side-view murni, top-down, bird's-eye, atau CCTV.
+- Kendaraan dan area servis menjadi fokus utama.
+- RONNN/host berada di kanan bawah; area komentar LIVE disediakan di kiri bawah.
+- Tidak ada jalan umum tepat di depan bengkel. Akses kendaraan melalui jalan belakang/samping: masuk dari akses belakang melalui pintu masuk sisi kanan, menuju area servis, lalu keluar melalui jalur terpisah ke arah jalan umum (preferensi tata letak: entrance kanan, exit kiri).
+- Jangan tampilkan antrean kendaraan panjang atau staging kendaraan di foreground.
+- Hingga tiga posisi mekanik sementara tersedia; hanya diisi donatur yang memenuhi syarat, dan boleh kosong jika tidak ada donatur eligible.
 
 ## 4. Karakter Utama
 
@@ -119,7 +120,7 @@ Ketentuan:
 - `tiktok_connector` adalah sumber RESERVED/FUTURE, bukan sumber aktif Core Prototype.
 - Geometri 3D primitif sementara diizinkan untuk scene awal/pengujian fungsi, bukan aset final.
 - Scope Core Prototype tercatat dalam AUTHORIZATION_CORE_PROTOTYPE.md dan BL-040.
-- Otorisasi scope tidak berarti implementasi sudah dimulai: Phase 1 Core Prototype implementation tetap HOLD sampai instruksi eksplisit terpisah dari Project Owner.
+- Pada 2026-12-26, Project Owner secara eksplisit mengangkat HOLD dan mengizinkan implementasi Phase 1 Core Prototype secara bertahap berdasarkan BL-046. Implementasi tetap dibatasi oleh AUTHORIZATION_CORE_PROTOTYPE.md; izin ini bukan persetujuan integrasi produksi, layanan berbayar, deployment, atau kebijakan produksi baru.
 - Detail teknis dan status lengkap mengikuti TECHNICAL_DESIGN.md, EVENT_CONTRACT.md, dan DECISION_LOG.md.
 
 ## 10. Struktur Tim dan Wewenang
@@ -167,7 +168,7 @@ Ketentuan:
 - Satu catatan opsional LOW tersisa pada P1-03 §4; tidak ada koreksi wajib menurut laporan audit.
 - Hasil dan batas audit dicatat dalam PHASE1_DOCUMENTATION_AUDIT_REPORT.md.
 - Hasil audit tidak mengubah status persetujuan spesifikasi, keputusan BL-033 sampai BL-045, atau keputusan PENDING.
-- **Phase 1 implementation tetap HOLD** sampai Project Owner memberikan instruksi eksplisit terpisah.
+- **Phase 1 implementation telah diotorisasi pada 2026-12-26 berdasarkan BL-046**; pekerjaan dimulai bertahap dalam batas Core Prototype.
 
 
 Dokumen UI/UX & Viewer Experience Design telah dibuat sebagai WORKING DRAFT untuk memetakan alur penonton, prioritas informasi, kebutuhan wireframe, dan batas keterbacaan mobile. Dokumen ini bukan desain final dan tidak mengubah status HOLD.
