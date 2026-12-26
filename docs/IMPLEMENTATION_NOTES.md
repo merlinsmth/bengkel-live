@@ -25,7 +25,7 @@ BL-046 (2026-12-26) explicitly lifted the Phase 1 HOLD and authorized incrementa
 ## Lifecycle test coverage
 
 `tests/run_tests.gd` covers:
-- Normal state progression through entering, servicing, leaving, and completed.
+- Actual normal route tween, service timer, departure tween, completed state, and cleanup callback (test-only time scaling is used to shorten the wait; production timings are unchanged).
 - Failure from each active state: entering, servicing, and leaving.
 - Session invalidation and exactly-once lifecycle cleanup on normal completion and failure.
 - Dispatch of the next accepted FIFO event after active lifecycle failure cleanup.

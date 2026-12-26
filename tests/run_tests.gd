@@ -7,12 +7,15 @@ const VehicleActor = preload("res://scripts/vehicles/vehicle_actor.gd")
 var _failures := 0
 
 func _initialize() -> void:
+	call_deferred("_run_tests")
+
+func _run_tests() -> void:
 	_test_valid_envelope()
 	_test_invalid_envelope_does_not_reserve_id()
 	_test_duplicate_submission()
 	_test_disallowed_source()
 	_test_fifo_processor()
-	_test_normal_vehicle_completion()
+	await _test_normal_vehicle_completion()
 	_test_failure_from_each_active_state()
 	_test_next_queued_vehicle_after_failure()
 	if _failures == 0:
@@ -64,20 +67,30 @@ func _test_normal_vehicle_completion() -> void:
 	root.add_child(actor)
 	var finished: Array[String] = []
 	actor.lifecycle_finished.connect(func(_id: String, final_state: String): finished.append(final_state))
-	var transitions_ok := actor._transition(VehicleActor.STATE_ENTERING)
-	transitions_ok = actor._transition(VehicleActor.STATE_SERVICING) and transitions_ok
-	transitions_ok = actor._transition(VehicleActor.STATE_LEAVING) and transitions_ok
-	actor._complete_lifecycle()
-	actor._cleanup()
-	_check(transitions_ok and actor.state == VehicleActor.STATE_COMPLETED, "normal vehicle follows entering → servicing → leaving → completed")
+
+	# Test-only time scaling shortens the real wait while exercising the actual
+	# route tween, service timer, departure tween, completion, and cleanup callbacks.
+	var previous_time_scale := Engine.time_scale
+	Engine.time_scale = 20.0
+	actor.start_route(Vector3(5.1, 0.12, -9.0), Vector3(0.0, 0.12, 0.0), Vector3(-5.1, 0.12, -9.0))
+	await create_timer(0.7, true, false, true).timeout
+	Engine.time_scale = previous_time_scale
+
+	_check(actor.state == VehicleActor.STATE_COMPLETED, "normal route tween and service timer reach completed state")
 	_check(not actor.service_session_active, "normal completion invalidates service session")
 	_check(finished.size() == 1 and finished[0] == VehicleActor.STATE_COMPLETED, "normal completion emits lifecycle_finished exactly once")
+	actor._cleanup()
+	await process_frame
 
 func _test_failure_from_each_active_state() -> void:
 	for active_state in [VehicleActor.STATE_ENTERING, VehicleActor.STATE_SERVICING, VehicleActor.STATE_LEAVING]:
 		var actor = VehicleActor.new()
 		root.add_child(actor)
-		actor.state = active_state
+		actor._transition(VehicleActor.STATE_ENTERING)
+		if active_state != VehicleActor.STATE_ENTERING:
+			actor._transition(VehicleActor.STATE_SERVICING)
+		if active_state == VehicleActor.STATE_LEAVING:
+			actor._transition(VehicleActor.STATE_LEAVING)
 		var finished: Array[String] = []
 		actor.lifecycle_finished.connect(func(_id: String, final_state: String): finished.append(final_state))
 		actor.fail_lifecycle()
@@ -85,6 +98,7 @@ func _test_failure_from_each_active_state() -> void:
 		_check(actor.state == VehicleActor.STATE_FAILED, "failure from %s reaches failed terminal state" % active_state)
 		_check(not actor.service_session_active, "failure from %s invalidates session" % active_state)
 		_check(finished.size() == 1 and finished[0] == VehicleActor.STATE_FAILED, "cleanup from %s is idempotent" % active_state)
+	await process_frame
 
 func _test_next_queued_vehicle_after_failure() -> void:
 	var processor = Processor.new()
@@ -95,7 +109,7 @@ func _test_next_queued_vehicle_after_failure() -> void:
 	processor.submit(_event("evt_failure_next"))
 	var actor = VehicleActor.new()
 	root.add_child(actor)
-	actor.state = VehicleActor.STATE_ENTERING
+	actor._transition(VehicleActor.STATE_ENTERING)
 	actor.lifecycle_finished.connect(func(_id: String, _state: String): processor.finish_current())
 	actor.fail_lifecycle()
 	_check(received == ["evt_failure_current", "evt_failure_next"], "next FIFO vehicle dispatches after active lifecycle failure cleanup")
