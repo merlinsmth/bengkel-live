@@ -1,9 +1,9 @@
 # BENGKEL LIVE — P1-04 LOCAL EVENT SIMULATOR SPECIFICATION
 
 **Document ID:** P1-04  
-**Status:** REVIEW DRAFT — NOT APPROVED  
+**Status:** IMPLEMENTATION BASELINE — REVIEW DRAFT  
 **Scope:** Core Prototype local simulation only  
-**Implementation:** HOLD — no coding authorization  
+**Implementation:** AUTHORIZED under BL-046; deterministic local fixtures only  
 **Governing decisions:** BL-035, BL-040, BL-042, BL-043
 
 ## 1. Purpose
@@ -91,7 +91,7 @@ Randomized/fuzz generation, production connector, live account data, gift-trigge
 
 ## 9. Review and implementation gate
 
-This is a review draft for the later full documentation audit. P1-09 defines the later integration boundary. No code or implementation is authorized. Phase 1 remains HOLD until a separate explicit Project Owner instruction.
+Phase 1 Core Prototype implementation is authorized under BL-046. P1-09 defines the simulator-to-scene integration boundary. Keep the simulator deterministic and local; do not activate live connectors, production gift processing, or production policies.
 
-**Status:** REVIEW DRAFT — NOT APPROVED.  
-**Implementation:** HOLD — no coding authorization.
+**Status:** IMPLEMENTATION BASELINE — REVIEW DRAFT.  
+**Implementation:** AUTHORIZED under BL-046, within the bounded Core Prototype scope.
