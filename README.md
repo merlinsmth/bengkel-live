@@ -203,3 +203,7 @@ godot --headless --path . --script res://tests/run_tests.gd
 ```
 
 The PR's GitHub Actions workflow records Godot version, project parse, main-scene launch, and headless test results. Physical Android validation remains separate and is not claimed by desktop CI. See `docs/IMPLEMENTATION_NOTES.md` for exact scope boundaries and validation evidence.
+
+## Android Debug Trial
+
+- [First Android Debug Trial — vivo Y19s](docs/ANDROID_DEBUG_TRIAL.md) — download, install, launch, local vehicle-arrival simulation, lifecycle observation, and device evidence checklist. The debug APK is not a release build.

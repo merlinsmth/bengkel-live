@@ -2,14 +2,14 @@
 
 ## Build identity
 
-This is an internal, debug-signed Core Prototype APK, not a release build. It uses the Godot 4.3 Compatibility Renderer baseline and the temporary primitive garage/vehicle. The APK is built by the `android-debug-export` job and uploaded as the `bengkel-live-android-debug-apk` artifact (14-day retention).
+This is an internal, debug-signed Core Prototype APK, not a release build. It uses the Godot 4.3 Compatibility Renderer baseline and the temporary primitive garage/vehicle. The APK was built successfully in [GitHub Actions run #51895385444](https://github.com/merlinsmth/bengkel-live/actions/runs/51895385444) from commit `b193e47b2f91381e98f313e0887960b872fa7f32`. Download the `bengkel-live-android-debug-apk` artifact (ID `17891084685`, 14-day retention; expires 2027-01-09 04:16 UTC). It contains `BengkelLive-CorePrototype-debug.apk`. APK SHA-256: `cb4282748a26800023feeafa801f3f32796a6a5a6bf948d68412f0ef1ab0009c`.
 
 No production signing key, credential, TikTok LIVE connection, backend, AI/TTS provider, or paid service is required. The CI signing keystore is generated ephemerally for that run; a later build may not update-install over an APK signed by a different run.
 
 ## Download and install
 
-1. Open the successful Android debug export workflow run linked from PR #2.
-2. In **Artifacts**, download `bengkel-live-android-debug-apk` and extract the ZIP. It contains `BengkelLive-CorePrototype-debug.apk`.
+1. Open [workflow run #51895385444](https://github.com/merlinsmth/bengkel-live/actions/runs/51895385444) for PR #2.
+2. In **Artifacts**, download `bengkel-live-android-debug-apk` (artifact ID `17891084685`) and extract the ZIP. It contains `BengkelLive-CorePrototype-debug.apk`.
 3. Transfer the APK to the vivo Y19s (USB file transfer, or download it directly from GitHub Actions on the phone).
 4. Open the APK using Files. If Android blocks the installation, allow **Install unknown apps** for the app used to open the APK, then retry. Revoke that permission after the trial if desired.
 5. Install and launch **BENGKEL LIVE Prototype**.
