@@ -8,12 +8,19 @@ func _capture() -> void:
 	root.add_child(garage)
 	for _frame in range(8):
 		await process_frame
-	var viewport_image := root.get_texture().get_image()
-	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path("res://artifacts"))
-	var result := viewport_image.save_png("res://artifacts/garage-route-inspection.png")
-	if result == OK:
-		print("GARAGE_ROUTE_SCREENSHOT=artifacts/garage-route-inspection.png")
+	garage._on_arrival_pressed()
+	await create_timer(2.4).timeout
+	var service_result := _save_frame("garage-route-service-bay.png")
+	await create_timer(3.2).timeout
+	var exit_result := _save_frame("garage-route-exit.png")
+	if service_result == OK and exit_result == OK:
+		print("GARAGE_ROUTE_SCREENSHOTS=artifacts/garage-route-service-bay.png, artifacts/garage-route-exit.png")
 		quit(0)
 	else:
-		push_error("Could not save garage route screenshot. Error code: %d" % result)
+		push_error("Could not save garage route screenshots. Service=%d Exit=%d" % [service_result, exit_result])
 		quit(1)
+
+func _save_frame(file_name: String) -> int:
+	var viewport_image := root.get_texture().get_image()
+	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path("res://artifacts"))
+	return viewport_image.save_png("res://artifacts/%s" % file_name)
