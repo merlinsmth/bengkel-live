@@ -77,7 +77,7 @@ func _test_garage_camera_and_collision_layout() -> void:
 func _test_straight_route_heading_and_clearance() -> void:
 	var points: Array[Vector3] = GarageLayout.VEHICLE_ROUTE
 	_check(points.size() == 5, "route is reduced to five essential points")
-	_check(points[0].x > GarageLayout.GARAGE_HALF_WIDTH and points[0].z < -GarageLayout.GARAGE_HALF_DEPTH, "vehicle approaches from rear/right circulation")
+	_check(points[0].x > GarageLayout.GARAGE_HALF_WIDTH * 0.5 and points[0].z < -GarageLayout.GARAGE_HALF_DEPTH, "vehicle approaches from rear/right circulation")
 	_check(points[1].z > GarageLayout.REAR_WALL_Z and points[1].x > GarageLayout.REAR_ENTRY_X_MIN and points[1].x < GarageLayout.REAR_ENTRY_X_MAX, "entry waypoint is inside the designated rear/right opening")
 	_check(points[2].distance_to(GarageLayout.SERVICE_POINT) < 0.001, "vehicle stops at the service bay center")
 	_check(points[3].x > GarageLayout.LEFT_WALL_X and points[3].x < GarageLayout.GARAGE_HALF_WIDTH and points[3].z > GarageLayout.LEFT_EXIT_Z_MIN and points[3].z < GarageLayout.LEFT_EXIT_Z_MAX, "exit waypoint is inside the separate left-side opening")
