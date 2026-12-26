@@ -1,0 +1,240 @@
+name: Godot 4 Core Prototype Validation and Android Debug Build
+
+on:
+  push:
+    branches: [feature/issue-1-first-playable-garage]
+  pull_request:
+    branches: [main]
+    paths:
+      - "project.godot"
+      - "export_presets.cfg"
+      - "scenes/**"
+      - "scripts/**"
+      - "tests/**"
+      - "docs/IMPLEMENTATION_NOTES.md"
+      - "docs/ANDROID_DEBUG_TRIAL.md"
+      - ".github/workflows/godot-validation.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  godot-validation:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Godot 4.3.0
+        uses: chickensoft-games/setup-godot@v1
+        with:
+          version: 4.3.0
+          use-dotnet: false
+
+      - name: Record Godot version
+        run: godot --version
+
+      - name: Parse and import project
+        shell: bash
+        run: |
+          set +e
+          godot --headless --audio-driver Dummy --path . --editor --quit > /tmp/project-parse.log 2>&1
+          result=$?
+          cat /tmp/project-parse.log
+          echo "PROJECT_PARSE_EXIT_CODE=$result"
+          if grep -E "SCRIPT ERROR|ERROR:" /tmp/project-parse.log; then exit 1; fi
+          exit "$result"
+
+      - name: Launch configured main scene with software display
+        shell: bash
+        run: |
+          set +e
+          xvfb-run -a godot --audio-driver Dummy --path . --quit-after 10 > /tmp/main-scene.log 2>&1
+          result=$?
+          cat /tmp/main-scene.log
+          echo "MAIN_SCENE_LAUNCH_EXIT_CODE=$result"
+          if grep -E "SCRIPT ERROR|ERROR:" /tmp/main-scene.log; then exit 1; fi
+          exit "$result"
+
+      - name: Run core and lifecycle tests
+        shell: bash
+        run: |
+          set +e
+          godot --headless --audio-driver Dummy --path . --script res://tests/run_tests.gd > /tmp/headless-tests.log 2>&1
+          result=$?
+          cat /tmp/headless-tests.log
+          echo "HEADLESS_TEST_EXIT_CODE=$result"
+          if grep -E "SCRIPT ERROR|ERROR:|FAIL:" /tmp/headless-tests.log; then exit 1; fi
+          exit "$result"
+
+      - name: Capture garage route frame
+        shell: bash
+        run: |
+          set +e
+          xvfb-run -a godot --audio-driver Dummy --path . --script res://tests/capture_garage_frame.gd > /tmp/route-capture.log 2>&1
+          result=$?
+          cat /tmp/route-capture.log
+          echo "ROUTE_CAPTURE_EXIT_CODE=$result"
+          if grep -E "SCRIPT ERROR|ERROR:" /tmp/route-capture.log; then exit 1; fi
+          exit "$result"
+
+      - name: Verify distinct portrait screenshots
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import hashlib
+          import pathlib
+          import struct
+          files = sorted(pathlib.Path("artifacts").glob("*.png"))
+          expected = 6
+          if len(files) != expected:
+              raise SystemExit(f"Expected {expected} screenshots, found {len(files)}")
+          hashes = {}
+          for path in files:
+              data = path.read_bytes()
+              digest = hashlib.sha256(data).hexdigest()
+              hashes[path.name] = digest
+              width, height = struct.unpack(">II", data[16:24])
+              if (width, height) != (720, 1280):
+                  raise SystemExit(f"{path.name}: expected 720x1280, got {width}x{height}")
+          for name, digest in hashes.items():
+              print(f"{name} SHA256={digest}")
+          if len(set(hashes.values())) != expected:
+              raise SystemExit("Screenshot hashes are not unique; capture states may have been reused")
+          print("SCREENSHOT_COUNT=6 UNIQUE_HASHES=6 RESOLUTION=720x1280")
+          PY
+
+      - name: Upload route inspection image
+        uses: actions/upload-artifact@v4
+        with:
+          name: garage-route-inspection
+          path: artifacts/*.png
+          if-no-files-found: error
+          retention-days: 14
+
+  android-debug-export:
+    name: Export Android debug APK (Godot 4.3)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Install Android command-line tools
+        shell: bash
+        run: |
+          set -euo pipefail
+          SDK_ROOT="$RUNNER_TEMP/android-sdk"
+          mkdir -p "$SDK_ROOT/cmdline-tools"
+          curl --fail --location --retry 3 \
+            "https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip" \
+            --output "$RUNNER_TEMP/android-command-line-tools.zip"
+          mkdir -p "$RUNNER_TEMP/android-command-line-tools"
+          unzip -q "$RUNNER_TEMP/android-command-line-tools.zip" -d "$RUNNER_TEMP/android-command-line-tools"
+          mv "$RUNNER_TEMP/android-command-line-tools/cmdline-tools" "$SDK_ROOT/cmdline-tools/latest"
+          echo "ANDROID_HOME=$SDK_ROOT" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$SDK_ROOT" >> "$GITHUB_ENV"
+          echo "$SDK_ROOT/cmdline-tools/latest/bin" >> "$GITHUB_PATH"
+          echo "$SDK_ROOT/platform-tools" >> "$GITHUB_PATH"
+
+      - name: Install Godot 4.3.0
+        uses: chickensoft-games/setup-godot@v1
+        with:
+          version: 4.3.0
+          use-dotnet: false
+
+      - name: Install Godot 4.3 matching export templates
+        shell: bash
+        run: |
+          set -euo pipefail
+          GODOT_TEMPLATES_URL="https://github.com/godotengine/godot/releases/download/4.3-stable/Godot_v4.3-stable_export_templates.tpz"
+          curl --fail --location --retry 3 "$GODOT_TEMPLATES_URL" --output "$RUNNER_TEMP/godot-4.3-export-templates.tpz"
+          mkdir -p "$RUNNER_TEMP/godot-templates" "$HOME/.local/share/godot/export_templates/4.3.stable"
+          unzip -q "$RUNNER_TEMP/godot-4.3-export-templates.tpz" -d "$RUNNER_TEMP/godot-templates"
+          test -f "$RUNNER_TEMP/godot-templates/templates/android_debug.apk"
+          cp -a "$RUNNER_TEMP/godot-templates/templates/." "$HOME/.local/share/godot/export_templates/4.3.stable/"
+          printf '4.3.stable\n' > "$HOME/.local/share/godot/export_templates/4.3.stable/version.txt"
+
+      - name: Install Godot 4.3 Android SDK components
+        shell: bash
+        run: |
+          set -euo pipefail
+          set +o pipefail
+          yes | sdkmanager --licenses >/dev/null
+          set -o pipefail
+          sdkmanager --install \
+            "platform-tools" \
+            "build-tools;34.0.0" \
+            "platforms;android-34" \
+            "cmake;3.10.2.4988404" \
+            "ndk;23.2.8568313"
+
+      - name: Configure Godot Android SDK paths
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$HOME/.config/godot"
+          cat > "$HOME/.config/godot/editor_settings-4.tres" <<EOF
+          [gd_resource type="EditorSettings" format=3]
+          [resource]
+          export/android/android_sdk_path = "$ANDROID_HOME"
+          export/android/java_sdk_path = "$JAVA_HOME"
+          EOF
+          echo "ANDROID_SDK_ROOT=$ANDROID_HOME"
+          java -version
+          sdkmanager --list_installed
+
+      - name: Create ephemeral debug signing key
+        shell: bash
+        run: |
+          set -euo pipefail
+          keytool -genkeypair -v \
+            -keystore "$RUNNER_TEMP/bengkel-live-debug.keystore" \
+            -storepass android -alias androiddebugkey -keypass android \
+            -dname "CN=Android Debug,O=BENGKEL LIVE,C=ID" \
+            -keyalg RSA -keysize 2048 -validity 10000
+          echo "GODOT_ANDROID_KEYSTORE_DEBUG_PATH=$RUNNER_TEMP/bengkel-live-debug.keystore" >> "$GITHUB_ENV"
+          echo "GODOT_ANDROID_KEYSTORE_DEBUG_USER=androiddebugkey" >> "$GITHUB_ENV"
+          echo "GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD=android" >> "$GITHUB_ENV"
+
+      - name: Export debug APK
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/android
+          godot --version
+          godot --headless --audio-driver Dummy --path . --editor --quit
+          set +e
+          godot --headless --verbose --audio-driver Dummy --path . --export-debug "Android Debug" artifacts/android/BengkelLive-CorePrototype-debug.apk 2>&1 | tee /tmp/android-export.log
+          export_status=${PIPESTATUS[0]}
+          set -e
+          echo "ANDROID_DEBUG_EXPORT_EXIT_CODE=$export_status"
+          if [ "$export_status" -ne 0 ]; then exit "$export_status"; fi
+          if grep -E "ERROR:" /tmp/android-export.log; then
+            echo "Android export emitted an engine error."
+            exit 1
+          fi
+          test -s artifacts/android/BengkelLive-CorePrototype-debug.apk
+          file artifacts/android/BengkelLive-CorePrototype-debug.apk
+          sha256sum artifacts/android/BengkelLive-CorePrototype-debug.apk
+
+      - name: Verify Android debug APK signature
+        shell: bash
+        run: |
+          set -euo pipefail
+          APKSIGNER="$ANDROID_HOME/build-tools/34.0.0/apksigner"
+          "$APKSIGNER" verify --verbose --print-certs artifacts/android/BengkelLive-CorePrototype-debug.apk
+
+      - name: Upload Android debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: bengkel-live-android-debug-apk
+          path: artifacts/android/BengkelLive-CorePrototype-debug.apk
+          if-no-files-found: error
+          retention-days: 14
