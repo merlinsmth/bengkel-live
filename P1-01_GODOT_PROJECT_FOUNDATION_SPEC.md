@@ -1,9 +1,9 @@
 # BENGKEL LIVE — P1-01 GODOT PROJECT FOUNDATION SPECIFICATION
 
 **Document ID:** P1-01  
-**Status:** REVIEW DRAFT — NOT APPROVED  
+**Status:** IMPLEMENTATION BASELINE — REVIEW DRAFT  
 **Scope:** Core Prototype only  
-**Implementation:** HOLD — no coding authorization  
+**Implementation:** AUTHORIZED under BL-046; bounded to the approved Core Prototype scope  
 **Governing decisions:** BL-033, BL-037, BL-038, BL-039, BL-040, BL-045
 
 ## 1. Purpose
@@ -68,7 +68,7 @@ Final renderer, production architecture, plugin selection, final asset pipeline,
 
 ## 7. Review and implementation gate
 
-This document is a review draft for the later full documentation audit. It does not authorize project creation, coding, Android packaging, or implementation before the separate Project Owner instruction that lifts Phase 1 HOLD.
+Phase 1 Core Prototype implementation has been explicitly authorized by the Project Owner under BL-046 (2026-12-26). This specification remains a review draft and does not expand the authorized scope. The implementation team may establish the minimal Godot project foundation needed for the bounded prototype; unresolved architecture choices must remain minimal, documented, and reversible.
 
-**Status:** REVIEW DRAFT — NOT APPROVED.  
-**Implementation:** HOLD — no coding authorization.
+**Status:** IMPLEMENTATION BASELINE — REVIEW DRAFT.  
+**Implementation:** AUTHORIZED under BL-046, within the Core Prototype scope and exclusions.
