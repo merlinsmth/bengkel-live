@@ -1,190 +1,45 @@
+# BENGKEL LIVE — First Playable Garage
 
-# BENGKEL LIVE
+Bounded Godot 4 / GDScript Core Prototype milestone implementing a local vehicle-arrival flow. This is temporary primitive geometry, not final art.
 
-**MASUK RUSAK, KELUAR NGAKAK!**
+## Requirements
 
-## Tentang Proyek
+- Godot 4.3 or a compatible Godot 4 release.
+- No network connection, TikTok LIVE account, backend, AI/TTS provider, credentials, or paid service is required.
 
-BENGKEL LIVE adalah proyek hiburan interaktif berbasis 3D yang dirancang untuk TikTok LIVE.
+## Run
 
-Penonton dapat berinteraksi dengan bengkel virtual melalui komentar dan gift. Mobil virtual akan masuk ke area servis, kemudian karakter mekanik AI memberikan reaksi lucu, komentar, roasting kendaraan, dan animasi perbaikan.
+1. Open this folder in Godot 4.
+2. Open `project.godot` if the project manager asks for a project file.
+3. Press **F5** to launch the configured garage main scene.
+4. Click **Simulate vehicle arrival**. A placeholder vehicle enters from the rear/right-side access, stops in the service bay for a visual service beat, and exits via the separate left-side route toward the rear public road.
+5. Use **Resubmit last event** to verify duplicate rejection. Use **Submit invalid event** to verify malformed-envelope rejection.
 
-## Konsep Utama
+## Headless core tests
 
-- Bengkel pinggir jalan dengan suasana cerah, colorful, dan menyenangkan.
-- Karakter 3D bergaya semi-chibi.
-- RONNN sebagai host utama.
-- Hingga tiga posisi mekanik sementara yang dapat diisi donatur eligible; posisi boleh kosong dan bukan kru NPC permanen.
-- Beragam kendaraan dengan desain dan kondisi berbeda.
-- Interaksi penonton melalui komentar dan gift.
-- AI untuk dialog, reaksi, dan hiburan.
+From this directory, run:
 
-## Konsep Visual
+```sh
+godot --headless --path . --script res://tests/run_tests.gd
+```
 
-- RONNN berada di foreground kiri pada meja host.
-- Mobil berada di tengah area servis dan terlihat jelas dari samping.
-- Hingga tiga posisi mekanik sementara tersedia di sekitar kendaraan; hanya ditempati karakter donatur eligible dan boleh kosong.
-- Panel LIVE menampilkan komentar, gift, supporter, dan event.
-- Bengkel memiliki suasana cerah, colorful, dan tetap tertata.
-- Satu kendaraan ditangani dalam satu sesi servis.
+The test script checks canonical envelope acceptance, invalid-event rejection without reserving the ID, duplicate submission rejection, rejection of `tiktok_connector`, and deterministic FIFO ordering independent of event timestamps.
 
-## Karakter
+## Scope and implementation notes
 
-### RONNN
+- Active event source: `simulation` only; event type: `vehicle_arrival` only.
+- Normal events use deterministic FIFO. One vehicle occupies the service position at a time; queued arrivals are not rendered as a visible line of cars.
+- Failure/session cleanup is a direct lifecycle method, independent of the normal event queue. Cleanup is idempotent and terminal states are not reactivated.
+- Duplicate IDs are remembered in the running prototype process. This is an implementation-local deduplication set only; it establishes no TTL, eviction, storage-capacity, persistence, cross-session replay, or production guarantee.
+- Queue capacity and overflow policy are not implemented. No runtime capacity limit is configured.
+- Vehicle service presentation uses a simple local 3-second visual beat; it is not an AI/TTS timeout.
+- Compatibility Renderer is configured as the approved initial baseline. No final renderer is selected.
+- Android export/device validation has not been performed by this change. Do not infer vivo Y19s compatibility from desktop or headless testing.
 
-- Host utama BENGKEL LIVE.
-- Menggunakan wearpack mekanik abu-abu.
-- Rambut terlihat tanpa topi.
-- Membawa kunci pas.
-- Berada di meja host untuk membaca komentar dan berinteraksi dengan penonton.
+## Current limitations
 
-### Mekanik Sementara dari Donatur
-
-- Hingga tiga posisi dapat diisi karakter donatur eligible; tidak ada kru mekanik NPC permanen.
-- Karakter menggunakan desain semi-chibi 3D, wearpack mekanik abu-abu, dan topi mekanik.
-- Username donatur ditampilkan sebagai identitas karakter; role badge menggunakan label MAGANG.
-- Masa aktif sekitar tiga menit merupakan konsep awal; aturan eligibility, antrean, penggantian, dan slot penuh masih PENDING.
-- Posisi yang tidak memiliki donatur eligible tetap kosong.
-
-## Sistem Kendaraan
-
-Jenis kendaraan yang direncanakan:
-
-- Sedan harian.
-- Sedan tua dan berkarat.
-- SUV.
-- Mobil sport.
-- Pickup.
-- Mobil modifikasi.
-- Mobil mewah.
-- Mobil kecil absurd dan lucu.
-
-### Batasan Desain Kendaraan
-
-- Tidak menggunakan monster truck.
-- Tidak menggunakan roda berukuran ekstrem.
-- Skala kendaraan harus konsisten dengan karakter.
-- Siluet pengemudi tetap terlihat di dalam kabin.
-
-## Sistem Servis
-
-- Mobil masuk dari sisi kanan layar.
-- Kendaraan berhenti di area servis.
-- Karakter mekanik yang sedang aktif melakukan animasi pemeriksaan dan perbaikan; posisi kosong tetap diperbolehkan.
-- Durasi kunjungan kendaraan direncanakan mengikuti tier gift. Angka 3–6 detik dari konsep awal tidak dianggap sebagai batas total kunjungan yang sudah final.
-- Durasi animasi servis, durasi showcase, dan total waktu kendaraan berada di bengkel harus ditentukan sebagai tiga hal yang berbeda; nilainya masih TBD.
-- Animasi dibuat cepat, sederhana, dan menghibur.
-- Tidak menggunakan dongkrak hidrolik atau peralatan bengkel yang rumit.
-
-## Sistem Interaksi LIVE
-
-Fitur yang direncanakan:
-
-- Penonton mengirim kendaraan virtual melalui interaksi LIVE.
-- Gift kecil mengikuti konsep akumulasi milestone per pengirim; gift bernilai tinggi dapat memicu reward kendaraan langsung sesuai tier gift. Threshold dan jadwal final masih TBD.
-- Kendaraan menampilkan username dan foto profil pemilik selama kunjungan; variasi body/warna dapat berbeda dalam tier yang sama tanpa mengubah kesetaraan reward.
-- Gift acknowledgement dan panel Recent Supporters memberi pengakuan terpisah dari reward kendaraan.
-- Gift tertentu memicu event khusus.
-- Gift tertentu dapat mengubah pengirim menjadi karakter mekanik dengan nama username pengirim.
-- Karakter mekanik tambahan dikendalikan AI dan aktif sekitar 3 menit.
-- Maksimal 3 mekanik tambahan aktif secara bersamaan.
-- AI merespons komentar dan event dengan dialog yang menghibur.
-
-## Aturan Perilaku AI
-
-- Dialog karakter menggunakan bahasa Indonesia.
-- Tidak semua karakter berbicara secara bersamaan.
-- Menggunakan sistem antrean dialog dan cooldown.
-- Roasting berfokus pada kondisi kendaraan, bukan menghina penonton.
-- Username dan komentar harus melalui penyaringan konten.
-- Interaksi harus tetap menghibur dan terkendali.
-
-## Arah Teknologi
-
-Target pengembangan:
-
-- Platform pengembangan utama: Android.
-- Engine Core Prototype: Godot 4 (disetujui terbatas; BL-037).
-- Bahasa Core Prototype: GDScript (disetujui terbatas; BL-038).
-- Renderer baseline pengujian: Compatibility Renderer; Mobile Renderer sebagai pembanding. Renderer final belum dipilih.
-- Format pertukaran aset Core Prototype: GLB (disetujui terbatas; BL-039). Pipeline aset produksi belum dipilih.
-- Version control: GitHub.
-- Core Prototype memakai FIFO deterministik untuk event normal; cleanup dan session invalidation memiliki jalur lifecycle langsung.
-- `tiktok_connector` adalah sumber RESERVED/FUTURE, bukan sumber aktif Core Prototype.
-- Kapasitas antrean TEST-ONLY hanya untuk fixture pengujian terkontrol; kebijakan produksi tetap PENDING.
-- Scene awal boleh memakai geometri 3D primitif sementara, bukan aset final.
-- Perangkat validasi Android utama: vivo Y19s (RAM 8 GB / storage 256 GB, sesuai informasi yang dilaporkan).
-- Scope Core Prototype disetujui melalui BL-040, tetapi Phase 1 Core Prototype implementation tetap HOLD sampai instruksi eksplisit terpisah dari Project Owner.
-
-## Struktur Tim
-
-| Peran | Tanggung Jawab |
-|---|---|
-| Project Owner | Keputusan dan persetujuan akhir |
-| ChatGPT | Project Lead |
-| Codex | Lead Coding Agent |
-| Gemini | Technical Reviewer |
-
-## Prinsip Pengembangan
-
-1. Semua keputusan penting harus terdokumentasi.
-2. Tidak boleh mengubah keputusan yang telah disetujui tanpa izin Project Owner.
-3. Setiap fitur harus memiliki spesifikasi dan rencana pengujian.
-4. Prioritaskan performa perangkat Android.
-5. Hindari implementasi fitur yang belum disetujui.
-6. Gunakan GitHub sebagai sumber utama proyek.
-7. Setiap perubahan harus dapat ditelusuri dan diperiksa.
-
-## Dokumen Perencanaan Karakter
-
-- [Character Behavior & Interaction Design](CHARACTER_BEHAVIOR_INTERACTION_DESIGN.md) — WORKING DRAFT, NOT APPROVED; mengatur kepribadian, dialog, reaksi, gestur, dan interaksi karakter.
-- [UI/UX & Viewer Experience Design](UI_UX_VIEWER_EXPERIENCE_DESIGN.md) — WORKING DRAFT, NOT APPROVED; memetakan pengalaman penonton, hierarki informasi, layout mobile, notifikasi, dan tahapan wireframe.
-
-## Spesifikasi Work Package Core Prototype
-
-- [P1-01 — Godot Project Foundation](P1-01_GODOT_PROJECT_FOUNDATION_SPEC.md)
-- [P1-02 — Garage Scene Foundation](P1-02_GARAGE_SCENE_FOUNDATION_SPEC.md)
-- [P1-03 — Event Envelope & Basic Validation](P1-03_EVENT_ENVELOPE_VALIDATION_SPEC.md)
-- [P1-04 — Local Event Simulator](P1-04_LOCAL_EVENT_SIMULATOR_SPEC.md)
-- [P1-05A — FIFO](P1-05A_FIFO_SPEC.md)
-- [P1-05B — Duplicate Protection](P1-05B_DUPLICATE_PROTECTION_SPEC.md)
-- [P1-06 — Vehicle State Machine](P1-06_VEHICLE_STATE_MACHINE_SPEC.md)
-- [P1-07 — Lifecycle & Failure Cleanup](P1-07_LIFECYCLE_FAILURE_CLEANUP_SPEC.md)
-- [P1-08 — Correlation & Stale Response](P1-08_CORRELATION_STALE_RESPONSE_SPEC.md)
-- [P1-09 — Event Simulator Integration](P1-09_EVENT_SIMULATOR_INTEGRATION_SPEC.md)
-- [P1-10 — Android Validation & Renderer Comparison](P1-10_ANDROID_VALIDATION_RENDERER_COMPARISON_SPEC.md)
-- [P1-11 — Regression & Acceptance Tests](P1-11_REGRESSION_ACCEPTANCE_TEST_SPEC.md)
-- [P1-12 — Phase 1 Readiness & Handoff](P1-12_PHASE1_READINESS_AND_HANDOFF_CHECKLIST.md)
-
-P1-05A sampai P1-08 telah disetujui untuk dokumentasi saja. P1-01 sampai P1-04 dan P1-09 sampai P1-12 tetap berstatus REVIEW DRAFT; audit dokumentasi penuh Gemini menerima paket 19/19 dokumen, tetapi status persetujuan masing-masing spesifikasi tidak berubah.
-
-## Status Proyek
-
-**Pre-Implementation — Project Foundation**
-
-- [x] Repository GitHub dibuat dan terhubung.
-- [x] Dokumentasi utama direkonsiliasi dengan BL-033 sampai BL-045.
-- [x] Scope Core Prototype didokumentasikan dalam AUTHORIZATION_CORE_PROTOTYPE.md.
-- [x] Persetujuan terbatas Godot 4, GDScript, dan GLB dicatat.
-- [x] Audit dokumentasi independen oleh Gemini: ACCEPT, 19/19 dokumen terverifikasi (2026-12-25); lihat PHASE1_DOCUMENTATION_AUDIT_REPORT.md.
-- [ ] Instruksi eksplisit Project Owner untuk memulai Phase 1 — Core Prototype & Local Simulator (HOLD tetap berlaku).
-
-**Phase 1 — Core Prototype & Local Simulator (SCOPE APPROVED; IMPLEMENTATION ON HOLD)**
-
-- [ ] Menyiapkan struktur folder sesuai kebutuhan setelah Phase 1 dimulai.
-- [ ] Memulai implementasi hanya setelah gerbang Phase 1 dibuka secara eksplisit.
-
----
-
-**BENGKEL LIVE — MASUK RUSAK, KELUAR NGAKAK!**
-
-
-## Dokumen Otoritatif
-
-- [Project Anchor](PROJECT_ANCHOR.md)
-- [Decision Log](DECISION_LOG.md)
-- [Technical Design](TECHNICAL_DESIGN.md)
-- [Event Contract](EVENT_CONTRACT.md)
-- [Core Prototype Authorization](AUTHORIZATION_CORE_PROTOTYPE.md)
-
-**Catatan penting:** Persetujuan scope Core Prototype bukan perintah untuk mulai coding. Phase 1 — Core Prototype & Local Simulator masih menunggu instruksi eksplisit terpisah dari Project Owner.
+- Primitive geometry and placeholder UI only; no final assets, characters, animation choreography, or polished camera controls.
+- The local simulator focuses on `vehicle_arrival`; unrelated gift, chat, supporter, and mechanic-activation event paths are excluded.
+- Waiting-state cancellation is not implemented because P1-06 leaves it PENDING.
+- Failure cleanup is implemented as a safe local lifecycle entry point, but no production recovery/retry policy is present.
+- Physical Android validation, renderer comparison, and performance thresholds remain outstanding.
