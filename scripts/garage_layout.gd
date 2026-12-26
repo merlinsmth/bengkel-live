@@ -9,7 +9,7 @@ const GARAGE_HALF_DEPTH := GARAGE_DEPTH * 0.5
 const ROOF_UNDERSIDE_Y := 9.25
 const ROOF_TOP_Y := 9.5
 const CAMERA_POSITION := Vector3(13.0, 7.3, 11.0)
-const CAMERA_TARGET := Vector3(0.0, 1.4, -6.0)
+const CAMERA_TARGET := Vector3(4.5, 1.4, -10.5)
 const CAMERA_FOV := 52.0
 const SOLID_STRUCTURE_COUNT := 14
 
@@ -22,7 +22,7 @@ const LEFT_EXIT_Z_MAX := 16.0
 
 # All points lie on x + z = -6. The car keeps one heading throughout the route.
 const ENTRY_POINT := Vector3(15.0, 0.12, -21.0)
-const ENTRY_OPENING_POINT := Vector3(9.0, 0.12, -15.0)
+const ENTRY_OPENING_POINT := Vector3(8.5, 0.12, -14.5)
 const SERVICE_POINT := Vector3(0.0, 0.12, -6.0)
 const EXIT_OPENING_POINT := Vector3(-18.0, 0.12, 12.0)
 const EXIT_POINT := Vector3(-23.0, 0.12, 17.0)

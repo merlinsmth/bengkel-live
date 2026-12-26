@@ -16,6 +16,17 @@ func _capture() -> void:
 		push_error("Camera is not inside the garage footprint and beneath the canopy.")
 		quit(1)
 		return
+	var viewport_size := get_root().get_visible_rect().size
+	var service_screen := camera.unproject_position(GarageLayout.SERVICE_POINT)
+	var entry_screen := camera.unproject_position(GarageLayout.ENTRY_OPENING_POINT)
+	if camera.is_position_behind(GarageLayout.SERVICE_POINT) or not _inside_view(service_screen, viewport_size):
+		push_error("Service bay center is outside the portrait camera frame.")
+		quit(1)
+		return
+	if camera.is_position_behind(GarageLayout.ENTRY_OPENING_POINT) or not _inside_view(entry_screen, viewport_size):
+		push_error("Rear/right entrance is outside the portrait camera frame.")
+		quit(1)
+		return
 	var collision_count := 0
 	for child in garage.get_children():
 		if child is StaticBody3D:
@@ -24,9 +35,9 @@ func _capture() -> void:
 		push_error("Expected %d structural collision bodies; found %d." % [GarageLayout.SOLID_STRUCTURE_COUNT, collision_count])
 		quit(1)
 		return
+	garage.get_node("LocalSimulatorUI").visible = false
 	var full_result := _save_frame("01-full-workshop-interior.png")
 	garage._on_arrival_pressed()
-	garage.get_node("LocalSimulatorUI").visible = false
 
 	var actor = await _wait_for_vehicle(garage, func(vehicle): return vehicle.state == VehicleActor.STATE_ENTERING and vehicle.global_position.x > 11.0, 600)
 	if actor == null:
@@ -69,9 +80,13 @@ func _capture() -> void:
 		quit(1)
 		return
 	print("GARAGE_CAMERA_INSIDE_UNDER_CANOPY=PASS")
+	print("GARAGE_SERVICE_AND_ENTRY_WITHIN_PORTRAIT_FRAME=PASS")
 	print("GARAGE_STRUCTURAL_COLLISION_BODIES=%d" % collision_count)
 	print("PORTRAIT_GARAGE_SCREENSHOTS=full,approach,entering,service,departure,separate_exit")
 	quit(0)
+
+func _inside_view(point: Vector2, viewport_size: Vector2) -> bool:
+	return point.x >= 0.0 and point.x <= viewport_size.x and point.y >= 0.0 and point.y <= viewport_size.y
 
 func _camera_is_inside_garage(camera: Camera3D) -> bool:
 	return camera.position.x > 0.0 and camera.position.x < GarageLayout.GARAGE_HALF_WIDTH 		and camera.position.z > 0.0 and camera.position.z < GarageLayout.GARAGE_HALF_DEPTH 		and camera.position.y < GarageLayout.ROOF_UNDERSIDE_Y and camera.position.y > 4.0

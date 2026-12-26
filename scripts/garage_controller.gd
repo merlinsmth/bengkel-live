@@ -74,9 +74,9 @@ func _build_environment() -> void:
 	_add_box(self, "RightCanopyBeam", Vector3(17.0, 9.0, 0), Vector3(0.45, 0.45, 29.0), Color(0.23, 0.29, 0.31), true)
 
 	# Diagonal service bay aligned to the straight circulation axis (local +Z faces southwest).
-	_add_box(self, "ServiceBay", Vector3(0, 0.045, -6.0), Vector3(25.0, 0.035, 11.0), Color(0.31, 0.35, 0.36), false, -PI / 4.0)
+	_add_box(self, "ServiceBay", Vector3(0, 0.045, -6.0), Vector3(25.0, 0.035, 11.0), Color(0.31, 0.35, 0.36), false, PI / 4.0)
 	for offset in [-5.2, 5.2]:
-		_add_box(self, "BayLongLine", Vector3(0, 0.08, -6.0), Vector3(25.0, 0.025, 0.08), Color(0.94, 0.68, 0.24), false, -PI / 4.0)
+		_add_box(self, "BayLongLine", Vector3(0, 0.08, -6.0), Vector3(25.0, 0.025, 0.08), Color(0.94, 0.68, 0.24), false, PI / 4.0)
 	_add_box(self, "ServiceWorkZoneFront", Vector3(-3.0, 0.075, -2.0), Vector3(5.0, 0.025, 2.2), Color(0.22, 0.31, 0.32))
 	_add_box(self, "ServiceWorkZoneRear", Vector3(3.0, 0.075, -10.0), Vector3(5.0, 0.025, 2.2), Color(0.22, 0.31, 0.32))
 
